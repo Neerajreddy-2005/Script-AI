@@ -103,7 +103,7 @@ The 20 briefs above were also used to choose the cutoff, so their 100% proves li
 
 **The weakness:** a similarity cutoff sees that a brief is about the same subject, not whether the text answers it. Among the tuning briefs, "Earthquake drills at home" returned the tornado page.
 
-**Repeat runs:** the table shows the first run, which is the one that counts. 16 repeats with the same vectors gave 66 of 66, with MRR 0.913 to 0.915 and the same no-answer results. The likely cause: many chunks get the same keyword score, and the search query has no rule for ordering ties.
+**Repeat runs:** the table shows the first run, which is the one that counts. 16 repeats with the same vectors gave 66 of 66, with MRR 0.913 to 0.915 and the same no-answer results. The likely cause: many chunks get the same keyword score, and the search query had no rule for ordering ties. It now orders them by file name, then position in the file; the held-back briefs were not run again.
 
 **Limits:** the author wrote the briefs after reading the documents, so their wording is close to the text. No scripts were written, so this doesn't show whether a script repeats an expired fact or a planted instruction. The held-back briefs are now used: improvements need a new unseen set.
 

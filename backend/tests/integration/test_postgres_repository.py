@@ -80,6 +80,17 @@ def test_document_crud_and_search(pg):
 	assert pg.vector_search(owner, query, 5) == []  # chunks cascaded
 
 
+def test_keyword_search_breaks_ties_by_file_then_position(pg):
+	owner = str(uuid.uuid4())
+	for name in ("b.md", "a.md"):  # stored in the opposite order to the expected one
+		add_chunks(pg, pg.create_document(new_doc(owner, name)), ["brewly", "brewly"])
+
+	hits = pg.keyword_search(owner, "brewly", 3)
+
+	assert len({h.keyword_rank for h in hits}) == 1
+	assert [(h.filename, h.chunk.chunk_index) for h in hits] == [("a.md", 0), ("a.md", 1), ("b.md", 0)]
+
+
 def test_replace_chunks_is_idempotent(pg):
 	owner = str(uuid.uuid4())
 	doc = pg.create_document(new_doc(owner))

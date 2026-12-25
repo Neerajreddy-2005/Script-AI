@@ -30,7 +30,7 @@ Numbers were last checked on 2026-11-05; the search and test rows on 2026-12-26.
 | Nothing returned when there is no answer | **8 of 9** on unrelated topics, **2 of 9** on related ones | Same results | The second figure is a known weakness: the relevance cutoff can't tell "same subject" from "has the answer" |
 | Validate-and-revise step | Validation pass rate **50% → 98%** (20/40 → 39/40) | [Live report](backend/eval/results/live_report.md), [`agent_workflow.py`](backend/app/services/agent_workflow.py) | 80 runs with `gpt-4o-mini`. The checks cover length, keywords, CTA and citations, not writing quality |
 | Prompt injection and conflicting sources | **0** forbidden phrases in 80 runs | [Live report](backend/eval/results/live_report.md), [`test_knowledge_api.py`](backend/tests/integration/test_knowledge_api.py) | A forbidden-phrase check on a small set, so a useful signal rather than a guarantee |
-| Automated tests | **157 passed**, 5 skipped locally | [`backend/tests`](backend/tests) | The 5 skipped tests need Postgres and run in CI |
+| Automated tests | **157 passed**, 6 skipped locally | [`backend/tests`](backend/tests) | The 6 skipped tests need Postgres and run in CI |
 | CI | 3 jobs, **11 of 11 runs passed** | [GitHub Actions](https://github.com/Neerajreddy-2005/Script-AI/actions), [`ci.yml`](.github/workflows/ci.yml) | Runs on every PR and on `main`. Merges aren't blocked automatically |
 | Smaller JS bundle | **120.6 → 105.2 KB gzip (−13%)** | Commit `557eea4` swaps `supabase-js` for `auth-js` | Rebuilt `c301354` and `main` with `vite build` |
 | Accessibility | **Lighthouse 94 → 100** | Commands below | Lighthouse 12.8.2, mobile, median of 3 runs, local production build |
@@ -141,7 +141,7 @@ Gathered and fixed before building 2.0:
 | Performance and accessibility | Lighthouse (3 runs, median) | Manual, before release |
 | Production smoke test | `/api/ready` all `ok`; log in, generate, upload a document and generate with sources, email, 2-minute reminder | Live site |
 
-Result: **157 passed** locally (5 Postgres tests skip without a database and run in CI); CI green on every merged PR.
+Result: **157 passed** locally (6 Postgres tests skip without a database and run in CI); CI green on every merged PR.
 
 ### 5. Deployment
 
@@ -181,7 +181,7 @@ Release flow: feature branch → PR → CI + Netlify deploy preview → merge �
 | Validation pass rate (live) | **50% standard, 98% assisted** (20/40, 39/40) | 80 runs with `gpt-4o-mini` |
 | Forbidden phrases (live) | **0** in 80 runs | Includes prompt-injection and conflicting-source briefs |
 | Retrieval Hit@5 / MRR (offline) | 94% / 0.94 | Keyword-based test embeddings, runs in CI as a regression check |
-| Automated tests | **157 passing** (+5 Postgres tests in CI) | `pytest` |
+| Automated tests | **157 passing** (+6 Postgres tests in CI) | `pytest` |
 | Security review | **4 confirmed issues fixed** (3 medium, 1 low), 0 open | Source-first review with Cloudflare's security-audit method (below) |
 | Main JS bundle (gzip) | **120.6 KB → 105.2 KB (−13%)** | Vite build output, re-measured 2026-11-05 |
 | Largest Contentful Paint (mobile) | **2.75 s → 2.61 s (−5%)** | Lighthouse 12.8.2, mobile preset, median of 3, local production build, re-measured 2026-11-05 |

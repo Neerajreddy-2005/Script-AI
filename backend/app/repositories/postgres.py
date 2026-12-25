@@ -178,7 +178,7 @@ class PostgresRepository:
 			from document_chunks c join documents d on d.id = c.document_id,
 			     to_tsquery('english', %s) q
 			where c.owner_id = %s and d.owner_id = %s and d.status = 'ready'{doc_sql} and c.tsv @@ q
-			order by rank desc
+			order by rank desc, d.filename, c.chunk_index, c.id
 			limit %s""",
 			(tsquery, owner_id, owner_id, *doc_params, k),
 		)
