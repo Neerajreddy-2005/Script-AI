@@ -67,11 +67,12 @@ Unknown fields, including the 1.0 `subscription` field, are ignored.
     ],
     "validation": { "passed": true, "word_count": 372, "target_words": [280, 450], "issues": [] },
     "workflow": [
-      { "name": "retrieve", "status": "ok", "duration_ms": 40, "detail": "3 chunk(s)" },
+      { "name": "retrieve", "status": "ok", "duration_ms": 40, "detail": "5 chunk(s)" },
+      { "name": "check_sources", "status": "ok", "duration_ms": 1200, "detail": "kept 3 of 5" },
       { "name": "draft", "status": "ok", "duration_ms": 3900, "detail": null },
       { "name": "validate", "status": "ok", "duration_ms": 1, "detail": "passed" }
     ],
-    "usage": { "provider": "openai_compatible", "model": "...", "llm_calls": 1,
+    "usage": { "provider": "openai_compatible", "model": "...", "llm_calls": 2,
                "input_tokens": 1830, "output_tokens": 712, "estimated_cost_usd": null },
     "quota": { "limit": 10, "used": 3, "remaining": 7 }
   }
@@ -84,7 +85,7 @@ Unknown fields, including the 1.0 `subscription` field, are ignored.
 |---|---|
 | `disabled` | The knowledge base wasn't requested |
 | `used` | Relevant chunks were retrieved and given to the model |
-| `no_relevant_context` | Nothing passed the relevance gate; the script makes no document claims |
+| `no_relevant_context` | Nothing passed the relevance gate or the passage check; the script makes no document claims |
 | `unavailable` | Retrieval failed; the script was generated without context |
 
 `estimated_cost_usd` is `null` when the per-token cost isn't configured.

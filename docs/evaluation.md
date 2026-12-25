@@ -115,6 +115,24 @@ python -m eval.run_search --split all --live    # all briefs, embedding key from
 docker stop scriptai-eval-db
 ```
 
+## Passage check on a second unseen set
+
+The 2 of 9 above led to a short LLM check that drops passages which don't answer the brief ([ADR-012](decisions.md)). It was built on separate practice briefs, then measured on a new set, frozen before the first run.
+
+- **Documents:** 28 in 3 new libraries: NASA pages on planets, US EPA pages on home care, and Arduino tutorials. They are not in this repository.
+- **Briefs:** 81: 36 related topics without an answer, 36 answerable ones in different words, and 9 unrelated ones.
+- **Run:** once, on 2026-12-26. "Before" is the search with cutoff 0.6; "after" is the same passages after the check with `gpt-4o-mini` at temperature 0. Every result: [`passage_check_results_2026-12-26.json`](../backend/eval/search_test/passage_check_results_2026-12-26.json) (`old` = before, `new` = after).
+
+| Briefs | Before | After |
+|---|---|---|
+| Related topic without an answer returns nothing | 8 of 36 | **33 of 36** |
+| Unrelated topic returns nothing | 8 of 9 | 9 of 9 |
+| Right document among the passages kept | 34 of 36 | 34 of 36 |
+
+- **Cost:** 63 checks, none failed. Each took about 1.1 s (95% within 1.3 s) and about $0.0001.
+- **Still wrong:** three topics kept passages that don't answer them, for example "How to charge a phone from an Arduino board".
+- **Limits:** the author of the check also wrote and labeled the briefs, and nobody else reviewed them. It was one run, and no scripts were written. On the practice briefs the check found 29 of 36, and one brief that needs two documents lost one of them. This set is now used.
+
 ## Known limitations
 
 - The script evaluation uses 20 hand-made briefs, enough for regression testing but not for benchmarking.

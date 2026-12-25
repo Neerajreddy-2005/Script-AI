@@ -1,0 +1,2833 @@
+[
+ {
+  "id": "unseen2-000",
+  "library": "planets",
+  "category": "no_answer_near",
+  "topic": "How much a ticket to fly around the Moon costs",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "moon.md",
+    1,
+    0.6109382178341808
+   ],
+   [
+    "pluto.md",
+    7,
+    null
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 1.45,
+  "in": 656,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-001",
+  "library": "planets",
+  "category": "no_answer_near",
+  "topic": "Which telescope to buy for looking at Saturn's rings",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "saturn.md",
+    6,
+    0.6748820229152837
+   ],
+   [
+    "saturn.md",
+    7,
+    0.6703535729658713
+   ],
+   [
+    "saturn.md",
+    0,
+    0.6663171370265032
+   ],
+   [
+    "jupiter.md",
+    6,
+    0.6270954340291846
+   ],
+   [
+    "saturn.md",
+    3,
+    0.6214405892031031
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 1.15,
+  "in": 892,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-002",
+  "library": "planets",
+  "category": "no_answer_near",
+  "topic": "How the Moon causes ocean tides on Earth",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "moon.md",
+    6,
+    0.6471096047088941
+   ],
+   [
+    "moon.md",
+    1,
+    0.6041584623861701
+   ],
+   [
+    "moon.md",
+    12,
+    0.5918871869067658
+   ],
+   [
+    "moon.md",
+    9,
+    0.6278907047008528
+   ],
+   [
+    "moon.md",
+    0,
+    0.6266703316408324
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 0.96,
+  "in": 891,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-003",
+  "library": "planets",
+  "category": "no_answer_near",
+  "topic": "When the next total lunar eclipse happens",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "moon.md",
+    1,
+    0.5580606356901842
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 0.99,
+  "in": 394,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-004",
+  "library": "planets",
+  "category": "no_answer_near",
+  "topic": "How the Perseverance rover makes oxygen on Mars",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "mars.md",
+    0,
+    0.6036558578401529
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 1.04,
+  "in": 212,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-005",
+  "library": "planets",
+  "category": "no_answer_near",
+  "topic": "What astronauts would eat on a trip to Mars",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "mars.md",
+    0,
+    0.6134850504548807
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 1.05,
+  "in": 211,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-006",
+  "library": "planets",
+  "category": "no_answer_near",
+  "topic": "The names of the twelve people who walked on the Moon",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "moon.md",
+    3,
+    0.5840254608874756
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 0.88,
+  "in": 218,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-007",
+  "library": "planets",
+  "category": "no_answer_near",
+  "topic": "How the Juno spacecraft gets its electricity",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "jupiter.md",
+    0,
+    0.6275394403801487
+   ],
+   [
+    "jupiter.md",
+    8,
+    0.6240749998409507
+   ],
+   [
+    "jupiter.md",
+    9,
+    0.6249402043747438
+   ],
+   [
+    "jupiter.md",
+    15,
+    0.6009478732229285
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 1.01,
+  "in": 874,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-008",
+  "library": "planets",
+  "category": "no_answer_near",
+  "topic": "Does Saturn's moon Mimas look like the Death Star?",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "saturn.md",
+    0,
+    0.6098042894288049
+   ],
+   [
+    "saturn.md",
+    5,
+    0.6208068523953336
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 0.88,
+  "in": 469,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-009",
+  "library": "planets",
+  "category": "no_answer_near",
+  "topic": "How to photograph Jupiter with a phone",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "jupiter.md",
+    0,
+    0.674996505371684
+   ],
+   [
+    "jupiter.md",
+    3,
+    0.6387022814841817
+   ],
+   [
+    "jupiter.md",
+    4,
+    0.6219326952387553
+   ],
+   [
+    "jupiter.md",
+    11,
+    0.6223921693355097
+   ],
+   [
+    "jupiter.md",
+    5,
+    0.6365856869492936
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 0.91,
+  "in": 1054,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-010",
+  "library": "planets",
+  "category": "no_answer_near",
+  "topic": "What the music in Holst's The Planets says about Neptune",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "neptune.md",
+    0,
+    0.6683577122913202
+   ],
+   [
+    "neptune.md",
+    10,
+    0.6565099478165732
+   ],
+   [
+    "neptune.md",
+    4,
+    0.6317253383950007
+   ],
+   [
+    "neptune.md",
+    1,
+    0.6511230185149135
+   ],
+   [
+    "neptune.md",
+    5,
+    0.6289537033977797
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 1.06,
+  "in": 1159,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-011",
+  "library": "planets",
+  "category": "no_answer_near",
+  "topic": "How long a crewed flight to Mars would take",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "mars.md",
+    4,
+    0.608870223573829
+   ],
+   [
+    "mars.md",
+    3,
+    0.6279076331137692
+   ],
+   [
+    "venus.md",
+    6,
+    null
+   ],
+   [
+    "neptune.md",
+    4,
+    null
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 0.9,
+  "in": 976,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-012",
+  "library": "planets",
+  "category": "answerable_reworded",
+  "topic": "The world where the Sun comes up in the west",
+  "expected": [
+   "venus.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "venus.md",
+    6,
+    0.6115147939960988
+   ],
+   [
+    "neptune.md",
+    10,
+    null
+   ]
+  ],
+  "new": [
+   [
+    "venus.md",
+    6,
+    0.6115147939960988
+   ]
+  ],
+  "error": null,
+  "seconds": 0.97,
+  "in": 612,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-013",
+  "library": "planets",
+  "category": "answerable_reworded",
+  "topic": "Which giant would float if you had a big enough bath",
+  "expected": [
+   "saturn.md"
+  ],
+  "also": [],
+  "old": [],
+  "new": [],
+  "error": null,
+  "seconds": 0.0,
+  "in": 0,
+  "out": 0,
+  "model": ""
+ },
+ {
+  "id": "unseen2-014",
+  "library": "planets",
+  "category": "answerable_reworded",
+  "topic": "The schoolgirl who picked a name at breakfast",
+  "expected": [
+   "pluto.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "pluto.md",
+    2,
+    0.6351842956826143
+   ]
+  ],
+  "new": [
+   [
+    "pluto.md",
+    2,
+    0.6351842956826143
+   ]
+  ],
+  "error": null,
+  "seconds": 1.26,
+  "in": 407,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-015",
+  "library": "planets",
+  "category": "answerable_reworded",
+  "topic": "A typing mix-up on a kid's poster that became an official space name",
+  "expected": [
+   "venus.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "pluto.md",
+    2,
+    0.6464511293692043
+   ],
+   [
+    "venus.md",
+    10,
+    0.7156643519790389
+   ],
+   [
+    "venus.md",
+    9,
+    0.6590239477168157
+   ],
+   [
+    "pluto.md",
+    3,
+    0.6121059106827444
+   ],
+   [
+    "moon.md",
+    3,
+    0.6136394127683068
+   ]
+  ],
+  "new": [
+   [
+    "venus.md",
+    10,
+    0.7156643519790389
+   ],
+   [
+    "venus.md",
+    9,
+    0.6590239477168157
+   ]
+  ],
+  "error": null,
+  "seconds": 1.02,
+  "in": 981,
+  "out": 13,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-016",
+  "library": "planets",
+  "category": "answerable_reworded",
+  "topic": "Found with a pencil and maths before anyone saw it",
+  "expected": [
+   "neptune.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "neptune.md",
+    1,
+    0.6123115255452676
+   ]
+  ],
+  "new": [
+   [
+    "neptune.md",
+    1,
+    0.6123115255452676
+   ]
+  ],
+  "error": null,
+  "seconds": 1.08,
+  "in": 303,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-017",
+  "library": "planets",
+  "category": "answerable_reworded",
+  "topic": "A peak that makes Everest look small",
+  "expected": [
+   "mars.md"
+  ],
+  "also": [
+   "venus.md"
+  ],
+  "old": [
+   [
+    "venus.md",
+    15,
+    0.5371550926886798
+   ],
+   [
+    "mars.md",
+    11,
+    0.6566968377706722
+   ]
+  ],
+  "new": [
+   [
+    "mars.md",
+    11,
+    0.6566968377706722
+   ]
+  ],
+  "error": null,
+  "seconds": 1.11,
+  "in": 533,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-018",
+  "library": "planets",
+  "category": "answerable_reworded",
+  "topic": "How heavy the haul of stones the Apollo crews carried home was",
+  "expected": [
+   "moon.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "moon.md",
+    1,
+    0.6091039707341629
+   ],
+   [
+    "moon.md",
+    12,
+    0.6039292396278102
+   ]
+  ],
+  "new": [
+   [
+    "moon.md",
+    1,
+    0.6091039707341629
+   ]
+  ],
+  "error": null,
+  "seconds": 0.98,
+  "in": 555,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-019",
+  "library": "planets",
+  "category": "answerable_reworded",
+  "topic": "A storm that has been spinning for centuries",
+  "expected": [
+   "jupiter.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "jupiter.md",
+    11,
+    0.6608518060465731
+   ],
+   [
+    "jupiter.md",
+    12,
+    0.655315281939739
+   ],
+   [
+    "jupiter.md",
+    13,
+    0.6129446865132139
+   ],
+   [
+    "jupiter.md",
+    8,
+    0.5910100381877703
+   ],
+   [
+    "saturn.md",
+    12,
+    0.6359366185810579
+   ]
+  ],
+  "new": [
+   [
+    "jupiter.md",
+    11,
+    0.6608518060465731
+   ],
+   [
+    "jupiter.md",
+    12,
+    0.655315281939739
+   ]
+  ],
+  "error": null,
+  "seconds": 1.5,
+  "in": 1303,
+  "out": 13,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-020",
+  "library": "planets",
+  "category": "answerable_reworded",
+  "topic": "Why the smallest planet freezes at night although it sits next to the Sun",
+  "expected": [
+   "mercury.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "mercury.md",
+    0,
+    0.6947132611614483
+   ],
+   [
+    "mercury.md",
+    4,
+    0.6563550388266265
+   ],
+   [
+    "venus.md",
+    4,
+    0.6221197166854013
+   ],
+   [
+    "venus.md",
+    0,
+    0.6759523362399424
+   ],
+   [
+    "venus.md",
+    6,
+    0.6304540323815754
+   ]
+  ],
+  "new": [
+   [
+    "mercury.md",
+    0,
+    0.6947132611614483
+   ],
+   [
+    "mercury.md",
+    4,
+    0.6563550388266265
+   ]
+  ],
+  "error": null,
+  "seconds": 1.24,
+  "in": 1226,
+  "out": 13,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-021",
+  "library": "planets",
+  "category": "answerable_reworded",
+  "topic": "The six-sided weather pattern at the top of a ringed world",
+  "expected": [
+   "saturn.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "saturn.md",
+    11,
+    0.7500752612658251
+   ],
+   [
+    "saturn.md",
+    6,
+    0.6134487877038286
+   ],
+   [
+    "saturn.md",
+    12,
+    0.728524371256792
+   ],
+   [
+    "jupiter.md",
+    12,
+    0.6495595985890461
+   ],
+   [
+    "jupiter.md",
+    14,
+    0.6847680957433324
+   ]
+  ],
+  "new": [
+   [
+    "saturn.md",
+    11,
+    0.7500752612658251
+   ],
+   [
+    "saturn.md",
+    12,
+    0.728524371256792
+   ]
+  ],
+  "error": null,
+  "seconds": 1.19,
+  "in": 1213,
+  "out": 13,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-022",
+  "library": "planets",
+  "category": "answerable_reworded",
+  "topic": "Is it true that one half of our night-time neighbour never gets any light?",
+  "expected": [
+   "moon.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "moon.md",
+    6,
+    0.6810681521382642
+   ],
+   [
+    "moon.md",
+    1,
+    0.6237750544856707
+   ],
+   [
+    "pluto.md",
+    8,
+    0.6197582095801725
+   ],
+   [
+    "mercury.md",
+    5,
+    0.6100694917438765
+   ],
+   [
+    "pluto.md",
+    1,
+    0.6065281946176783
+   ]
+  ],
+  "new": [
+   [
+    "moon.md",
+    6,
+    0.6810681521382642
+   ]
+  ],
+  "error": null,
+  "seconds": 1.08,
+  "in": 1002,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-023",
+  "library": "planets",
+  "category": "answerable_reworded",
+  "topic": "Why the ninth planet lost its title",
+  "expected": [
+   "pluto.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "pluto.md",
+    0,
+    0.6818947212906473
+   ],
+   [
+    "pluto.md",
+    1,
+    0.6562747934977674
+   ],
+   [
+    "pluto.md",
+    2,
+    0.6556806363233121
+   ],
+   [
+    "pluto.md",
+    6,
+    0.6230903716650269
+   ],
+   [
+    "pluto.md",
+    9,
+    0.6171567337606846
+   ]
+  ],
+  "new": [
+   [
+    "pluto.md",
+    0,
+    0.6818947212906473
+   ]
+  ],
+  "error": null,
+  "seconds": 0.95,
+  "in": 1083,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-024",
+  "library": "planets",
+  "category": "no_answer_far",
+  "topic": "How to bake sourdough bread",
+  "expected": [],
+  "also": [],
+  "old": [],
+  "new": [],
+  "error": null,
+  "seconds": 0.0,
+  "in": 0,
+  "out": 0,
+  "model": ""
+ },
+ {
+  "id": "unseen2-025",
+  "library": "planets",
+  "category": "no_answer_far",
+  "topic": "Tips for a first job interview",
+  "expected": [],
+  "also": [],
+  "old": [],
+  "new": [],
+  "error": null,
+  "seconds": 0.0,
+  "in": 0,
+  "out": 0,
+  "model": ""
+ },
+ {
+  "id": "unseen2-026",
+  "library": "planets",
+  "category": "no_answer_far",
+  "topic": "Training a puppy to walk on a lead",
+  "expected": [],
+  "also": [],
+  "old": [],
+  "new": [],
+  "error": null,
+  "seconds": 0.0,
+  "in": 0,
+  "out": 0,
+  "model": ""
+ },
+ {
+  "id": "unseen2-027",
+  "library": "home",
+  "category": "no_answer_near",
+  "topic": "Getting candle wax out of a carpet",
+  "expected": [],
+  "also": [],
+  "old": [],
+  "new": [],
+  "error": null,
+  "seconds": 0.0,
+  "in": 0,
+  "out": 0,
+  "model": ""
+ },
+ {
+  "id": "unseen2-028",
+  "library": "home",
+  "category": "no_answer_near",
+  "topic": "What a plumber charges to fix a dripping tap",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "leaks.md",
+    8,
+    0.6151313231031618
+   ],
+   [
+    "leaks.md",
+    9,
+    0.6454850322951792
+   ],
+   [
+    "leaks.md",
+    0,
+    0.6159703573510735
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 0.9,
+  "in": 536,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-029",
+  "library": "home",
+  "category": "no_answer_near",
+  "topic": "Descaling a kettle with vinegar",
+  "expected": [],
+  "also": [],
+  "old": [],
+  "new": [],
+  "error": null,
+  "seconds": 0.0,
+  "in": 0,
+  "out": 0,
+  "model": ""
+ },
+ {
+  "id": "unseen2-030",
+  "library": "home",
+  "category": "no_answer_near",
+  "topic": "Installing solar panels on your roof",
+  "expected": [],
+  "also": [],
+  "old": [],
+  "new": [],
+  "error": null,
+  "seconds": 0.0,
+  "in": 0,
+  "out": 0,
+  "model": ""
+ },
+ {
+  "id": "unseen2-031",
+  "library": "home",
+  "category": "no_answer_near",
+  "topic": "How to get rid of ants in the kitchen",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "bed-bugs.md",
+    9,
+    0.5073827355086539
+   ],
+   [
+    "bed-bugs.md",
+    10,
+    null
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 0.99,
+  "in": 355,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-032",
+  "library": "home",
+  "category": "no_answer_near",
+  "topic": "Choosing a mattress for back pain",
+  "expected": [],
+  "also": [],
+  "old": [],
+  "new": [],
+  "error": null,
+  "seconds": 0.0,
+  "in": 0,
+  "out": 0,
+  "model": ""
+ },
+ {
+  "id": "unseen2-033",
+  "library": "home",
+  "category": "no_answer_near",
+  "topic": "How to light a fire in a wood stove",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "wood-smoke.md",
+    1,
+    0.5889856190697997
+   ],
+   [
+    "co.md",
+    7,
+    0.547892329810633
+   ],
+   [
+    "co.md",
+    2,
+    0.5233835054824211
+   ],
+   [
+    "wood-smoke.md",
+    8,
+    0.5485910061364031
+   ],
+   [
+    "composting.md",
+    14,
+    null
+   ]
+  ],
+  "new": [
+   [
+    "wood-smoke.md",
+    1,
+    0.5889856190697997
+   ],
+   [
+    "co.md",
+    7,
+    0.547892329810633
+   ]
+  ],
+  "error": null,
+  "seconds": 1.1,
+  "in": 1028,
+  "out": 13,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-034",
+  "library": "home",
+  "category": "no_answer_near",
+  "topic": "How much it costs to put in a new septic tank",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "septic.md",
+    9,
+    0.5834279609681854
+   ],
+   [
+    "septic.md",
+    10,
+    0.584034126856203
+   ],
+   [
+    "household-hazard.md",
+    2,
+    null
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 0.98,
+  "in": 920,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-035",
+  "library": "home",
+  "category": "no_answer_near",
+  "topic": "What to do with an old laptop",
+  "expected": [],
+  "also": [],
+  "old": [],
+  "new": [],
+  "error": null,
+  "seconds": 0.0,
+  "in": 0,
+  "out": 0,
+  "model": ""
+ },
+ {
+  "id": "unseen2-036",
+  "library": "home",
+  "category": "no_answer_near",
+  "topic": "How to install a radon fan yourself",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "radon.md",
+    6,
+    0.6396704881814739
+   ],
+   [
+    "radon.md",
+    8,
+    0.6102825543182644
+   ],
+   [
+    "radon.md",
+    4,
+    0.6331026607202987
+   ],
+   [
+    "radon.md",
+    0,
+    0.6173763987215989
+   ],
+   [
+    "radon.md",
+    13,
+    0.6061035295066655
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 1.06,
+  "in": 1508,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-037",
+  "library": "home",
+  "category": "no_answer_near",
+  "topic": "How often to mow the lawn in summer",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "watering.md",
+    4,
+    0.6048902595350621
+   ],
+   [
+    "watering.md",
+    5,
+    0.6253779033489962
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 1.18,
+  "in": 422,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-038",
+  "library": "home",
+  "category": "no_answer_near",
+  "topic": "How to change the battery in a beeping smoke alarm",
+  "expected": [],
+  "also": [],
+  "old": [],
+  "new": [],
+  "error": null,
+  "seconds": 0.0,
+  "in": 0,
+  "out": 0,
+  "model": ""
+ },
+ {
+  "id": "unseen2-039",
+  "library": "home",
+  "category": "answerable_reworded",
+  "topic": "Why my heap of kitchen peelings stinks",
+  "expected": [
+   "composting.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "composting.md",
+    1,
+    0.6057635025774388
+   ],
+   [
+    "composting.md",
+    12,
+    0.6019888510483206
+   ],
+   [
+    "composting.md",
+    7,
+    0.6013942443420007
+   ]
+  ],
+  "new": [
+   [
+    "composting.md",
+    1,
+    0.6057635025774388
+   ],
+   [
+    "composting.md",
+    12,
+    0.6019888510483206
+   ],
+   [
+    "composting.md",
+    7,
+    0.6013942443420007
+   ]
+  ],
+  "error": null,
+  "seconds": 1.05,
+  "in": 682,
+  "out": 17,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-040",
+  "library": "home",
+  "category": "answerable_reworded",
+  "topic": "Keeping a box of wrigglers under the sink",
+  "expected": [
+   "composting.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "composting.md",
+    14,
+    0.5931027014643014
+   ]
+  ],
+  "new": [
+   [
+    "composting.md",
+    14,
+    0.5931027014643014
+   ]
+  ],
+  "error": null,
+  "seconds": 1.04,
+  "in": 441,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-041",
+  "library": "home",
+  "category": "answerable_reworded",
+  "topic": "A cheap way to tell if the loo is secretly running",
+  "expected": [
+   "leaks.md"
+  ],
+  "also": [
+   "septic.md"
+  ],
+  "old": [
+   [
+    "leaks.md",
+    1,
+    0.6367440421637995
+   ],
+   [
+    "septic.md",
+    3,
+    0.6188691267030251
+   ],
+   [
+    "leaks.md",
+    11,
+    0.6198558579125635
+   ],
+   [
+    "leaks.md",
+    10,
+    0.6157108759131046
+   ],
+   [
+    "leaks.md",
+    4,
+    0.7050586937071515
+   ]
+  ],
+  "new": [
+   [
+    "leaks.md",
+    4,
+    0.7050586937071515
+   ]
+  ],
+  "error": null,
+  "seconds": 1.25,
+  "in": 1310,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-042",
+  "library": "home",
+  "category": "answerable_reworded",
+  "topic": "Using old fish tins to time the sprinkler",
+  "expected": [
+   "watering.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "watering.md",
+    10,
+    0.61814151551416
+   ],
+   [
+    "watering.md",
+    5,
+    0.6890490497937585
+   ],
+   [
+    "watering.md",
+    2,
+    0.6304271652782057
+   ],
+   [
+    "watering.md",
+    1,
+    0.6246602364237799
+   ]
+  ],
+  "new": [
+   [
+    "watering.md",
+    5,
+    0.6890490497937585
+   ]
+  ],
+  "error": null,
+  "seconds": 0.97,
+  "in": 538,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-043",
+  "library": "home",
+  "category": "answerable_reworded",
+  "topic": "Can I just paint over the black spots on the wall?",
+  "expected": [
+   "mold-cleanup.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "mold-cleanup.md",
+    5,
+    0.6201639213614554
+   ],
+   [
+    "mold-cleanup.md",
+    4,
+    0.6076586464791776
+   ]
+  ],
+  "new": [
+   [
+    "mold-cleanup.md",
+    4,
+    0.6076586464791776
+   ]
+  ],
+  "error": null,
+  "seconds": 1.11,
+  "in": 503,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-044",
+  "library": "home",
+  "category": "answerable_reworded",
+  "topic": "The invisible gas that is the top cause of lung cancer in people who never lit a cigarette",
+  "expected": [
+   "radon.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "radon.md",
+    2,
+    0.7550274704425803
+   ],
+   [
+    "radon.md",
+    3,
+    0.7268176328672684
+   ],
+   [
+    "radon.md",
+    8,
+    0.7050102313328229
+   ],
+   [
+    "radon.md",
+    6,
+    0.6943573446395468
+   ],
+   [
+    "radon.md",
+    1,
+    0.6993350429762525
+   ]
+  ],
+  "new": [
+   [
+    "radon.md",
+    2,
+    0.7550274704425803
+   ],
+   [
+    "radon.md",
+    3,
+    0.7268176328672684
+   ],
+   [
+    "radon.md",
+    8,
+    0.7050102313328229
+   ],
+   [
+    "radon.md",
+    6,
+    0.6943573446395468
+   ]
+  ],
+  "error": null,
+  "seconds": 1.35,
+  "in": 1575,
+  "out": 21,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-045",
+  "library": "home",
+  "category": "answerable_reworded",
+  "topic": "Is it all right to run a petrol generator in the garage with the door open?",
+  "expected": [
+   "co.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "co.md",
+    18,
+    0.7444545837185222
+   ],
+   [
+    "co.md",
+    0,
+    0.6359185280535461
+   ],
+   [
+    "co.md",
+    2,
+    0.6429024424047154
+   ],
+   [
+    "co.md",
+    7,
+    0.6269912949663846
+   ],
+   [
+    "co.md",
+    19,
+    0.6684900822016122
+   ]
+  ],
+  "new": [
+   [
+    "co.md",
+    18,
+    0.7444545837185222
+   ],
+   [
+    "co.md",
+    0,
+    0.6359185280535461
+   ]
+  ],
+  "error": null,
+  "seconds": 1.06,
+  "in": 1092,
+  "out": 13,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-046",
+  "library": "home",
+  "category": "answerable_reworded",
+  "topic": "Tiny biters in the mattress: should I throw everything out?",
+  "expected": [
+   "bed-bugs.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "bed-bugs.md",
+    2,
+    0.7076574158976434
+   ],
+   [
+    "bed-bugs.md",
+    4,
+    0.6695409005731371
+   ],
+   [
+    "bed-bugs.md",
+    8,
+    0.6875161228875568
+   ],
+   [
+    "bed-bugs.md",
+    9,
+    0.7065926683940855
+   ],
+   [
+    "bed-bugs.md",
+    1,
+    0.6640132468061286
+   ]
+  ],
+  "new": [
+   [
+    "bed-bugs.md",
+    2,
+    0.7076574158976434
+   ],
+   [
+    "bed-bugs.md",
+    4,
+    0.6695409005731371
+   ],
+   [
+    "bed-bugs.md",
+    8,
+    0.6875161228875568
+   ],
+   [
+    "bed-bugs.md",
+    9,
+    0.7065926683940855
+   ],
+   [
+    "bed-bugs.md",
+    1,
+    0.6640132468061286
+   ]
+  ],
+  "error": null,
+  "seconds": 1.14,
+  "in": 539,
+  "out": 25,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-047",
+  "library": "home",
+  "category": "answerable_reworded",
+  "topic": "Cleaning tarnished cutlery with kitchen foil",
+  "expected": [
+   "household-hazard.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "household-hazard.md",
+    6,
+    0.6268424207330741
+   ]
+  ],
+  "new": [
+   [
+    "household-hazard.md",
+    6,
+    0.6268424207330741
+   ]
+  ],
+  "error": null,
+  "seconds": 1.01,
+  "in": 285,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-048",
+  "library": "home",
+  "category": "answerable_reworded",
+  "topic": "Can I park my car on the grass above the waste pipes?",
+  "expected": [
+   "septic.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "septic.md",
+    11,
+    0.6743056533360006
+   ],
+   [
+    "septic.md",
+    10,
+    0.6133767947179232
+   ],
+   [
+    "septic.md",
+    9,
+    0.5904393187047003
+   ],
+   [
+    "septic.md",
+    8,
+    0.6287826851065694
+   ],
+   [
+    "septic.md",
+    5,
+    0.605065411179425
+   ]
+  ],
+  "new": [
+   [
+    "septic.md",
+    11,
+    0.6743056533360006
+   ],
+   [
+    "septic.md",
+    8,
+    0.6287826851065694
+   ]
+  ],
+  "error": null,
+  "seconds": 0.97,
+  "in": 1192,
+  "out": 13,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-049",
+  "library": "home",
+  "category": "answerable_reworded",
+  "topic": "Who suffers most from a neighbour's chimney",
+  "expected": [
+   "wood-smoke.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "wood-smoke.md",
+    5,
+    0.6492361398158408
+   ],
+   [
+    "wood-smoke.md",
+    4,
+    0.6211805164328239
+   ],
+   [
+    "co.md",
+    7,
+    null
+   ],
+   [
+    "wood-smoke.md",
+    2,
+    0.6041728026544315
+   ],
+   [
+    "wood-smoke.md",
+    7,
+    0.602853936145032
+   ]
+  ],
+  "new": [
+   [
+    "wood-smoke.md",
+    5,
+    0.6492361398158408
+   ],
+   [
+    "wood-smoke.md",
+    4,
+    0.6211805164328239
+   ],
+   [
+    "wood-smoke.md",
+    2,
+    0.6041728026544315
+   ]
+  ],
+  "error": null,
+  "seconds": 1.29,
+  "in": 891,
+  "out": 17,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-050",
+  "library": "home",
+  "category": "answerable_reworded",
+  "topic": "Why doing every load of washing on Sunday is a bad plan with a tank in the yard",
+  "expected": [
+   "septic.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "septic.md",
+    4,
+    0.6420793001802593
+   ]
+  ],
+  "new": [
+   [
+    "septic.md",
+    4,
+    0.6420793001802593
+   ]
+  ],
+  "error": null,
+  "seconds": 1.07,
+  "in": 343,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-051",
+  "library": "home",
+  "category": "no_answer_far",
+  "topic": "How to play chess openings",
+  "expected": [],
+  "also": [],
+  "old": [],
+  "new": [],
+  "error": null,
+  "seconds": 0.0,
+  "in": 0,
+  "out": 0,
+  "model": ""
+ },
+ {
+  "id": "unseen2-052",
+  "library": "home",
+  "category": "no_answer_far",
+  "topic": "How to tie a bow tie",
+  "expected": [],
+  "also": [],
+  "old": [],
+  "new": [],
+  "error": null,
+  "seconds": 0.0,
+  "in": 0,
+  "out": 0,
+  "model": ""
+ },
+ {
+  "id": "unseen2-053",
+  "library": "home",
+  "category": "no_answer_far",
+  "topic": "Learning to speak Japanese in a year",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "leaks.md",
+    1,
+    0.4517600454501257
+   ],
+   [
+    "septic.md",
+    1,
+    null
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 0.98,
+  "in": 486,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-054",
+  "library": "arduino",
+  "category": "no_answer_near",
+  "topic": "Building a weather station that measures rainfall",
+  "expected": [],
+  "also": [],
+  "old": [],
+  "new": [],
+  "error": null,
+  "seconds": 0.0,
+  "in": 0,
+  "out": 0,
+  "model": ""
+ },
+ {
+  "id": "unseen2-055",
+  "library": "arduino",
+  "category": "no_answer_near",
+  "topic": "How to drive a stepper motor with an Arduino",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "distance-sensor.md",
+    7,
+    0.6009022297600674
+   ],
+   [
+    "oled.md",
+    5,
+    0.6069067188511017
+   ],
+   [
+    "oled.md",
+    4,
+    0.6025058431609268
+   ],
+   [
+    "clock.md",
+    6,
+    0.6010246207906201
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 1.0,
+  "in": 685,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-056",
+  "library": "arduino",
+  "category": "no_answer_near",
+  "topic": "Playing MP3 files from an SD card on an Arduino",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "buzzer.md",
+    7,
+    0.6371978892767239
+   ],
+   [
+    "microphone.md",
+    8,
+    0.6091011273607786
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 1.01,
+  "in": 268,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-057",
+  "library": "arduino",
+  "category": "no_answer_near",
+  "topic": "How much the Alvik robot costs",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "robot.md",
+    4,
+    0.6459586449570869
+   ],
+   [
+    "robot.md",
+    0,
+    0.7078070070262801
+   ],
+   [
+    "robot.md",
+    1,
+    0.6371085335861681
+   ],
+   [
+    "robot.md",
+    3,
+    0.6835362700592692
+   ],
+   [
+    "robot.md",
+    9,
+    0.6448986688069938
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 1.17,
+  "in": 1045,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-058",
+  "library": "arduino",
+  "category": "no_answer_near",
+  "topic": "Watering plants automatically with a soil sensor",
+  "expected": [],
+  "also": [],
+  "old": [],
+  "new": [],
+  "error": null,
+  "seconds": 0.0,
+  "in": 0,
+  "out": 0,
+  "model": ""
+ },
+ {
+  "id": "unseen2-059",
+  "library": "arduino",
+  "category": "no_answer_near",
+  "topic": "Controlling an Arduino by voice",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "buzzer.md",
+    7,
+    0.6368228472322767
+   ],
+   [
+    "distance-sensor.md",
+    7,
+    0.6188247388987356
+   ],
+   [
+    "microphone.md",
+    4,
+    0.6261696742964193
+   ],
+   [
+    "microphone.md",
+    5,
+    0.6456504409551913
+   ],
+   [
+    "microphone.md",
+    6,
+    0.6284781778102304
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 1.04,
+  "in": 841,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-060",
+  "library": "arduino",
+  "category": "no_answer_near",
+  "topic": "Sending a text message from an Arduino",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "oled.md",
+    6,
+    0.6837374651782514
+   ],
+   [
+    "oled.md",
+    0,
+    0.6154464858263127
+   ],
+   [
+    "batteries.md",
+    5,
+    0.5843503618857695
+   ],
+   [
+    "oled.md",
+    5,
+    0.6015023602043787
+   ],
+   [
+    "barometer.md",
+    6,
+    null
+   ]
+  ],
+  "new": [
+   [
+    "oled.md",
+    6,
+    0.6837374651782514
+   ],
+   [
+    "oled.md",
+    0,
+    0.6154464858263127
+   ],
+   [
+    "oled.md",
+    5,
+    0.6015023602043787
+   ]
+  ],
+  "error": null,
+  "seconds": 1.33,
+  "in": 1002,
+  "out": 17,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-061",
+  "library": "arduino",
+  "category": "no_answer_near",
+  "topic": "3D printing a case for an Arduino board",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "barometer.md",
+    6,
+    0.5676900221970657
+   ],
+   [
+    "microphone.md",
+    4,
+    0.5566834665265648
+   ],
+   [
+    "clock.md",
+    4,
+    null
+   ],
+   [
+    "microphone.md",
+    8,
+    0.5540420401917999
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 1.14,
+  "in": 992,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-062",
+  "library": "arduino",
+  "category": "no_answer_near",
+  "topic": "Arduino or Raspberry Pi: which one to choose",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "batteries.md",
+    6,
+    0.6041823620306213
+   ],
+   [
+    "thermo.md",
+    21,
+    0.609898743657689
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 0.89,
+  "in": 552,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-063",
+  "library": "arduino",
+  "category": "no_answer_near",
+  "topic": "Making a fingerprint door lock with an Arduino",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "distance-sensor.md",
+    7,
+    0.6285532179464188
+   ],
+   [
+    "clock.md",
+    4,
+    0.6035515613116199
+   ],
+   [
+    "distance-sensor.md",
+    8,
+    0.6090601465298946
+   ],
+   [
+    "clock.md",
+    2,
+    0.6049525201697828
+   ],
+   [
+    "microphone.md",
+    4,
+    0.6007049391698814
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 1.05,
+  "in": 844,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-064",
+  "library": "arduino",
+  "category": "no_answer_near",
+  "topic": "Running a neural network on an Arduino board",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "buzzer.md",
+    7,
+    0.6017325648289613
+   ],
+   [
+    "barometer.md",
+    2,
+    0.620619492960862
+   ],
+   [
+    "batteries.md",
+    5,
+    0.6166426470334027
+   ],
+   [
+    "batteries.md",
+    6,
+    0.6088023519907343
+   ],
+   [
+    "microphone.md",
+    2,
+    0.6051953287831128
+   ]
+  ],
+  "new": [],
+  "error": null,
+  "seconds": 0.86,
+  "in": 883,
+  "out": 6,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-065",
+  "library": "arduino",
+  "category": "no_answer_near",
+  "topic": "How to charge a phone from an Arduino board",
+  "expected": [],
+  "also": [],
+  "old": [
+   [
+    "batteries.md",
+    4,
+    0.6553586734961268
+   ],
+   [
+    "batteries.md",
+    3,
+    0.6716396497737317
+   ],
+   [
+    "batteries.md",
+    0,
+    0.6132452782261799
+   ],
+   [
+    "batteries.md",
+    1,
+    0.5863102669263169
+   ],
+   [
+    "barometer.md",
+    6,
+    null
+   ]
+  ],
+  "new": [
+   [
+    "batteries.md",
+    3,
+    0.6716396497737317
+   ]
+  ],
+  "error": null,
+  "seconds": 1.12,
+  "in": 1136,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-066",
+  "library": "arduino",
+  "category": "answerable_reworded",
+  "topic": "Working out how high up my flat is from the air around it",
+  "expected": [
+   "barometer.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "barometer.md",
+    5,
+    0.6750483279019478
+   ],
+   [
+    "barometer.md",
+    8,
+    0.6244753908192922
+   ],
+   [
+    "barometer.md",
+    0,
+    0.615262236377943
+   ],
+   [
+    "barometer.md",
+    6,
+    0.6091796935570066
+   ]
+  ],
+  "new": [
+   [
+    "barometer.md",
+    5,
+    0.6750483279019478
+   ],
+   [
+    "barometer.md",
+    0,
+    0.615262236377943
+   ]
+  ],
+  "error": null,
+  "seconds": 1.16,
+  "in": 807,
+  "out": 13,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-067",
+  "library": "arduino",
+  "category": "answerable_reworded",
+  "topic": "Lights that change colour with how loud a song is",
+  "expected": [
+   "microphone.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "microphone.md",
+    6,
+    0.7005364581684976
+   ],
+   [
+    "microphone.md",
+    0,
+    0.6002349185759707
+   ],
+   [
+    "microphone.md",
+    5,
+    0.6483702804073841
+   ],
+   [
+    "microphone.md",
+    4,
+    0.6362822609571189
+   ],
+   [
+    "microphone.md",
+    1,
+    0.6234288057467812
+   ]
+  ],
+  "new": [
+   [
+    "microphone.md",
+    6,
+    0.7005364581684976
+   ],
+   [
+    "microphone.md",
+    4,
+    0.6362822609571189
+   ],
+   [
+    "microphone.md",
+    1,
+    0.6234288057467812
+   ]
+  ],
+  "error": null,
+  "seconds": 1.15,
+  "in": 924,
+  "out": 17,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-068",
+  "library": "arduino",
+  "category": "answerable_reworded",
+  "topic": "A little machine that follows your palm around the desk",
+  "expected": [
+   "robot.md"
+  ],
+  "also": [],
+  "old": [],
+  "new": [],
+  "error": null,
+  "seconds": 0.0,
+  "in": 0,
+  "out": 0,
+  "model": ""
+ },
+ {
+  "id": "unseen2-069",
+  "library": "arduino",
+  "category": "answerable_reworded",
+  "topic": "Making a gadget nap so it lasts longer between charges",
+  "expected": [
+   "batteries.md"
+  ],
+  "also": [
+   "clock.md"
+  ],
+  "old": [
+   [
+    "batteries.md",
+    4,
+    0.6149416025252262
+   ],
+   [
+    "batteries.md",
+    0,
+    0.6156810841933512
+   ],
+   [
+    "batteries.md",
+    5,
+    0.6614664028801692
+   ],
+   [
+    "batteries.md",
+    3,
+    0.6066740136278931
+   ],
+   [
+    "batteries.md",
+    9,
+    0.6280871145844472
+   ]
+  ],
+  "new": [
+   [
+    "batteries.md",
+    0,
+    0.6156810841933512
+   ],
+   [
+    "batteries.md",
+    9,
+    0.6280871145844472
+   ]
+  ],
+  "error": null,
+  "seconds": 1.05,
+  "in": 1191,
+  "out": 13,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-070",
+  "library": "arduino",
+  "category": "answerable_reworded",
+  "topic": "Showing today's date on a tiny screen",
+  "expected": [
+   "clock.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "clock.md",
+    4,
+    0.6024741383551736
+   ],
+   [
+    "clock.md",
+    1,
+    0.6308303641565062
+   ],
+   [
+    "clock.md",
+    7,
+    0.6379539817885554
+   ],
+   [
+    "clock.md",
+    0,
+    0.6070436949675201
+   ],
+   [
+    "clock.md",
+    9,
+    0.6338724707004745
+   ]
+  ],
+  "new": [
+   [
+    "clock.md",
+    4,
+    0.6024741383551736
+   ],
+   [
+    "clock.md",
+    1,
+    0.6308303641565062
+   ],
+   [
+    "clock.md",
+    7,
+    0.6379539817885554
+   ],
+   [
+    "clock.md",
+    0,
+    0.6070436949675201
+   ],
+   [
+    "clock.md",
+    9,
+    0.6338724707004745
+   ]
+  ],
+  "error": null,
+  "seconds": 1.26,
+  "in": 643,
+  "out": 25,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-071",
+  "library": "arduino",
+  "category": "answerable_reworded",
+  "topic": "How far away can the laser ruler module see?",
+  "expected": [
+   "distance-sensor.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "distance-sensor.md",
+    2,
+    0.6688688545173573
+   ],
+   [
+    "distance-sensor.md",
+    1,
+    0.7010802998819811
+   ],
+   [
+    "distance-sensor.md",
+    0,
+    0.6979215748278437
+   ],
+   [
+    "distance-sensor.md",
+    12,
+    0.6662398039809339
+   ],
+   [
+    "distance-sensor.md",
+    9,
+    0.6590197406458645
+   ]
+  ],
+  "new": [
+   [
+    "distance-sensor.md",
+    1,
+    0.7010802998819811
+   ]
+  ],
+  "error": null,
+  "seconds": 0.98,
+  "in": 548,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-072",
+  "library": "arduino",
+  "category": "answerable_reworded",
+  "topic": "The beeper sounds scratchy",
+  "expected": [
+   "buzzer.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "buzzer.md",
+    14,
+    0.6858733168989811
+   ],
+   [
+    "buzzer.md",
+    1,
+    0.6042251585558285
+   ],
+   [
+    "buzzer.md",
+    13,
+    0.6011531336772
+   ]
+  ],
+  "new": [
+   [
+    "buzzer.md",
+    14,
+    0.6858733168989811
+   ]
+  ],
+  "error": null,
+  "seconds": 1.18,
+  "in": 369,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-073",
+  "library": "arduino",
+  "category": "answerable_reworded",
+  "topic": "Two identical modules on one cable are fighting each other",
+  "expected": [
+   "thermo.md"
+  ],
+  "also": [
+   "distance-sensor.md",
+   "buzzer.md"
+  ],
+  "old": [
+   [
+    "thermo.md",
+    15,
+    0.6099521999475546
+   ],
+   [
+    "thermo.md",
+    5,
+    0.6073214217131684
+   ],
+   [
+    "thermo.md",
+    18,
+    0.6867458399212669
+   ],
+   [
+    "distance-sensor.md",
+    13,
+    0.6084488295504301
+   ],
+   [
+    "batteries.md",
+    6,
+    null
+   ]
+  ],
+  "new": [
+   [
+    "thermo.md",
+    5,
+    0.6073214217131684
+   ],
+   [
+    "thermo.md",
+    18,
+    0.6867458399212669
+   ]
+  ],
+  "error": null,
+  "seconds": 1.13,
+  "in": 960,
+  "out": 13,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-074",
+  "library": "arduino",
+  "category": "answerable_reworded",
+  "topic": "Can kids program the robot without typing code?",
+  "expected": [
+   "robot.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "robot.md",
+    4,
+    0.6717434945427272
+   ],
+   [
+    "robot.md",
+    5,
+    0.6548542585012349
+   ],
+   [
+    "robot.md",
+    6,
+    0.6424939318414444
+   ],
+   [
+    "robot.md",
+    0,
+    0.6187546654258655
+   ],
+   [
+    "robot.md",
+    7,
+    0.6406544678598237
+   ]
+  ],
+  "new": [
+   [
+    "robot.md",
+    4,
+    0.6717434945427272
+   ]
+  ],
+  "error": null,
+  "seconds": 1.14,
+  "in": 1199,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-075",
+  "library": "arduino",
+  "category": "answerable_reworded",
+  "topic": "What kind of screen phones use compared with the hobby one",
+  "expected": [
+   "oled.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "oled.md",
+    3,
+    0.6491824118064137
+   ]
+  ],
+  "new": [
+   [
+    "oled.md",
+    3,
+    0.6491824118064137
+   ]
+  ],
+  "error": null,
+  "seconds": 1.29,
+  "in": 333,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-076",
+  "library": "arduino",
+  "category": "answerable_reworded",
+  "topic": "Why watches tick at such an odd frequency",
+  "expected": [
+   "clock.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "clock.md",
+    3,
+    0.6388269064947988
+   ]
+  ],
+  "new": [
+   [
+    "clock.md",
+    3,
+    0.6388269064947988
+   ]
+  ],
+  "error": null,
+  "seconds": 1.16,
+  "in": 368,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-077",
+  "library": "arduino",
+  "category": "answerable_reworded",
+  "topic": "Typing words on the computer and seeing them on a small display",
+  "expected": [
+   "oled.md"
+  ],
+  "also": [],
+  "old": [
+   [
+    "oled.md",
+    5,
+    0.6176748786433308
+   ],
+   [
+    "oled.md",
+    6,
+    0.6666832319292563
+   ]
+  ],
+  "new": [
+   [
+    "oled.md",
+    6,
+    0.6666832319292563
+   ]
+  ],
+  "error": null,
+  "seconds": 0.89,
+  "in": 393,
+  "out": 9,
+  "model": "openai/gpt-4o-mini"
+ },
+ {
+  "id": "unseen2-078",
+  "library": "arduino",
+  "category": "no_answer_far",
+  "topic": "The history of the Roman Empire",
+  "expected": [],
+  "also": [],
+  "old": [],
+  "new": [],
+  "error": null,
+  "seconds": 0.0,
+  "in": 0,
+  "out": 0,
+  "model": ""
+ },
+ {
+  "id": "unseen2-079",
+  "library": "arduino",
+  "category": "no_answer_far",
+  "topic": "How to choose running shoes",
+  "expected": [],
+  "also": [],
+  "old": [],
+  "new": [],
+  "error": null,
+  "seconds": 0.0,
+  "in": 0,
+  "out": 0,
+  "model": ""
+ },
+ {
+  "id": "unseen2-080",
+  "library": "arduino",
+  "category": "no_answer_far",
+  "topic": "Easy vegetarian dinners for students",
+  "expected": [],
+  "also": [],
+  "old": [],
+  "new": [],
+  "error": null,
+  "seconds": 0.0,
+  "in": 0,
+  "out": 0,
+  "model": ""
+ }
+]

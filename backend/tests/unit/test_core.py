@@ -89,6 +89,18 @@ class TestProviders:
 		assert seen["body"]["response_format"] == {"type": "json_object"}
 		assert seen["auth"] == "Bearer k"
 
+	@pytest.mark.parametrize(("asked", "sent"), [(None, 0.7), (0.0, 0.0)])
+	def test_one_call_can_override_the_temperature(self, asked, sent):
+		seen = {}
+
+		def handler(request: httpx.Request):
+			seen.update(json.loads(request.content))
+			return httpx.Response(200, json={"choices": [{"message": {"content": "{}"}}]})
+
+		settings = make_settings(llm_provider="openai_compatible", llm_model="m", llm_temperature=0.7)
+		OpenAICompatibleLLM(settings, mock_client(handler)).complete("sys", "user", temperature=asked)
+		assert seen["temperature"] == sent
+
 	def test_retries_transient_errors_then_succeeds(self, monkeypatch):
 		monkeypatch.setattr("app.services.http.time.sleep", lambda _: None)
 		attempts = {"n": 0}

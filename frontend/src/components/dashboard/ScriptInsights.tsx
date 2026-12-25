@@ -49,7 +49,11 @@ const ScriptInsights = ({ metadata }: { metadata: GenerationMetadata }) => {
         <h3 className="flex items-center gap-2 font-medium text-scriptai-black mb-2">
           <BookOpen className="h-4 w-4 text-scriptai-blue" /> Sources
         </h3>
-        <p className="text-sm text-scriptai-darkgray">{KB_LABEL[kb.status]}</p>
+        {kb.status === "used" && sources.length === 0 ? (
+          <p className="text-sm text-amber-700">Relevant documents were found, but the script doesn&apos;t cite any of them.</p>
+        ) : (
+          <p className="text-sm text-scriptai-darkgray">{KB_LABEL[kb.status]}</p>
+        )}
         {sources.length > 0 && (
           <ul className="mt-2 space-y-2">
             {sources.map((src) => (
@@ -62,9 +66,6 @@ const ScriptInsights = ({ metadata }: { metadata: GenerationMetadata }) => {
               </li>
             ))}
           </ul>
-        )}
-        {kb.status === "used" && sources.length === 0 && (
-          <p className="mt-2 text-xs text-amber-700">Documents were retrieved but the script did not cite any of them.</p>
         )}
       </section>
 

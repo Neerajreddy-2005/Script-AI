@@ -105,9 +105,11 @@ class ScriptWorkflow:
 		self.max_steps = max_steps
 		self.max_revisions = max_revisions
 
-	def run(self, req: GenerateRequest, context: list[ScoredChunk], steps: list[WorkflowStep]) -> WorkflowOutcome:
-		"""`steps` may already contain earlier steps (e.g. retrieval); they count toward the budget."""
-		usage = UsageTotals(model=self.llm.model)
+	def run(
+		self, req: GenerateRequest, context: list[ScoredChunk], steps: list[WorkflowStep], usage: UsageTotals | None = None
+	) -> WorkflowOutcome:
+		"""`steps` and `usage` may already contain earlier steps (e.g. retrieval); steps count toward the budget."""
+		usage = usage or UsageTotals(model=self.llm.model)
 		available = {source_label(i) for i in range(len(context))}
 
 		script, cited = self._step(steps, "draft", self._generate, req, context, usage)

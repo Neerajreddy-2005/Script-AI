@@ -59,11 +59,11 @@ Each record gives the decision, why it was made, and what it costs.
 ## ADR-006: Deterministic validation before any LLM-as-judge
 
 - **Decision:** Script checks are plain Python rules (length band, keywords, call to action, placeholders, citation integrity, tweet length), not a second model call.
-- **Why:** It costs nothing, takes about a millisecond, is reproducible, and can be unit tested. The revision step is the only extra model call, and only assisted mode uses it.
+- **Why:** It costs nothing, takes about a millisecond, is reproducible, and can be unit tested. The revision step is an extra model call only in assisted mode. Whether a passage answers the brief can't be decided by rules, so that check does use a model (ADR-012).
 
 ## ADR-007: A bounded workflow instead of an autonomous agent (no LangGraph)
 
-- **Decision:** A fixed state machine: `retrieve → draft → validate → (revise → validate)*`. The step budget (`MAX_AGENT_STEPS`), revision cap (`MAX_AGENT_REVISIONS`), and one JSON repair retry give a hard upper bound on calls per request.
+- **Decision:** A fixed state machine: `retrieve → check_sources → draft → validate → (revise → validate)*`. The step budget (`MAX_AGENT_STEPS`), revision cap (`MAX_AGENT_REVISIONS`), and one JSON repair retry give a hard upper bound on calls per request.
 - **Why:** The task has no branching, approvals, or resumable state that would justify a framework. The model never chooses tools, URLs, or actions, so there is nothing to exploit through prompt injection.
 - **Revisit when:** human approval steps, publishing to external platforms, or long-running and resumable jobs are added.
 
@@ -94,3 +94,9 @@ Each record gives the decision, why it was made, and what it costs.
 - **Decision:** `POST /api/generate-script/background` checks the quota, returns 202 immediately, runs generation after the response is sent, and emails the result (or the failure) through n8n.
 - **Trade-off:** The task runs in the API process, so a restart during generation loses that job; the user isn't emailed and can retry. A durable job queue (database or Redis) is the upgrade path if that becomes a problem.
 
+## ADR-012: An LLM checks whether the retrieved passages answer the brief
+
+- **Decision:** After retrieval, one short call returns the labels of the passages that help. The others are dropped before the draft. A failed call keeps them all.
+- **Why:** Similarity shows a shared subject, not an answer: on unseen briefs, only 2 of 9 related topics without an answer returned nothing. On 60 practice briefs, no similarity cutoff separated the two groups without losing many right documents.
+- **Trade-off:** One more model call (about 1.1 s) for every script that finds passages. It can also drop a useful passage. On 81 unseen briefs, related topics without an answer returned nothing for 33 of 36 instead of 8 of 36, and no right document was lost ([results](evaluation.md#passage-check-on-a-second-unseen-set)).
+- **Safety:** The passages are untrusted data, and the reply can only select from passages that were already retrieved.

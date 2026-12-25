@@ -151,6 +151,53 @@ def test_generation_without_relevant_context_says_so(client):
 	assert r["metadata"]["sources"] == []
 
 
+def generate_with_check(make_client, check_reply, **brief):
+	"""One generation where the passage check answers `check_reply` (or raises it). Returns the metadata and the draft prompt."""
+	from app.services.llm import FakeLLM, fake_script_responder
+
+	def respond(system, user):
+		if "<passages>" not in user:
+			return fake_script_responder(system, user)
+		if isinstance(check_reply, Exception):
+			raise check_reply
+		return check_reply
+
+	llm = FakeLLM(respond)
+	client = make_client(llm=llm)
+	upload(client)
+	body = {**BRIEF, "topic": "Brewly cold brew starter kit", "use_knowledge_base": True, **brief}
+	r = client.post("/api/generate-script", json=body, headers=auth())
+	assert r.status_code == 200, r.text
+	return r.json()["metadata"], llm.calls[-1][1]
+
+
+def test_passages_that_do_not_help_are_dropped_before_the_draft(make_client):
+	meta, prompt = generate_with_check(make_client, '{"helpful": ["P1"]}')
+	assert meta["knowledge_base"] == {"status": "used", "retrieved": 1}
+	assert meta["workflow"][1]["name"] == "check_sources" and meta["workflow"][1]["detail"] == "kept 1 of 2"
+	assert "[S1]" in prompt and "[S2]" not in prompt
+	assert meta["usage"]["llm_calls"] == 2
+
+
+def test_no_helpful_passage_means_no_sources(make_client):
+	meta, prompt = generate_with_check(make_client, '{"helpful": []}')
+	assert meta["knowledge_base"] == {"status": "no_relevant_context", "retrieved": 0}
+	assert meta["sources"] == []
+	assert "Brewly starter kit costs" not in prompt
+
+
+@pytest.mark.parametrize(("reply", "code", "llm_calls"), [
+	(ProviderError(), "provider_error", 1),
+	("not json", "malformed_output", 2),
+])
+def test_failed_passage_check_keeps_every_passage(make_client, reply, code, llm_calls):
+	meta, prompt = generate_with_check(make_client, reply)
+	assert meta["knowledge_base"] == {"status": "used", "retrieved": 2}
+	assert (meta["workflow"][1]["status"], meta["workflow"][1]["detail"]) == ("failed", code)
+	assert "[S2]" in prompt
+	assert meta["usage"]["llm_calls"] == llm_calls
+
+
 def test_deleted_document_is_no_longer_retrievable(client):
 	doc_id = upload(client).json()["document"]["id"]
 	client.delete(f"/api/knowledge/documents/{doc_id}", headers=auth())

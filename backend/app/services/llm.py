@@ -26,7 +26,9 @@ class LLMClient(Protocol):
 	provider: str
 	model: str
 
-	def complete(self, system: str, user: str, max_tokens: int | None = None) -> LLMResult: ...
+	def complete(
+		self, system: str, user: str, max_tokens: int | None = None, temperature: float | None = None
+	) -> LLMResult: ...
 
 
 class OpenAICompatibleLLM:
@@ -41,13 +43,15 @@ class OpenAICompatibleLLM:
 		self.model = settings.llm_model
 		self.client = client or httpx.Client()
 
-	def complete(self, system: str, user: str, max_tokens: int | None = None) -> LLMResult:
+	def complete(
+		self, system: str, user: str, max_tokens: int | None = None, temperature: float | None = None
+	) -> LLMResult:
 		s = self.settings
 		limit = min(max_tokens or s.llm_max_output_tokens, s.llm_max_output_tokens)
 		payload: dict = {
 			"model": self.model,
 			"messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-			"temperature": s.llm_temperature,
+			"temperature": s.llm_temperature if temperature is None else temperature,
 			"max_tokens": limit,
 		}
 		if s.llm_json_mode:
@@ -91,7 +95,9 @@ class AnthropicLLM:
 		self.model = settings.llm_model
 		self.client = client or httpx.Client()
 
-	def complete(self, system: str, user: str, max_tokens: int | None = None) -> LLMResult:
+	def complete(
+		self, system: str, user: str, max_tokens: int | None = None, temperature: float | None = None
+	) -> LLMResult:
 		s = self.settings
 		limit = min(max_tokens or s.llm_max_output_tokens, s.llm_max_output_tokens)
 		body = post_json(
@@ -105,7 +111,7 @@ class AnthropicLLM:
 			payload={
 				"model": self.model,
 				"max_tokens": limit,
-				"temperature": s.llm_temperature,
+				"temperature": s.llm_temperature if temperature is None else temperature,
 				"system": system,
 				"messages": [{"role": "user", "content": user}],
 			},
@@ -144,7 +150,9 @@ class FakeLLM:
 		self.responder = responder or fake_script_responder
 		self.calls: list[tuple[str, str]] = []
 
-	def complete(self, system: str, user: str, max_tokens: int | None = None) -> LLMResult:
+	def complete(
+		self, system: str, user: str, max_tokens: int | None = None, temperature: float | None = None
+	) -> LLMResult:
 		self.calls.append((system, user))
 		text = self.responder(system, user)
 		return LLMResult(
@@ -157,6 +165,8 @@ class FakeLLM:
 
 
 def fake_script_responder(_system: str, user: str) -> str:
+	if "<passages>" in user:  # the passage check: keep them all
+		return json.dumps({"helpful": re.findall(r"^\[(P\d+)\]$", user, re.M)})
 	topic_match = re.search(r"^Topic: (.+)$", user, re.M)
 	topic = topic_match.group(1).strip() if topic_match else "your topic"
 	range_match = re.search(r"Target length: (\d+)-(\d+) words", user)

@@ -1,4 +1,4 @@
-"""Generation use case: quota -> optional retrieval -> workflow -> cleaning -> record."""
+"""Generation use case: quota -> optional retrieval and passage check -> workflow -> cleaning -> record."""
 
 import logging
 import time
@@ -22,15 +22,17 @@ from app.schemas.generation import (
 	WorkflowStep,
 )
 from app.schemas.knowledge import ScoredChunk
-from app.services.agent_workflow import ScriptWorkflow
+from app.services.agent_workflow import ScriptWorkflow, UsageTotals
 from app.services.knowledge import KnowledgeService
 from app.services.llm import LLMClient, estimate_cost
+from app.services.passage_check import check_passages
 from app.services.prompts import build_search_query, source_label
 from app.services.text_cleaner import clean_text_block
 
 logger = logging.getLogger("scriptai.generation")
 
-MIN_WORKFLOW_STEPS = 3  # retrieve + draft + validate
+MIN_WORKFLOW_STEPS = 2  # draft + validate
+KNOWLEDGE_STEPS = 2  # retrieve + check_sources
 
 
 def start_of_utc_day() -> datetime:
@@ -90,6 +92,7 @@ class GenerationService:
 		quota = self.check_quota(user)
 		steps: list[WorkflowStep] = []
 		context: list[ScoredChunk] = []
+		totals = UsageTotals(model=self.llm.model)
 		kb = KnowledgeBaseInfo(status="disabled")
 
 		if req.use_knowledge_base:
@@ -105,8 +108,19 @@ class GenerationService:
 				kb = KnowledgeBaseInfo(status="unavailable")
 				steps.append(WorkflowStep(name="retrieve", status="failed", duration_ms=_ms(t0), detail=exc.code))
 
+		if context:
+			t0 = time.perf_counter()
+			found = len(context)
+			try:
+				context = check_passages(self.llm, build_search_query(req), context, totals)
+				kb = KnowledgeBaseInfo(status="used" if context else "no_relevant_context", retrieved=len(context))
+				steps.append(WorkflowStep(name="check_sources", status="ok", duration_ms=_ms(t0), detail=f"kept {len(context)} of {found}"))
+			except ProviderError as exc:
+				# The check is an enhancement: without it, every retrieved passage is used.
+				steps.append(WorkflowStep(name="check_sources", status="failed", duration_ms=_ms(t0), detail=exc.code))
+
 		max_revisions = self.settings.max_agent_revisions if req.mode == "assisted" else 0
-		workflow = ScriptWorkflow(self.llm, max(self.settings.max_agent_steps, MIN_WORKFLOW_STEPS + (1 if req.use_knowledge_base else 0)), max_revisions)
+		workflow = ScriptWorkflow(self.llm, max(self.settings.max_agent_steps, MIN_WORKFLOW_STEPS + (KNOWLEDGE_STEPS if req.use_knowledge_base else 0)), max_revisions)
 		record = {
 			"id": request_id if _is_uuid(request_id) else str(uuid.uuid4()),
 			"owner_id": user.id,
@@ -116,7 +130,7 @@ class GenerationService:
 			"created_at": datetime.now(timezone.utc),
 		}
 		try:
-			outcome = workflow.run(req, context, steps)
+			outcome = workflow.run(req, context, steps, totals)
 		except AppError as exc:
 			self._record(record, status="failed", error_code=exc.code, started=started)
 			raise
