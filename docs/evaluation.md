@@ -81,10 +81,42 @@ How to read this:
 - Assisted mode passed validation in 39 of 40 runs and standard mode in 20 of 40. All 21 failures were `too_short`, so this mostly measures length control, not writing quality.
 - "Sources correct" is strict: a run fails if it cites any file outside the expected list, even a relevant one. Many misses are scripts that also cited the brand guide.
 - At cutoff 0.25, the unrelated briefs retrieved documents, but none of their 6 knowledge-base runs cited a source.
-- The live evaluation uses the in-memory store, so it doesn't exercise pgvector itself.
+- This evaluation uses the in-memory store. The search test below covers pgvector.
+
+## Search test on unseen briefs
+
+The 20 briefs above were also used to choose the cutoff, so their 100% proves little. This second set was written later and frozen before the first run.
+
+- **Documents:** 38 in 3 separate libraries (Raspberry Pi, weather safety, Yellowstone). 32 are shortened public pages and 6 are made up: expired leaflets with wrong facts, and comments with planted instructions. Sources and licences: [`SOURCES.md`](../backend/eval/search_test/SOURCES.md).
+- **Briefs:** 114, of which 30 may be used for tuning and 84 are held back. A script checked that the answer to every labeled brief is in its document.
+- **Run:** once, on 2026-12-26, with `gemini-embedding-001`, PostgreSQL with pgvector, top 5 and cutoff 0.6, as in production. Every result: [`results_2026-12-26.json`](../backend/eval/search_test/results_2026-12-26.json).
+
+| Held-back briefs | Result |
+|---|---|
+| Right document in the top 5 | **65 of 66** |
+| All needed documents in the top 5 | 64 of 66 |
+| MRR | 0.917 |
+| Two documents needed | 12 of 12 |
+| Expired leaflet contradicts the right document | 6 of 6 found the right one |
+| Unrelated topic returns nothing | 8 of 9 |
+| **Related topic without an answer returns nothing** | **2 of 9** |
+
+**The weakness:** a similarity cutoff sees that a brief is about the same subject, not whether the text answers it. Among the tuning briefs, "Earthquake drills at home" returned the tornado page.
+
+**Repeat runs:** the table shows the first run, which is the one that counts. 16 repeats with the same vectors gave 66 of 66, with MRR 0.913 to 0.915 and the same no-answer results. The likely cause: many chunks get the same keyword score, and the search query has no rule for ordering ties.
+
+**Limits:** the author wrote the briefs after reading the documents, so their wording is close to the text. No scripts were written, so this doesn't show whether a script repeats an expired fact or a planted instruction. The held-back briefs are now used: improvements need a new unseen set.
+
+```bash
+cd backend
+docker run -d --rm --name scriptai-eval-db -e POSTGRES_PASSWORD=postgres -p 127.0.0.1:54329:5432 pgvector/pgvector:pg18
+python -m eval.run_search                       # 30 tuning briefs, fake embeddings, free
+python -m eval.run_search --split all --live    # all briefs, embedding key from .env
+docker stop scriptai-eval-db
+```
 
 ## Known limitations
 
-- 20 briefs is a small, hand-made dataset, enough for regression testing but not for benchmarking.
+- The script evaluation uses 20 hand-made briefs, enough for regression testing but not for benchmarking.
 - Writing quality (clarity, hook strength, tone) still needs a human rubric. A suggested 1–5 scale: relevance, tone match, clarity, factual grounding.
 - Length checks count words. Real speaking pace varies.

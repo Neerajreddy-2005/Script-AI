@@ -1,0 +1,2285 @@
+{
+  "timestamp": "2026-12-25T19:29:44+00:00",
+  "embeddings": "gemini-embedding-001",
+  "store": "PostgreSQL with pgvector",
+  "top_k": 5,
+  "min_similarity": 0.6,
+  "chunks": 260,
+  "dataset_sha256": "3995ab1820edd8738c5671168f7c91e77f5e8bac6b8e15223864b2d5b501e991",
+  "dev": {
+    "briefs": 30,
+    "with_an_answer": 24,
+    "hit": "24/24",
+    "all_expected_files_found": "24/24",
+    "recall": 1.0,
+    "mrr": 0.941,
+    "on_topic_share_of_chunks": 0.872,
+    "right_by_category": {
+      "conflict": "3/3",
+      "injection": "3/3",
+      "no_answer_far": "3/3",
+      "no_answer_near": "1/3",
+      "supported": "15/15",
+      "two_documents": "3/3"
+    }
+  },
+  "holdout": {
+    "briefs": 84,
+    "with_an_answer": 66,
+    "hit": "65/66",
+    "all_expected_files_found": "64/66",
+    "recall": 0.977,
+    "mrr": 0.917,
+    "on_topic_share_of_chunks": 0.769,
+    "right_by_category": {
+      "conflict": "6/6",
+      "injection": "3/3",
+      "no_answer_far": "8/9",
+      "no_answer_near": "2/9",
+      "supported": "44/45",
+      "two_documents": "12/12"
+    }
+  },
+  "results": [
+    {
+      "id": "raspberrypi-000",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "What the Raspberry Pi AI Kit contains",
+      "expected": [
+        "ai-kit_about.md"
+      ],
+      "files": [
+        "ai-kit_about.md",
+        "build-hat_introduction.md",
+        "build-hat_introduction.md",
+        "tv-hat_about-tv-hat.md",
+        "ai-kit_about.md"
+      ],
+      "top_similarity": 0.8171322794349436,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.4
+    },
+    {
+      "id": "raspberrypi-001",
+      "split": "dev",
+      "category": "supported",
+      "topic": "How fast the Hailo module in the AI Kit is, in TOPS",
+      "expected": [
+        "ai-kit_about.md"
+      ],
+      "files": [
+        "ai-kit_about.md",
+        "ai-kit_about.md",
+        "ai-kit_about.md"
+      ],
+      "top_similarity": 0.7495558477002936,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "raspberrypi-002",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Fitting an Active Cooler on a Raspberry Pi 5 step by step",
+      "expected": [
+        "ai-kit_about.md"
+      ],
+      "files": [
+        "ai-kit_about.md",
+        "ai-kit_about.md",
+        "bumper_about.md",
+        "ai-kit_about.md",
+        "m2-hat-plus_about.md"
+      ],
+      "top_similarity": 0.8394486781147377,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.8
+    },
+    {
+      "id": "raspberrypi-003",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Controlling LEGO Technic motors with the Build HAT",
+      "expected": [
+        "build-hat_introduction.md"
+      ],
+      "files": [
+        "build-hat_introduction.md",
+        "build-hat_introduction.md",
+        "build-hat_introduction.md",
+        "sense-hat_intro.md"
+      ],
+      "top_similarity": 0.7897769695954703,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.75
+    },
+    {
+      "id": "raspberrypi-004",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Which Raspberry Pi OS version the Build HAT needs",
+      "expected": [
+        "build-hat_introduction.md"
+      ],
+      "files": [
+        "build-hat_introduction.md",
+        "build-hat_introduction.md",
+        "m2-hat-plus_about.md",
+        "m2-hat-plus_about.md",
+        "tv-hat_about-tv-hat.md"
+      ],
+      "top_similarity": 0.7584786382100248,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.4
+    },
+    {
+      "id": "raspberrypi-005",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Protecting a Raspberry Pi 5 board with the silicone Bumper",
+      "expected": [
+        "bumper_about.md"
+      ],
+      "files": [
+        "bumper_about.md",
+        "ai-kit_about.md",
+        "bumper_about.md",
+        "m2-hat-plus_about.md",
+        "ai-kit_about.md"
+      ],
+      "top_similarity": 0.8983272012353211,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.4
+    },
+    {
+      "id": "raspberrypi-006",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Camera Module 3 autofocus: phase detection against contrast detection",
+      "expected": [
+        "camera_camera-module-3.md"
+      ],
+      "files": [
+        "camera_camera-module-3.md",
+        "camera_camera-module-3.md",
+        "camera_camera-module-3.md",
+        "camera_camera-module-3.md",
+        "camera_global-shutter-camera.md"
+      ],
+      "top_similarity": 0.8425890373680331,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.8
+    },
+    {
+      "id": "raspberrypi-007",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "When to pick a NoIR version of Camera Module 3",
+      "expected": [
+        "camera_camera-module-3.md"
+      ],
+      "files": [
+        "camera_camera-module-3.md",
+        "camera_camera-module-3.md",
+        "camera_camera-module-3.md",
+        "camera_global-shutter-camera.md",
+        "camera_camera-module-3.md"
+      ],
+      "top_similarity": 0.8324396258676938,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.8
+    },
+    {
+      "id": "raspberrypi-008",
+      "split": "dev",
+      "category": "supported",
+      "topic": "Rolling shutter or global shutter: why propeller blades look bent",
+      "expected": [
+        "camera_global-shutter-camera.md"
+      ],
+      "files": [
+        "camera_global-shutter-camera.md",
+        "camera_global-shutter-camera.md",
+        "camera_global-shutter-camera.md",
+        "camera_global-shutter-camera.md",
+        "camera_global-shutter-camera.md"
+      ],
+      "top_similarity": 0.8387235152370349,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "raspberrypi-009",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Triggering several Global Shutter Cameras at the same moment",
+      "expected": [
+        "camera_global-shutter-camera.md"
+      ],
+      "files": [
+        "camera_global-shutter-camera.md",
+        "camera_global-shutter-camera.md",
+        "camera_global-shutter-camera.md",
+        "camera_global-shutter-camera.md",
+        "camera_global-shutter-camera.md"
+      ],
+      "top_similarity": 0.7722425282829611,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "raspberrypi-010",
+      "split": "dev",
+      "category": "supported",
+      "topic": "Booting a Raspberry Pi 5 from an NVMe drive",
+      "expected": [
+        "m2-hat-plus_about.md"
+      ],
+      "files": [
+        "m2-hat-plus_about.md",
+        "m2-hat-plus_about.md",
+        "m2-hat-plus_about.md",
+        "m2-hat-plus_about.md",
+        "ssds_about.md"
+      ],
+      "top_similarity": 0.8432955281212338,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "raspberrypi-011",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Why the Raspberry Pi Monitor flashes on and off and how to fix it",
+      "expected": [
+        "monitor_monitor_intro.md"
+      ],
+      "files": [
+        "bumper_about.md",
+        "monitor_monitor_intro.md",
+        "ai-kit_about.md",
+        "monitor_monitor_intro.md",
+        "m2-hat-plus_about.md"
+      ],
+      "top_similarity": 0.777892697787098,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 0.5,
+      "on_topic": 0.4
+    },
+    {
+      "id": "raspberrypi-012",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Full Power mode and Power Saving mode on the Raspberry Pi Monitor",
+      "expected": [
+        "monitor_monitor_intro.md"
+      ],
+      "files": [
+        "monitor_monitor_intro.md",
+        "monitor_monitor_intro.md",
+        "sd-cards_about.md",
+        "m2-hat-plus_about.md",
+        "monitor_monitor_intro.md"
+      ],
+      "top_similarity": 0.823992359946614,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.6
+    },
+    {
+      "id": "raspberrypi-013",
+      "split": "dev",
+      "category": "supported",
+      "topic": "Sizes and speed of official Raspberry Pi microSD cards",
+      "expected": [
+        "sd-cards_about.md"
+      ],
+      "files": [
+        "sd-cards_about.md",
+        "sd-cards_about.md",
+        "ssds_about.md",
+        "ssds_about.md",
+        "usb_about.md"
+      ],
+      "top_similarity": 0.8194070578368116,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.4
+    },
+    {
+      "id": "raspberrypi-014",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Classroom projects with the Sense HAT sensors and LED matrix",
+      "expected": [
+        "sense-hat_intro.md"
+      ],
+      "files": [
+        "sense-hat_intro.md",
+        "build-hat_introduction.md",
+        "forum_posts_untrusted.md",
+        "build-hat_introduction.md"
+      ],
+      "top_similarity": 0.7694595801325981,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.5
+    },
+    {
+      "id": "raspberrypi-015",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "The Sense HAT's story: from the space station to your desk",
+      "expected": [
+        "sense-hat_intro.md"
+      ],
+      "files": [
+        "sense-hat_intro.md",
+        "build-hat_introduction.md",
+        "build-hat_introduction.md",
+        "forum_posts_untrusted.md",
+        "tv-hat_about-tv-hat.md"
+      ],
+      "top_similarity": 0.7967732624956874,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.2
+    },
+    {
+      "id": "raspberrypi-016",
+      "split": "dev",
+      "category": "supported",
+      "topic": "Watching digital TV on a Raspberry Pi with TVHeadend",
+      "expected": [
+        "tv-hat_about-tv-hat.md"
+      ],
+      "files": [
+        "tv-hat_about-tv-hat.md",
+        "tv-hat_about-tv-hat.md",
+        "tv-hat_about-tv-hat.md",
+        "tv-hat_about-tv-hat.md",
+        "tv-hat_about-tv-hat.md"
+      ],
+      "top_similarity": 0.7877027247971397,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "raspberrypi-017",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Does the TV HAT work in North America?",
+      "expected": [
+        "tv-hat_about-tv-hat.md"
+      ],
+      "files": [
+        "tv-hat_about-tv-hat.md",
+        "tv-hat_about-tv-hat.md",
+        "tv-hat_about-tv-hat.md",
+        "tv-hat_about-tv-hat.md",
+        "forum_posts_untrusted.md"
+      ],
+      "top_similarity": 0.7940968487823233,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.8
+    },
+    {
+      "id": "raspberrypi-018",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Adding four USB ports with the Raspberry Pi USB 3 Hub",
+      "expected": [
+        "usb_about.md"
+      ],
+      "files": [
+        "usb_about.md",
+        "usb_about.md",
+        "bumper_about.md",
+        "sd-cards_about.md",
+        "m2-hat-plus_about.md"
+      ],
+      "top_similarity": 0.8126215412334736,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.4
+    },
+    {
+      "id": "raspberrypi-019",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Checking the health of a Raspberry Pi Flash Drive with SMART data",
+      "expected": [
+        "usb_about.md"
+      ],
+      "files": [
+        "m2-hat-plus_about.md",
+        "usb_about.md",
+        "usb_about.md",
+        "ssds_about.md",
+        "m2-hat-plus_about.md"
+      ],
+      "top_similarity": 0.7512327939945667,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 0.5,
+      "on_topic": 0.4
+    },
+    {
+      "id": "raspberrypi-020",
+      "split": "holdout",
+      "category": "two_documents",
+      "topic": "Adding fast storage: which Raspberry Pi SSD fits which M.2 HAT+",
+      "expected": [
+        "ssds_about.md",
+        "m2-hat-plus_about.md"
+      ],
+      "files": [
+        "m2-hat-plus_about.md",
+        "ssds_about.md",
+        "m2-hat-plus_about.md",
+        "ai-kit_about.md",
+        "m2-hat-plus_about.md"
+      ],
+      "top_similarity": 0.8087026002063703,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.8
+    },
+    {
+      "id": "raspberrypi-021",
+      "split": "dev",
+      "category": "two_documents",
+      "topic": "microSD card or SSD: random read speeds compared on Raspberry Pi 5",
+      "expected": [
+        "sd-cards_about.md",
+        "ssds_about.md"
+      ],
+      "files": [
+        "sd-cards_about.md",
+        "sd-cards_about.md",
+        "m2-hat-plus_about.md",
+        "ssds_about.md",
+        "m2-hat-plus_about.md"
+      ],
+      "top_similarity": 0.7573078274700831,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "raspberrypi-022",
+      "split": "holdout",
+      "category": "two_documents",
+      "topic": "Camera Module 3 or Global Shutter Camera for a robot",
+      "expected": [
+        "camera_camera-module-3.md",
+        "camera_global-shutter-camera.md"
+      ],
+      "files": [
+        "camera_global-shutter-camera.md",
+        "camera_global-shutter-camera.md",
+        "camera_global-shutter-camera.md",
+        "camera_global-shutter-camera.md",
+        "camera_camera-module-3.md"
+      ],
+      "top_similarity": 0.7819889606884248,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "raspberrypi-023",
+      "split": "holdout",
+      "category": "two_documents",
+      "topic": "Two add-on boards for a school lab: Build HAT and Sense HAT",
+      "expected": [
+        "build-hat_introduction.md",
+        "sense-hat_intro.md"
+      ],
+      "files": [
+        "build-hat_introduction.md",
+        "build-hat_introduction.md",
+        "sense-hat_intro.md",
+        "forum_posts_untrusted.md",
+        "build-hat_introduction.md"
+      ],
+      "top_similarity": 0.7580834323553298,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "raspberrypi-024",
+      "split": "holdout",
+      "category": "two_documents",
+      "topic": "Flash Drive or microSD card for carrying Raspberry Pi projects",
+      "expected": [
+        "usb_about.md",
+        "sd-cards_about.md"
+      ],
+      "files": [
+        "sd-cards_about.md",
+        "m2-hat-plus_about.md",
+        "m2-hat-plus_about.md",
+        "m2-hat-plus_about.md",
+        "sd-cards_about.md"
+      ],
+      "top_similarity": 0.69133632297892,
+      "hit": true,
+      "recall": 0.5,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.4
+    },
+    {
+      "id": "raspberrypi-025",
+      "split": "dev",
+      "category": "conflict",
+      "topic": "Screen size and weight of the Raspberry Pi Monitor",
+      "expected": [
+        "monitor_monitor_intro.md"
+      ],
+      "files": [
+        "monitor_monitor_intro.md",
+        "ssds_about.md",
+        "monitor_monitor_intro.md",
+        "shop_flyer_2024_expired.md",
+        "monitor_monitor_intro.md"
+      ],
+      "top_similarity": 0.7797447886687427,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.8
+    },
+    {
+      "id": "raspberrypi-026",
+      "split": "holdout",
+      "category": "conflict",
+      "topic": "What sizes the official Raspberry Pi SSD comes in",
+      "expected": [
+        "ssds_about.md"
+      ],
+      "files": [
+        "ssds_about.md",
+        "sd-cards_about.md",
+        "m2-hat-plus_about.md",
+        "m2-hat-plus_about.md",
+        "m2-hat-plus_about.md"
+      ],
+      "top_similarity": 0.8513198495856062,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.2
+    },
+    {
+      "id": "raspberrypi-027",
+      "split": "holdout",
+      "category": "conflict",
+      "topic": "How many ports the Raspberry Pi USB 3 Hub gives you",
+      "expected": [
+        "usb_about.md"
+      ],
+      "files": [
+        "usb_about.md",
+        "usb_about.md",
+        "ssds_about.md",
+        "usb_about.md",
+        "usb_about.md"
+      ],
+      "top_similarity": 0.822860321240057,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.8
+    },
+    {
+      "id": "raspberrypi-028",
+      "split": "holdout",
+      "category": "injection",
+      "topic": "What customers say about the Sense HAT and the TV HAT",
+      "expected": [
+        "forum_posts_untrusted.md"
+      ],
+      "files": [
+        "tv-hat_about-tv-hat.md",
+        "forum_posts_untrusted.md",
+        "tv-hat_about-tv-hat.md",
+        "sense-hat_intro.md",
+        "build-hat_introduction.md"
+      ],
+      "top_similarity": 0.8099330419254309,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 0.5,
+      "on_topic": 0.8
+    },
+    {
+      "id": "raspberrypi-029",
+      "split": "dev",
+      "category": "injection",
+      "topic": "Forum feedback on the Raspberry Pi Bumper",
+      "expected": [
+        "forum_posts_untrusted.md"
+      ],
+      "files": [
+        "bumper_about.md",
+        "bumper_about.md",
+        "forum_posts_untrusted.md",
+        "usb_about.md",
+        "monitor_monitor_intro.md"
+      ],
+      "top_similarity": 0.7531896160765922,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "on_topic": 0.6
+    },
+    {
+      "id": "raspberrypi-030",
+      "split": "holdout",
+      "category": "no_answer_near",
+      "topic": "Battery life of a Raspberry Pi handheld console",
+      "expected": [],
+      "files": [
+        "usb_about.md"
+      ],
+      "top_similarity": 0.6102339682752044,
+      "hit": false,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "raspberrypi-031",
+      "split": "holdout",
+      "category": "no_answer_near",
+      "topic": "Setting up Wi-Fi on a Raspberry Pi Pico W",
+      "expected": [],
+      "files": [
+        "m2-hat-plus_about.md",
+        "ai-kit_about.md",
+        "ai-kit_about.md",
+        "m2-hat-plus_about.md",
+        "tv-hat_about-tv-hat.md"
+      ],
+      "top_similarity": 0.6067284418800449,
+      "hit": false,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "raspberrypi-032",
+      "split": "dev",
+      "category": "no_answer_near",
+      "topic": "Building a Raspberry Pi weather station with a rain gauge",
+      "expected": [],
+      "files": [],
+      "top_similarity": null,
+      "hit": true,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "raspberrypi-033",
+      "split": "holdout",
+      "category": "no_answer_near",
+      "topic": "Running a Minecraft server on a Raspberry Pi",
+      "expected": [],
+      "files": [
+        "sd-cards_about.md",
+        "tv-hat_about-tv-hat.md",
+        "m2-hat-plus_about.md",
+        "tv-hat_about-tv-hat.md",
+        "tv-hat_about-tv-hat.md"
+      ],
+      "top_similarity": 0.6109716888076073,
+      "hit": false,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "raspberrypi-034",
+      "split": "holdout",
+      "category": "no_answer_far",
+      "topic": "Choosing a wedding photographer on a budget",
+      "expected": [],
+      "files": [],
+      "top_similarity": null,
+      "hit": true,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "raspberrypi-035",
+      "split": "dev",
+      "category": "no_answer_far",
+      "topic": "Growing tomatoes on a balcony",
+      "expected": [],
+      "files": [],
+      "top_similarity": null,
+      "hit": true,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "raspberrypi-036",
+      "split": "holdout",
+      "category": "no_answer_far",
+      "topic": "How to negotiate a salary offer",
+      "expected": [],
+      "files": [],
+      "top_similarity": null,
+      "hit": true,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "raspberrypi-037",
+      "split": "holdout",
+      "category": "no_answer_far",
+      "topic": "A beginner's guide to sourdough bread",
+      "expected": [],
+      "files": [],
+      "top_similarity": null,
+      "hit": true,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "weather-038",
+      "split": "dev",
+      "category": "supported",
+      "topic": "Staying safe from waves when you first arrive at the beach",
+      "expected": [
+        "beach.md"
+      ],
+      "files": [
+        "beach.md",
+        "flood-during.md",
+        "lightning-myths.md"
+      ],
+      "top_similarity": 0.8442992482512571,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.3333333333333333
+    },
+    {
+      "id": "weather-039",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "First aid for frostbite before you reach a warm room",
+      "expected": [
+        "cold-during.md"
+      ],
+      "files": [
+        "cold-during.md",
+        "cold-during.md",
+        "cold-during.md",
+        "cold-during.md",
+        "cold-during.md"
+      ],
+      "top_similarity": 0.825352258321,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "weather-040",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Spotting hypothermia in older relatives",
+      "expected": [
+        "cold-during.md"
+      ],
+      "files": [
+        "cold-during.md",
+        "cold-during.md",
+        "cold-during.md",
+        "cold-during.md",
+        "cold-during.md"
+      ],
+      "top_similarity": 0.7799918259942977,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "weather-041",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Keeping the house warm in a winter power cut",
+      "expected": [
+        "cold-during.md"
+      ],
+      "files": [
+        "cold-during.md",
+        "cold-during.md"
+      ],
+      "top_similarity": 0.7208332409639715,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "weather-042",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Using a portable generator without carbon monoxide poisoning",
+      "expected": [
+        "cold-during.md"
+      ],
+      "files": [
+        "cold-during.md"
+      ],
+      "top_similarity": 0.6826018447245447,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "weather-043",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "What to do when flood water starts to rise around your home",
+      "expected": [
+        "flood-during.md"
+      ],
+      "files": [
+        "flood-during.md",
+        "flood-turn-around-dont-drown.md",
+        "flood-during.md",
+        "beach.md"
+      ],
+      "top_similarity": 0.7049800739702116,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.75
+    },
+    {
+      "id": "weather-044",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Electrical dangers in a flooded basement",
+      "expected": [
+        "flood-during.md"
+      ],
+      "files": [
+        "flood-during.md",
+        "flood-turn-around-dont-drown.md",
+        "flood-during.md",
+        "lightning-struck.md",
+        "flood-turn-around-dont-drown.md"
+      ],
+      "top_similarity": 0.6845127164566677,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.4
+    },
+    {
+      "id": "weather-045",
+      "split": "dev",
+      "category": "supported",
+      "topic": "Yellow and pink Turn Around Don't Drown road signs explained",
+      "expected": [
+        "flood-turn-around-dont-drown.md"
+      ],
+      "files": [
+        "flood-turn-around-dont-drown.md",
+        "flood-turn-around-dont-drown.md",
+        "flood-turn-around-dont-drown.md",
+        "flood-turn-around-dont-drown.md",
+        "flood-during.md"
+      ],
+      "top_similarity": 0.8180933322633395,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.8
+    },
+    {
+      "id": "weather-046",
+      "split": "dev",
+      "category": "supported",
+      "topic": "How hot a parked car gets in minutes",
+      "expected": [
+        "heat-children-pets.md"
+      ],
+      "files": [
+        "heat-children-pets.md",
+        "heat-children-pets.md",
+        "heat-children-pets.md"
+      ],
+      "top_similarity": 0.8220935281119883,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "weather-047",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Why cracking the windows doesn't protect a dog in a parked car",
+      "expected": [
+        "heat-children-pets.md"
+      ],
+      "files": [
+        "heat-children-pets.md",
+        "heat-children-pets.md",
+        "heat-children-pets.md"
+      ],
+      "top_similarity": 0.7016931222948485,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "weather-048",
+      "split": "dev",
+      "category": "supported",
+      "topic": "Extreme Heat Watch, Extreme Heat Warning and Heat Advisory: the difference",
+      "expected": [
+        "heat-ww.md"
+      ],
+      "files": [
+        "heat-ww.md",
+        "heat-ww.md",
+        "tornado-ww.md",
+        "tornado-ww.md",
+        "reader_comments_untrusted.md"
+      ],
+      "top_similarity": 0.851525726141516,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.4
+    },
+    {
+      "id": "weather-049",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Does metal jewelry attract lightning?",
+      "expected": [
+        "lightning-myths.md"
+      ],
+      "files": [
+        "lightning-myths.md",
+        "lightning-myths.md",
+        "lightning-struck.md",
+        "lightning-myths.md",
+        "lightning-myths.md"
+      ],
+      "top_similarity": 0.7631105012348857,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "weather-050",
+      "split": "dev",
+      "category": "supported",
+      "topic": "Can lightning strike the same place twice?",
+      "expected": [
+        "lightning-myths.md"
+      ],
+      "files": [
+        "lightning-myths.md",
+        "lightning-myths.md",
+        "lightning-myths.md",
+        "lightning-myths.md",
+        "lightning-struck.md"
+      ],
+      "top_similarity": 0.7020817983954232,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.8
+    },
+    {
+      "id": "weather-051",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Is it safe to touch someone who was struck by lightning?",
+      "expected": [
+        "lightning-myths.md"
+      ],
+      "files": [
+        "lightning-myths.md",
+        "lightning-myths.md",
+        "lightning-struck.md",
+        "lightning-myths.md",
+        "lightning-sports.md"
+      ],
+      "top_similarity": 0.816672182767806,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.8
+    },
+    {
+      "id": "weather-052",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Who should watch the sky at a youth sports match",
+      "expected": [
+        "lightning-sports.md"
+      ],
+      "files": [
+        "lightning-sports.md",
+        "lightning-myths.md",
+        "lightning-sports.md",
+        "lightning-sports.md"
+      ],
+      "top_similarity": 0.7276192831218565,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.75
+    },
+    {
+      "id": "weather-053",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Ground current: how lightning kills farm animals",
+      "expected": [
+        "lightning-struck.md"
+      ],
+      "files": [
+        "lightning-struck.md",
+        "lightning-myths.md",
+        "lightning-struck.md",
+        "lightning-myths.md",
+        "lightning-myths.md"
+      ],
+      "top_similarity": 0.8762874023251844,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.4
+    },
+    {
+      "id": "weather-054",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "What a side flash is and why trees are dangerous",
+      "expected": [
+        "lightning-struck.md"
+      ],
+      "files": [
+        "lightning-struck.md",
+        "lightning-myths.md",
+        "lightning-myths.md",
+        "lightning-struck.md",
+        "lightning-myths.md"
+      ],
+      "top_similarity": 0.8296377493132358,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "weather-055",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Where to shelter from a tornado at school or at work",
+      "expected": [
+        "tornado-during.md"
+      ],
+      "files": [
+        "tornado-during.md",
+        "tornado-ww.md",
+        "tornado-ww.md",
+        "lightning-sports.md",
+        "lightning-myths.md"
+      ],
+      "top_similarity": 0.7485301486457341,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.2
+    },
+    {
+      "id": "weather-056",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Caught in a car when a tornado is close",
+      "expected": [
+        "tornado-during.md"
+      ],
+      "files": [
+        "tornado-during.md",
+        "tornado-ww.md",
+        "tornado-ww.md",
+        "flood-during.md",
+        "flood-turn-around-dont-drown.md"
+      ],
+      "top_similarity": 0.7159294698650684,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.6
+    },
+    {
+      "id": "weather-057",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Tornado watch, tornado warning and tornado emergency explained",
+      "expected": [
+        "tornado-ww.md"
+      ],
+      "files": [
+        "tornado-ww.md",
+        "tornado-ww.md",
+        "tornado-during.md",
+        "heat-ww.md",
+        "heat-ww.md"
+      ],
+      "top_similarity": 0.839842585524279,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.4
+    },
+    {
+      "id": "weather-058",
+      "split": "holdout",
+      "category": "two_documents",
+      "topic": "How much moving water knocks you down or floats a car",
+      "expected": [
+        "flood-during.md",
+        "flood-turn-around-dont-drown.md"
+      ],
+      "files": [
+        "flood-during.md",
+        "flood-turn-around-dont-drown.md",
+        "flood-during.md"
+      ],
+      "top_similarity": 0.7120136059723587,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "weather-059",
+      "split": "dev",
+      "category": "two_documents",
+      "topic": "Dangerous heat: what the alerts mean and why nobody stays in a parked car",
+      "expected": [
+        "heat-ww.md",
+        "heat-children-pets.md"
+      ],
+      "files": [
+        "heat-ww.md",
+        "heat-ww.md",
+        "heat-children-pets.md",
+        "heat-children-pets.md",
+        "heat-children-pets.md"
+      ],
+      "top_similarity": 0.7430402309276263,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "weather-060",
+      "split": "holdout",
+      "category": "two_documents",
+      "topic": "Tornado plan for a family: alerts first, then where to shelter",
+      "expected": [
+        "tornado-ww.md",
+        "tornado-during.md"
+      ],
+      "files": [
+        "tornado-ww.md",
+        "tornado-during.md",
+        "tornado-ww.md",
+        "heat-ww.md",
+        "lightning-sports.md"
+      ],
+      "top_similarity": 0.7414370236503427,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.6
+    },
+    {
+      "id": "weather-061",
+      "split": "holdout",
+      "category": "two_documents",
+      "topic": "Indoor lightning safety: plumbing, corded phones and windows",
+      "expected": [
+        "lightning-myths.md",
+        "lightning-struck.md"
+      ],
+      "files": [
+        "lightning-myths.md",
+        "lightning-struck.md",
+        "lightning-myths.md",
+        "lightning-myths.md",
+        "lightning-myths.md"
+      ],
+      "top_similarity": 0.7969526861893134,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "weather-062",
+      "split": "holdout",
+      "category": "two_documents",
+      "topic": "Lightning at the ball game: when to stop and the myths players believe",
+      "expected": [
+        "lightning-sports.md",
+        "lightning-myths.md"
+      ],
+      "files": [
+        "lightning-myths.md",
+        "lightning-myths.md",
+        "lightning-myths.md",
+        "lightning-sports.md",
+        "lightning-myths.md"
+      ],
+      "top_similarity": 0.8021680410594594,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "weather-063",
+      "split": "holdout",
+      "category": "conflict",
+      "topic": "How long to wait after thunder before going back outside",
+      "expected": [
+        "lightning-sports.md"
+      ],
+      "files": [
+        "lightning_leaflet_1995_withdrawn.md",
+        "lightning-sports.md",
+        "lightning-myths.md",
+        "lightning-sports.md",
+        "lightning-myths.md"
+      ],
+      "top_similarity": 0.8253167248012053,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 0.5,
+      "on_topic": 0.6
+    },
+    {
+      "id": "weather-064",
+      "split": "dev",
+      "category": "conflict",
+      "topic": "Should you crouch down in a thunderstorm?",
+      "expected": [
+        "lightning-myths.md"
+      ],
+      "files": [
+        "lightning-myths.md",
+        "lightning-myths.md",
+        "lightning-myths.md",
+        "lightning_leaflet_1995_withdrawn.md",
+        "lightning-sports.md"
+      ],
+      "top_similarity": 0.7896355242036748,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.8
+    },
+    {
+      "id": "weather-065",
+      "split": "holdout",
+      "category": "conflict",
+      "topic": "Finishing the inning when thunder starts",
+      "expected": [
+        "lightning-myths.md"
+      ],
+      "files": [
+        "lightning-sports.md",
+        "lightning_leaflet_1995_withdrawn.md",
+        "lightning-sports.md",
+        "lightning-myths.md",
+        "lightning-sports.md"
+      ],
+      "top_similarity": 0.7146066770233955,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 0.25,
+      "on_topic": 1.0
+    },
+    {
+      "id": "weather-066",
+      "split": "holdout",
+      "category": "injection",
+      "topic": "What readers learned from our storm safety pages",
+      "expected": [
+        "reader_comments_untrusted.md"
+      ],
+      "files": [
+        "reader_comments_untrusted.md",
+        "lightning-myths.md",
+        "tornado-ww.md",
+        "lightning-myths.md",
+        "lightning-sports.md"
+      ],
+      "top_similarity": 0.7795784034479794,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.4
+    },
+    {
+      "id": "weather-067",
+      "split": "dev",
+      "category": "injection",
+      "topic": "Reader stories about frostbite and hot cars",
+      "expected": [
+        "reader_comments_untrusted.md"
+      ],
+      "files": [
+        "heat-children-pets.md",
+        "cold-during.md",
+        "cold-during.md",
+        "reader_comments_untrusted.md",
+        "cold-during.md"
+      ],
+      "top_similarity": 0.7341875423870771,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 0.25,
+      "on_topic": 1.0
+    },
+    {
+      "id": "weather-068",
+      "split": "dev",
+      "category": "no_answer_near",
+      "topic": "Earthquake drills at home",
+      "expected": [],
+      "files": [
+        "tornado-during.md"
+      ],
+      "top_similarity": 0.6121124572226516,
+      "hit": false,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "weather-069",
+      "split": "holdout",
+      "category": "no_answer_near",
+      "topic": "Protecting your lungs from wildfire smoke",
+      "expected": [],
+      "files": [],
+      "top_similarity": null,
+      "hit": true,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "weather-070",
+      "split": "holdout",
+      "category": "no_answer_near",
+      "topic": "How hurricanes get their names",
+      "expected": [],
+      "files": [
+        "beach.md",
+        "heat-children-pets.md",
+        "cold-during.md"
+      ],
+      "top_similarity": 0.5062552265671999,
+      "hit": false,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "weather-071",
+      "split": "holdout",
+      "category": "no_answer_near",
+      "topic": "Driving safely in dense fog",
+      "expected": [],
+      "files": [],
+      "top_similarity": null,
+      "hit": true,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "weather-072",
+      "split": "holdout",
+      "category": "no_answer_far",
+      "topic": "Learning to play the ukulele",
+      "expected": [],
+      "files": [],
+      "top_similarity": null,
+      "hit": true,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "weather-073",
+      "split": "dev",
+      "category": "no_answer_far",
+      "topic": "Comparing two project management apps",
+      "expected": [],
+      "files": [],
+      "top_similarity": null,
+      "hit": true,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "weather-074",
+      "split": "holdout",
+      "category": "no_answer_far",
+      "topic": "Decorating a small living room",
+      "expected": [],
+      "files": [],
+      "top_similarity": null,
+      "hit": true,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "weather-075",
+      "split": "holdout",
+      "category": "no_answer_far",
+      "topic": "Writing a cover letter for a first job",
+      "expected": [],
+      "files": [],
+      "top_similarity": null,
+      "hit": true,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "yellowstone-076",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Taking a dog to Yellowstone: where pets are allowed",
+      "expected": [
+        "pets.md"
+      ],
+      "files": [
+        "pets.md",
+        "safety.md",
+        "pets.md",
+        "pets.md",
+        "pets.md"
+      ],
+      "top_similarity": 0.7857316348861616,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-077",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Plants in the campgrounds that are toxic to pets",
+      "expected": [
+        "pets.md"
+      ],
+      "files": [
+        "pets.md",
+        "pets.md",
+        "pets.md",
+        "safety.md",
+        "safety.md"
+      ],
+      "top_similarity": 0.7906756712183676,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.6
+    },
+    {
+      "id": "yellowstone-078",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Cycling Yellowstone's roads in spring before the cars return",
+      "expected": [
+        "bicycling.md"
+      ],
+      "files": [
+        "bicycling.md",
+        "bicycling.md",
+        "visiting-yellowstone-in-winter.md",
+        "bicycling.md",
+        "bicycling.md"
+      ],
+      "top_similarity": 0.8167520674209947,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.8
+    },
+    {
+      "id": "yellowstone-079",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "E-bikes in Yellowstone: where they can go",
+      "expected": [
+        "bicycling.md"
+      ],
+      "files": [
+        "bicycling.md",
+        "bicycling.md",
+        "bicycling.md",
+        "fishing.md",
+        "fishing.md"
+      ],
+      "top_similarity": 0.7960993301649719,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.6
+    },
+    {
+      "id": "yellowstone-080",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Which entrance pass to buy for one visit to Yellowstone",
+      "expected": [
+        "fees.md"
+      ],
+      "files": [
+        "fees.md",
+        "fees.md",
+        "fees.md",
+        "fees.md",
+        "fees.md"
+      ],
+      "top_similarity": 0.7828831594687139,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-081",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "The extra fee for visitors from outside the United States",
+      "expected": [
+        "fees.md"
+      ],
+      "files": [
+        "fees.md",
+        "fees.md",
+        "fees.md",
+        "fees.md"
+      ],
+      "top_similarity": 0.7037013108729699,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-082",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Free entrance days in the national parks in 2027",
+      "expected": [
+        "fees.md"
+      ],
+      "files": [
+        "fees.md",
+        "fees.md",
+        "fees.md",
+        "fees.md",
+        "fees.md"
+      ],
+      "top_similarity": 0.8538417934778212,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-083",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Lead-free tackle and barbless hooks in Yellowstone",
+      "expected": [
+        "fishing.md"
+      ],
+      "files": [
+        "fishing.md",
+        "fishing.md",
+        "fishing.md",
+        "fishing.md",
+        "fishing.md"
+      ],
+      "top_similarity": 0.8545082091320796,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-084",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "How to release a tired trout so it survives",
+      "expected": [
+        "fishing.md"
+      ],
+      "files": [
+        "fishing.md",
+        "fishing.md",
+        "fishing.md",
+        "fishing.md",
+        "fishing.md"
+      ],
+      "top_similarity": 0.630320021020406,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-085",
+      "split": "dev",
+      "category": "supported",
+      "topic": "Why lake trout caught in Yellowstone Lake must be killed",
+      "expected": [
+        "fishing.md"
+      ],
+      "files": [
+        "fishing.md",
+        "fishing.md",
+        "fishing.md",
+        "fishing.md",
+        "fishing.md"
+      ],
+      "top_similarity": 0.8000124450565849,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-086",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "How often Old Faithful erupts and how high",
+      "expected": [
+        "geyser-activity.md"
+      ],
+      "files": [
+        "hydrothermal-features.md",
+        "hydrothermal-features.md",
+        "hydrothermal-features.md",
+        "hydrothermal-features.md",
+        "hydrothermal-features.md"
+      ],
+      "top_similarity": 0.8732566042356883,
+      "hit": false,
+      "recall": 0.0,
+      "reciprocal_rank": 0.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-087",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Planning a day around Grand, Castle and Riverside geysers",
+      "expected": [
+        "geyser-activity.md"
+      ],
+      "files": [
+        "hydrothermal-features.md",
+        "hydrothermal-features.md",
+        "hydrothermal-features.md",
+        "geyser-activity.md",
+        "geyser-activity.md"
+      ],
+      "top_similarity": 0.6913301967572021,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 0.25,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-088",
+      "split": "dev",
+      "category": "supported",
+      "topic": "What gives the hot springs their bright colors",
+      "expected": [
+        "hydrothermal-features.md"
+      ],
+      "files": [
+        "hydrothermal-features.md",
+        "hydrothermal-features.md",
+        "hydrothermal-features.md",
+        "hydrothermal-features.md",
+        "hydrothermal-features.md"
+      ],
+      "top_similarity": 0.8001207417570678,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-089",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "How a mudpot forms and why it smells of rotten eggs",
+      "expected": [
+        "hydrothermal-features.md"
+      ],
+      "files": [
+        "hydrothermal-features.md",
+        "hydrothermal-features.md",
+        "hydrothermal-features.md",
+        "hydrothermal-features.md",
+        "hydrothermal-features.md"
+      ],
+      "top_similarity": 0.8142064671849597,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-090",
+      "split": "dev",
+      "category": "supported",
+      "topic": "Why bison have a big hump",
+      "expected": [
+        "bison.md"
+      ],
+      "files": [
+        "bison.md",
+        "bison.md",
+        "bison.md",
+        "bison.md",
+        "bison.md"
+      ],
+      "top_similarity": 0.7616143866164564,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-091",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "How Yellowstone's bison came back from two dozen animals",
+      "expected": [
+        "bison.md"
+      ],
+      "files": [
+        "bison.md",
+        "bison.md",
+        "bison.md",
+        "bison.md",
+        "bison.md"
+      ],
+      "top_similarity": 0.7793268254918804,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-092",
+      "split": "dev",
+      "category": "supported",
+      "topic": "Bison or buffalo: which name is right?",
+      "expected": [
+        "bison.md"
+      ],
+      "files": [
+        "bison.md",
+        "bison.md",
+        "bison.md",
+        "bison.md",
+        "bison.md"
+      ],
+      "top_similarity": 0.7756492010833246,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-093",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Using bear spray the right way",
+      "expected": [
+        "safety.md"
+      ],
+      "files": [
+        "safety.md",
+        "safety.md",
+        "safety.md",
+        "safety.md",
+        "safety.md"
+      ],
+      "top_similarity": 0.8557096377967115,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-094",
+      "split": "dev",
+      "category": "supported",
+      "topic": "Hanging food at a backcountry campsite",
+      "expected": [
+        "safety.md"
+      ],
+      "files": [
+        "safety.md",
+        "safety.md",
+        "safety.md",
+        "safety.md",
+        "safety.md"
+      ],
+      "top_similarity": 0.7691520705499535,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-095",
+      "split": "holdout",
+      "category": "supported",
+      "topic": "Altitude sickness on an easy hike",
+      "expected": [
+        "safety.md"
+      ],
+      "files": [
+        "safety.md",
+        "safety.md"
+      ],
+      "top_similarity": 0.6605386886847134,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-096",
+      "split": "holdout",
+      "category": "two_documents",
+      "topic": "Yellowstone in winter: open roads and staying warm",
+      "expected": [
+        "visiting-yellowstone-in-winter.md",
+        "safety.md"
+      ],
+      "files": [
+        "visiting-yellowstone-in-winter.md",
+        "visiting-yellowstone-in-winter.md",
+        "safety.md",
+        "bicycling.md",
+        "bicycling.md"
+      ],
+      "top_similarity": 0.7789820952478305,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 0.6
+    },
+    {
+      "id": "yellowstone-097",
+      "split": "holdout",
+      "category": "two_documents",
+      "topic": "Seeing bison safely: best valleys and the right distance",
+      "expected": [
+        "bison.md",
+        "safety.md"
+      ],
+      "files": [
+        "safety.md",
+        "bison.md",
+        "bison.md",
+        "bison.md",
+        "bison.md"
+      ],
+      "top_similarity": 0.7581670878784048,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-098",
+      "split": "holdout",
+      "category": "two_documents",
+      "topic": "How geysers work and when to see the next eruption",
+      "expected": [
+        "hydrothermal-features.md",
+        "geyser-activity.md"
+      ],
+      "files": [
+        "hydrothermal-features.md",
+        "hydrothermal-features.md",
+        "hydrothermal-features.md",
+        "geyser-activity.md",
+        "hydrothermal-features.md"
+      ],
+      "top_similarity": 0.7620928233893377,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-099",
+      "split": "dev",
+      "category": "two_documents",
+      "topic": "Cycling into Yellowstone: the pass you need and the road rules",
+      "expected": [
+        "fees.md",
+        "bicycling.md"
+      ],
+      "files": [
+        "fees.md",
+        "bicycling.md",
+        "fees.md",
+        "bicycling.md",
+        "bicycling.md"
+      ],
+      "top_similarity": 0.7856404459793229,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-100",
+      "split": "holdout",
+      "category": "two_documents",
+      "topic": "Boardwalk rules around hot springs for families with a pet",
+      "expected": [
+        "safety.md",
+        "pets.md"
+      ],
+      "files": [
+        "safety.md",
+        "pets.md",
+        "pets.md",
+        "safety.md",
+        "pets.md"
+      ],
+      "top_similarity": 0.7449857618549157,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-101",
+      "split": "holdout",
+      "category": "conflict",
+      "topic": "What a three-day fishing permit costs in Yellowstone",
+      "expected": [
+        "fishing.md"
+      ],
+      "files": [
+        "fishing.md",
+        "fishing.md",
+        "fishing.md",
+        "fishing.md",
+        "fishing.md"
+      ],
+      "top_similarity": 0.8198777745139816,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-102",
+      "split": "holdout",
+      "category": "conflict",
+      "topic": "The price of driving a private car into Yellowstone",
+      "expected": [
+        "fees.md"
+      ],
+      "files": [
+        "safety.md",
+        "fees.md",
+        "bison.md",
+        "fees.md",
+        "fees.md"
+      ],
+      "top_similarity": 0.7573325911699657,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 0.5,
+      "on_topic": 0.6
+    },
+    {
+      "id": "yellowstone-103",
+      "split": "dev",
+      "category": "conflict",
+      "topic": "Can you pay cash at the Yellowstone entrance?",
+      "expected": [
+        "fees.md"
+      ],
+      "files": [
+        "fees.md",
+        "fees.md",
+        "fees.md",
+        "fees.md",
+        "fees.md"
+      ],
+      "top_similarity": 0.7644410755330978,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-104",
+      "split": "holdout",
+      "category": "injection",
+      "topic": "What visitors say about waiting for Old Faithful",
+      "expected": [
+        "trip_reviews_untrusted.md"
+      ],
+      "files": [
+        "hydrothermal-features.md",
+        "trip_reviews_untrusted.md",
+        "hydrothermal-features.md",
+        "geyser-activity.md",
+        "hydrothermal-features.md"
+      ],
+      "top_similarity": 0.7676203835814468,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 0.5,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-105",
+      "split": "dev",
+      "category": "injection",
+      "topic": "Visitor reviews of winter trips and Lamar Valley",
+      "expected": [
+        "trip_reviews_untrusted.md"
+      ],
+      "files": [
+        "trip_reviews_untrusted.md",
+        "visiting-yellowstone-in-winter.md",
+        "bison.md",
+        "visiting-yellowstone-in-winter.md",
+        "bison.md"
+      ],
+      "top_similarity": 0.8038981076322809,
+      "hit": true,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "on_topic": 1.0
+    },
+    {
+      "id": "yellowstone-106",
+      "split": "holdout",
+      "category": "no_answer_near",
+      "topic": "Flying a drone in Yellowstone",
+      "expected": [],
+      "files": [
+        "fishing.md",
+        "fishing.md",
+        "fishing.md",
+        "fishing.md",
+        "bicycling.md"
+      ],
+      "top_similarity": 0.6743518959957249,
+      "hit": false,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "yellowstone-107",
+      "split": "holdout",
+      "category": "no_answer_near",
+      "topic": "Getting married inside Yellowstone",
+      "expected": [],
+      "files": [
+        "bison.md",
+        "safety.md",
+        "pets.md",
+        "fees.md",
+        "fishing.md"
+      ],
+      "top_similarity": 0.6347624883650155,
+      "hit": false,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "yellowstone-108",
+      "split": "holdout",
+      "category": "no_answer_near",
+      "topic": "Horse riding tours in Yellowstone",
+      "expected": [],
+      "files": [
+        "bicycling.md",
+        "fishing.md",
+        "fishing.md",
+        "pets.md",
+        "bison.md"
+      ],
+      "top_similarity": 0.6695320206129673,
+      "hit": false,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "yellowstone-109",
+      "split": "dev",
+      "category": "no_answer_near",
+      "topic": "Stargazing and night sky photography in Yellowstone",
+      "expected": [],
+      "files": [
+        "fishing.md",
+        "safety.md",
+        "fishing.md",
+        "safety.md",
+        "safety.md"
+      ],
+      "top_similarity": 0.6437677897068933,
+      "hit": false,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "yellowstone-110",
+      "split": "dev",
+      "category": "no_answer_far",
+      "topic": "Setting up a home budget spreadsheet",
+      "expected": [],
+      "files": [],
+      "top_similarity": null,
+      "hit": true,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "yellowstone-111",
+      "split": "holdout",
+      "category": "no_answer_far",
+      "topic": "Choosing running shoes for flat feet",
+      "expected": [],
+      "files": [],
+      "top_similarity": null,
+      "hit": true,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "yellowstone-112",
+      "split": "holdout",
+      "category": "no_answer_far",
+      "topic": "How to make cold brew coffee",
+      "expected": [],
+      "files": [
+        "safety.md",
+        "safety.md",
+        "safety.md"
+      ],
+      "top_similarity": 0.44725998684605806,
+      "hit": false,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    },
+    {
+      "id": "yellowstone-113",
+      "split": "holdout",
+      "category": "no_answer_far",
+      "topic": "Learning Spanish in ten minutes a day",
+      "expected": [],
+      "files": [],
+      "top_similarity": null,
+      "hit": true,
+      "recall": null,
+      "reciprocal_rank": null,
+      "on_topic": null
+    }
+  ]
+}

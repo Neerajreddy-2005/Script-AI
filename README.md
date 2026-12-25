@@ -14,23 +14,23 @@ ScriptAI turns a one-line idea into a platform-ready script for YouTube, TikTok,
 ## Highlights
 
 - **Full-stack AI product, live in production.** React + TypeScript frontend (Netlify), FastAPI backend in Docker (Render), Supabase Postgres + pgvector + Auth, n8n automations.
-- **Retrieval-augmented generation (RAG).** Hybrid search (pgvector similarity + Postgres full-text, merged with reciprocal rank fusion). On a labeled 20-brief evaluation set with real Gemini embeddings: **Hit@5 100%, MRR 1.00**. The same evaluation showed unrelated topics retrieving documents, so the relevance cutoff was retuned, and all 3 unrelated test topics now return no sources.
+- **Retrieval-augmented generation (RAG).** Hybrid search (pgvector similarity + Postgres full-text, merged with reciprocal rank fusion). On 66 unseen briefs with an answer in the documents, the right document was in the top 5 for **65 of 66** (real Gemini embeddings and pgvector, scored once). Known weakness: when a topic is related but the documents don't answer it, search returned nothing for only **2 of 9**.
 - **Self-checking AI workflow.** Assisted mode drafts, validates (length, keywords, CTA, citations) and revises within a fixed budget. In a live evaluation of 80 runs this raised the validation pass rate from **50% to 98%**.
-- **151 automated tests** (unit + integration, plus Postgres tests in CI), an offline and live evaluation harness, and a 3-job CI pipeline that runs on every pull request.
+- **157 automated tests** (unit + integration, plus Postgres tests in CI), an offline and live evaluation harness, and a 3-job CI pipeline that runs on every pull request.
 - **Measured frontend performance work:** main JS bundle **−13%** (gzip), Lighthouse accessibility **94 → 100**, largest paint **−5%**.
 - **Security by default.** JWT verification, per-user isolation in every query **and** Postgres row-level security, secrets never in the browser, log redaction.
 
 ## Evidence: check these claims yourself
 
-Numbers were last checked on 2026-11-05. Each one links to its report, code or a command you can run.
+Numbers were last checked on 2026-11-05; the search and test rows on 2026-12-26. Each one links to its report, code or a command you can run.
 
 | Claim | Result | Where to see it | How it was measured |
 |---|---|---|---|
-| Retrieval quality | **Hit@5 100%, MRR 1.00** | [Live report at cutoff 0.6](backend/eval/results/live_retrieval_cutoff_0.6.md) | 20 labeled briefs over 6 documents, real Gemini embeddings |
-| Unrelated topics return no sources | **3/3** at cutoff 0.6 (0/3 at the earlier 0.25) | [Both results compared](docs/evaluation.md#live-results) | The live evaluation exposed the problem, and [`render.yaml`](render.yaml) now sets 0.6 |
+| Right document found | **65 of 66** in the top 5, MRR 0.92 | [Results](backend/eval/search_test/results_2026-12-26.json), [method](docs/evaluation.md#search-test-on-unseen-briefs) | Unseen briefs over 38 documents in 3 libraries, scored once with Gemini embeddings and pgvector |
+| Nothing returned when there is no answer | **8 of 9** on unrelated topics, **2 of 9** on related ones | Same results | The second figure is a known weakness: the relevance cutoff can't tell "same subject" from "has the answer" |
 | Validate-and-revise step | Validation pass rate **50% → 98%** (20/40 → 39/40) | [Live report](backend/eval/results/live_report.md), [`agent_workflow.py`](backend/app/services/agent_workflow.py) | 80 runs with `gpt-4o-mini`. The checks cover length, keywords, CTA and citations, not writing quality |
 | Prompt injection and conflicting sources | **0** forbidden phrases in 80 runs | [Live report](backend/eval/results/live_report.md), [`test_knowledge_api.py`](backend/tests/integration/test_knowledge_api.py) | A forbidden-phrase check on a small set, so a useful signal rather than a guarantee |
-| Automated tests | **151 passed**, 5 skipped locally | [`backend/tests`](backend/tests) | The 5 skipped tests need Postgres and run in CI |
+| Automated tests | **157 passed**, 5 skipped locally | [`backend/tests`](backend/tests) | The 5 skipped tests need Postgres and run in CI |
 | CI | 3 jobs, **11 of 11 runs passed** | [GitHub Actions](https://github.com/Neerajreddy-2005/Script-AI/actions), [`ci.yml`](.github/workflows/ci.yml) | Runs on every PR and on `main`. Merges aren't blocked automatically |
 | Smaller JS bundle | **120.6 → 105.2 KB gzip (−13%)** | Commit `557eea4` swaps `supabase-js` for `auth-js` | Rebuilt `c301354` and `main` with `vite build` |
 | Accessibility | **Lighthouse 94 → 100** | Commands below | Lighthouse 12.8.2, mobile, median of 3 runs, local production build |
@@ -53,7 +53,7 @@ cd frontend && npm ci && npx vite build && npx vite preview --port 4801
 npx lighthouse@12 http://localhost:4801/ --form-factor=mobile --only-categories=performance,accessibility,best-practices,seo
 ```
 
-**What these numbers don't show:** the evaluation set is small and hand-made, the cutoff was tuned on that same set, and the live evaluation uses an in-memory store rather than pgvector. pgvector search has its own [database tests](backend/tests/integration/test_postgres_repository.py), which run in CI.
+**What these numbers don't show:** the search figure moves by one brief between runs (65 or 66 of 66), because tied keyword scores have no fixed order. The author wrote the unseen briefs after reading the documents, so real users' wording may do worse. The search test doesn't write scripts. The 80 script runs use the older set of 20 briefs, which was also used for tuning.
 
 ## Features
 
@@ -135,12 +135,13 @@ Gathered and fixed before building 2.0:
 | Integration | Generation, knowledge base (incl. cross-user isolation), email and reminders, n8n events, quotas, evaluation regression, all through the real API with fake providers | `backend/tests/integration` |
 | Database | Postgres + pgvector repository tests against a real database | CI service container |
 | AI evaluation | 20 labeled briefs (supported, conflicting, prompt-injection, no-context): retrieval Hit@5 / MRR, validation pass rate, citation correctness | `backend/eval`: offline in CI, live on demand |
+| Search test | 114 briefs over 3 libraries, 84 of them held back, on real pgvector | `backend/eval/run_search.py`: on demand |
 | Static checks | ruff, ESLint, TypeScript `--noEmit` | CI |
 | Build and container | Frontend production build; Docker image must start and pass `/api/health` and `/api/ready` | CI |
 | Performance and accessibility | Lighthouse (3 runs, median) | Manual, before release |
 | Production smoke test | `/api/ready` all `ok`; log in, generate, upload a document and generate with sources, email, 2-minute reminder | Live site |
 
-Result: **151 passed** locally (5 Postgres tests skip without a database and run in CI); CI green on every merged PR.
+Result: **157 passed** locally (5 Postgres tests skip without a database and run in CI); CI green on every merged PR.
 
 ### 5. Deployment
 
@@ -174,12 +175,13 @@ Release flow: feature branch → PR → CI + Netlify deploy preview → merge �
 
 | Metric | Value | How measured |
 |---|---|---|
-| Retrieval Hit@5 / MRR (live) | **100% / 1.00** | Real Gemini embeddings, 20 labeled briefs (`python -m eval.run_eval --live`) |
-| No-context accuracy (live) | **3/3** at `RAG_MIN_SIMILARITY=0.6` (0/3 at the earlier 0.25) | Unrelated briefs return no sources |
+| Right document in the top 5 (live) | **65 of 66**, MRR 0.92 | Unseen briefs, real Gemini embeddings and pgvector, cutoff 0.6 (`python -m eval.run_search --split all --live`) |
+| Nothing returned without an answer (live) | **8 of 9** unrelated topics, **2 of 9** related ones | Same run |
+| Tuning set: Hit@5 / MRR (live) | 100% / 1.00 | 20 briefs; the 0.6 cutoff was chosen on them, so use the unseen figures above |
 | Validation pass rate (live) | **50% standard, 98% assisted** (20/40, 39/40) | 80 runs with `gpt-4o-mini` |
 | Forbidden phrases (live) | **0** in 80 runs | Includes prompt-injection and conflicting-source briefs |
 | Retrieval Hit@5 / MRR (offline) | 94% / 0.94 | Keyword-based test embeddings, runs in CI as a regression check |
-| Automated tests | **151 passing** (+5 Postgres tests in CI) | `pytest` |
+| Automated tests | **157 passing** (+5 Postgres tests in CI) | `pytest` |
 | Security review | **4 confirmed issues fixed** (3 medium, 1 low), 0 open | Source-first review with Cloudflare's security-audit method (below) |
 | Main JS bundle (gzip) | **120.6 KB → 105.2 KB (−13%)** | Vite build output, re-measured 2026-11-05 |
 | Largest Contentful Paint (mobile) | **2.75 s → 2.61 s (−5%)** | Lighthouse 12.8.2, mobile preset, median of 3, local production build, re-measured 2026-11-05 |
@@ -187,7 +189,7 @@ Release flow: feature branch → PR → CI + Netlify deploy preview → merge �
 | Cumulative Layout Shift | **0** | Lighthouse |
 | Warm API latency | **~300 ms** for `/api/health` (India → Render) | 6 requests from my machine |
 
-The offline evaluation uses a deterministic fake LLM and hashed embeddings, so it measures the pipeline (retrieval, citations, validation), not writing quality. The live evaluation uses real providers with an in-memory store, so it doesn't exercise pgvector itself, and the validation checks cover length, keywords, CTA and citations rather than writing quality. See [docs/evaluation.md](docs/evaluation.md).
+The offline evaluation uses a deterministic fake LLM and hashed embeddings, so it measures the pipeline (retrieval, citations, validation), not writing quality. The live script evaluation uses real providers with an in-memory store; the search test covers pgvector. The validation checks cover length, keywords, CTA and citations rather than writing quality. See [docs/evaluation.md](docs/evaluation.md).
 
 ---
 
@@ -234,6 +236,7 @@ pytest                             # unit + integration; no API keys or network 
 ruff check .
 python -m eval.run_eval            # offline evaluation → eval/results/report.md
 python -m eval.run_eval --live     # same dataset against your real providers
+python -m eval.run_search          # search test on pgvector; needs the local container named in the file
 
 cd ../frontend
 npm run lint && npx tsc -p tsconfig.app.json --noEmit && npm run build
@@ -252,7 +255,7 @@ npm run lint && npx tsc -p tsconfig.app.json --noEmit && npm run build
 │   │   ├── repositories/    in-memory (dev/tests) and Postgres (pgvector)
 │   │   └── schemas/         request/response models
 │   ├── migrations/          001_init.sql (tables, indexes, RLS)
-│   ├── eval/                corpus, labeled dataset, run_eval.py, results/
+│   ├── eval/                corpus, labeled dataset, run_eval.py, results/; run_search.py, search_test/
 │   └── tests/               unit/, integration/
 ├── frontend/                React + Vite + Tailwind (deployed to Netlify)
 │   └── src/
@@ -284,7 +287,8 @@ npm run lint && npx tsc -p tsconfig.app.json --noEmit && npm run build
 
 ## Limitations
 
-- The evaluation set is small (20 hand-labeled briefs over 6 documents): good for regression testing, not a benchmark. The relevance cutoff was chosen on this same set.
+- When your documents cover the subject but not the question, search still returns them (7 of 9 unseen cases), so a script can cite a source that doesn't answer the topic.
+- The unseen search briefs were written by the author after reading the documents. Writing quality is not measured yet.
 - Voice generation uses the browser's built-in voices, so available voices vary by device and audio can't be downloaded.
 - Emails and reminders depend on the n8n container and ngrok tunnel running on my machine.
 - No server-side script history (by design, for privacy) and no OCR for scanned PDFs.

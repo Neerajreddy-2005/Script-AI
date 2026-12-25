@@ -1,0 +1,2 @@
+# Checksums of the frozen search test must be the same on every computer.
+backend/eval/search_test/** -text

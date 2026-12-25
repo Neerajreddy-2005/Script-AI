@@ -80,3 +80,7 @@ supabase/.branches/
 # Local Claude Code settings
 .claude/settings.local.json
 
+
+# Search test: cached vectors and new runs
+backend/eval/search_test/embeddings_*.json
+backend/eval/search_test/search_*.json
