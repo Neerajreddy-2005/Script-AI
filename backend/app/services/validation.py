@@ -12,12 +12,30 @@ LOW_TOLERANCE = 0.7
 HIGH_TOLERANCE = 1.4
 TWEET_LIMIT = 280
 # Warnings the assisted workflow still tries to fix with a revision (standard mode only reports them).
-REVISABLE_WARNINGS = frozenset({"length_off_target"})
+REVISABLE_WARNINGS = frozenset({"length_off_target", "unsupported_number"})
 
 _CUE = re.compile(r"\[[^\]]*\]")
 _CITATION = re.compile(r"\[(S\d+)\]")
 _PLACEHOLDER = re.compile(r"\[\s*(insert|your|add|placeholder)[^\]]*\]|lorem ipsum|\bTODO\b|\bTBD\b", re.I)
 _NUMBERED = re.compile(r"^\s*\d{1,2}[.)]\s+(.*)$", re.M)
+_NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
+# Not facts: [visual cues] and [S1], hashtags, and the numbers of a list.
+_NOT_FACTS = re.compile(r"\[[^\]]*\]|#\w+|^\s*\d+[.):]\s", re.M)
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+|\n+")
+_NUMBER_WORDS = {
+	word: str(i) for i, word in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())
+}
+
+
+def _numbers(text: str) -> set[str]:
+	return {n.replace(",", "").lstrip("0") or "0" for n in _NUMBER.findall(text)}
+
+
+def sentences_with_unknown_numbers(script: str, known_text: str) -> list[str]:
+	"""Sentences with a number that isn't anywhere in known_text. A real number used for the wrong thing isn't found."""
+	known = _numbers(known_text) | {_NUMBER_WORDS[w] for w in re.findall(r"[a-z]+", known_text.lower()) if w in _NUMBER_WORDS}
+	sentences = _SENTENCE_END.split(_NOT_FACTS.sub(" ", script))
+	return [" ".join(s.split()) for s in dict.fromkeys(sentences) if _numbers(s) - known]
 
 
 def count_words(text: str) -> int:
@@ -29,6 +47,7 @@ def validate_script(
 	req: GenerateRequest,
 	available_sources: set[str],
 	cited_sources: list[str],
+	passages: str = "",
 ) -> ValidationResult:
 	issues: list[ValidationIssue] = []
 
@@ -75,6 +94,11 @@ def validate_script(
 	if available_sources and not (inline | set(cited_sources)) & available_sources:
 		add("no_citations", "Reference documents were provided but none were cited.", "warning")
 
+	if passages:
+		for sentence in sentences_with_unknown_numbers(f"{script.title}\n{text}", f"{passages}\n{req.model_dump_json()}"):
+			message = f'This number is not in your documents: "{sentence}". Remove it or use what the documents say.'
+			add("unsupported_number", message, "warning")
+
 	if req.platform == "Twitter":
 		long_posts = [i + 1 for i, post in enumerate(_NUMBERED.findall(text)) if len(post) > TWEET_LIMIT]
 		if long_posts:
@@ -93,10 +117,11 @@ def error_count(result: ValidationResult) -> int:
 
 
 def revisable_issues(result: ValidationResult) -> list[ValidationIssue]:
-	"""Issues a revision should address: every error, plus mild length misses."""
+	"""Issues a revision should address: every error, plus mild length misses and unsupported numbers."""
 	return [i for i in result.issues if i.severity == "error" or i.code in REVISABLE_WARNINGS]
 
 
-def revision_score(result: ValidationResult) -> tuple[int, int]:
-	"""Lower is better: errors first, then revisable warnings."""
-	return error_count(result), len(revisable_issues(result)) - error_count(result)
+def revision_score(result: ValidationResult) -> tuple[int, int, int]:
+	"""Lower is better: errors first, then unsupported numbers, then length."""
+	codes = [i.code for i in result.issues]
+	return error_count(result), codes.count("unsupported_number"), codes.count("length_off_target")

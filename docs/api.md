@@ -88,6 +88,8 @@ Unknown fields, including the 1.0 `subscription` field, are ignored.
 | `no_relevant_context` | Nothing passed the relevance gate or the passage check; the script makes no document claims |
 | `unavailable` | Retrieval failed; the script was generated without context |
 
+`validation.issues` holds `{code, severity, message}`. `passed` is `false` only for an issue with severity `error`. The warning `unsupported_number` quotes a sentence whose number is in neither the documents used nor the brief.
+
 `estimated_cost_usd` is `null` when the per-token cost isn't configured.
 
 ## Knowledge base

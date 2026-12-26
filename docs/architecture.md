@@ -76,7 +76,7 @@ Production leaves `VITE_N8N_WEBHOOK_URL` empty, so the frontend calls FastAPI di
    - **`check_sources`**: if passages were found, one short LLM call (`app/services/passage_check.py`, temperature 0) keeps only those that help answer the brief. If none do, the status becomes `no_relevant_context`. If the call fails or the reply can't be read, every passage is kept.
 5. `ScriptWorkflow` runs:
    - `draft`: one LLM call. The system prompt holds the rules, the user prompt holds the brief, and retrieved text sits inside `<reference_documents>` as **data**. Malformed JSON gets one repair retry.
-   - `validate`: deterministic checks, with no model call (word target, required keywords, call to action, placeholders, citations that don't match any reference, tweet length).
+   - `validate`: deterministic checks, with no model call (word target, required keywords, call to action, placeholders, citations that don't match any reference, tweet length). When documents were used, it also warns about each sentence with a number that is in neither the passages nor the brief; assisted mode sends that sentence back to be revised.
    - `revise_n`: **assisted mode only**, at most `MAX_AGENT_REVISIONS` times, and only while the step budget `MAX_AGENT_STEPS` allows. A revision that is worse is thrown away. If a revision fails at the provider, the best draft so far is returned.
 6. Each section passes through `app/services/text_cleaner.py` (emojis, unwanted quotes, markdown, list spacing). Only sources the model **cited** and that were **actually retrieved** come back as `metadata.sources`.
 7. A metadata-only record goes into `generations`: no topic text and no script, but status, validation, sources, tokens, cost, and duration.

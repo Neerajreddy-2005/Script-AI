@@ -111,9 +111,10 @@ class ScriptWorkflow:
 		"""`steps` and `usage` may already contain earlier steps (e.g. retrieval); steps count toward the budget."""
 		usage = usage or UsageTotals(model=self.llm.model)
 		available = {source_label(i) for i in range(len(context))}
+		passages = "\n".join(hit.chunk.text for hit in context)
 
 		script, cited = self._step(steps, "draft", self._generate, req, context, usage)
-		validation = self._step(steps, "validate", validate_script, script, req, available, cited)
+		validation = self._step(steps, "validate", validate_script, script, req, available, cited, passages)
 		best = (script, cited, validation)
 
 		revisions = 0
@@ -128,7 +129,7 @@ class ScriptWorkflow:
 			except ProviderError:
 				# Fallback: keep the best draft so far instead of failing the whole request.
 				break
-			validation = self._step(steps, f"validate_{revisions}", validate_script, script, req, available, cited)
+			validation = self._step(steps, f"validate_{revisions}", validate_script, script, req, available, cited, passages)
 			# Never let a revision make things worse.
 			if revision_score(validation) <= revision_score(best[2]):
 				best = (script, cited, validation)

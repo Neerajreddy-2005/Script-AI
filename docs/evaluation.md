@@ -164,6 +164,31 @@ python -m eval.run_writing report --out out
 docker stop scriptai-eval-db
 ```
 
+### Citations in the writing test
+
+The first row is an earlier, unfinished run of the same test. Counted without a model: does a script cite only the documents labeled as right for its brief?
+
+| Writer | Briefs | Only expected documents | Also another one | None |
+|---|---|---|---|---|
+| `gpt-4o-mini` | 45 | 37 | 8 | 0 |
+| `gemini-3.5-flash-lite`, same briefs | 45 | 39 | 5 | 1 |
+| `gemini-3.5-flash-lite`, every brief with an answer | 66 | 57 (86%) | 6 | 3 |
+
+The 55% to 60% in the live results above came from other briefs, before the passage check, so the two can't be compared directly.
+
+## Number check
+
+The writing test showed invented facts that revising didn't remove. A rule now flags every sentence with a number that is in neither the passages nor the brief ([ADR-014](decisions.md)). **All figures here are from practice scripts, not from an unseen test.**
+
+| Practice test | Result |
+|---|---|
+| Wrong numbers planted in 28 scripts | 172 of 198 found |
+| Unchanged scripts flagged | 2 of 28 |
+| One wrong number in each of 13 scripts | rule 12, LLM fact check 6, both together 12 |
+
+- **LLM fact check, tried with `gemini-3.1-flash-lite` and left out:** on 24 new scripts, written with one extra rule against invented stories that is not in the app, it flagged nothing, and it took a median of 3.9 s and up to 72 s per check. On those first drafts the rule flagged one: "less than 120 seconds" where the document says "just over 2 minutes". The final version had it right.
+- **Limits:** the rule finds only numbers. It misses a real number used for the wrong thing, and invented names, causes or stories. The writing test wasn't repeated with it, so its effect on "every fact is in the documents" is unknown.
+
 ## Known limitations
 
 - The script evaluation uses 20 hand-made briefs, enough for regression testing but not for benchmarking.

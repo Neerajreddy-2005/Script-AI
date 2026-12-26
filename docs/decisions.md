@@ -111,3 +111,10 @@ Each record gives the decision, why it was made, and what it costs.
   - Calling the API every minute. **Rejected:** Render would never sleep and use up its free hours.
 - **Guarantees:** The same as ADR-010: at-least-once delivery, an atomic claim, up to 3 attempts, and only the owner's verified login email as recipient.
 - **Trade-off:** 100 emails a day. A reminder can be about a minute later when Render is asleep. The shared secret is sent in the request body, because Apps Script can't read headers.
+
+## ADR-014: A rule, not an LLM, looks for invented facts
+
+- **Context:** In the writing test, about a third of the scripts written from documents added a fact the documents don't state, and revising didn't help because no check looked for it.
+- **Decision:** `validate_script` flags each sentence with a number that is in neither the passages nor the brief. Assisted mode sends the sentence back to the writer; standard mode shows a warning. It never fails a script.
+- **Rejected:** a second LLM call that quotes the source of every fact. On 13 planted wrong numbers it found 6 and the rule 12, and it found nothing the rule had missed. It flagged nothing in 24 new scripts, took up to 72 s, and used one more free request per check ([results](evaluation.md#number-check)).
+- **Trade-off:** Invented facts without a number are still not found. A correct number that the writer worked out or converted is flagged too, which can cost a revision.
