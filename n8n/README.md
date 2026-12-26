@@ -1,8 +1,8 @@
 # n8n workflows
 
-n8n is the email and automation hub. FastAPI holds the AI logic; n8n sends every email (scripts, background results, reminders).
+**Production no longer uses n8n** (since 2026-12-26): emails go through [mail/](../mail/README.md). These workflows are the alternative when `MAIL_WEBHOOK_URL` is empty.
 
-In production, n8n runs in Docker on the developer's machine and is reachable by the Render backend through an **ngrok static domain** (see [Expose n8n to the deployed backend](#4-expose-n8n-to-the-deployed-backend-ngrok)). The website calls FastAPI directly; the Generate workflow is only used as an optional gateway in local development.
+Here FastAPI holds the AI logic and n8n sends every email (scripts, background results, reminders). n8n runs in Docker on your machine and is reachable by the Render backend through an **ngrok static domain** (see [Expose n8n to the deployed backend](#4-expose-n8n-to-the-deployed-backend-ngrok)). The website calls FastAPI directly; the Generate workflow is only used as an optional gateway in local development.
 
 | File | Workflow | Trigger | Does |
 |---|---|---|---|

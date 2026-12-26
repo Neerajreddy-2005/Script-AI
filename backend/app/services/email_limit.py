@@ -1,6 +1,6 @@
 """Per-user budget for outgoing email.
 
-Every email (scripts, background results, reminders) leaves through one shared SMTP account in n8n,
+Every email (scripts, background results, reminders) leaves through one shared Gmail account,
 which has a daily sending cap. Without a per-user limit, one account could use that cap up and block
 email for every other user. The budget is a sliding window kept in process memory: enough for the
 single API instance this project runs, and reset on restart.

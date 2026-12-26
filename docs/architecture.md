@@ -45,6 +45,8 @@ flowchart LR
   API -. verifies JWT .-> AUTH
 ```
 
+The diagram shows the original n8n setup, which still works. **Production sends email without n8n** (see [Email in production](#email-in-production)).
+
 **Generation path:** browser → n8n webhook → FastAPI `/api/generate-script` (cleans the output with `text_cleaner`) → n8n "Respond to Webhook" → browser. Anything placed after the respond node runs as automation, after the user already has the script.
 
 **Knowledge base, email and reminder paths:** browser → FastAPI directly. Email features then reach the user through n8n:
@@ -53,7 +55,13 @@ flowchart LR
 
 **Events:** FastAPI → n8n `/webhook/scriptai-events`, fire-and-forget with the `X-ScriptAI-Secret` header.
 
-Production leaves `VITE_N8N_WEBHOOK_URL` empty, so the frontend calls FastAPI directly. n8n (in Docker, exposed through an ngrok static domain) still receives events and sends every email. If n8n is down, generation keeps working; only email and reminder delivery pause.
+Production leaves `VITE_N8N_WEBHOOK_URL` empty, so the frontend calls FastAPI directly. It also sets `MAIL_WEBHOOK_URL`, so n8n isn't used.
+
+### Email in production
+
+- **Email me / background generation:** FastAPI builds the email (`mailer.py`) and posts it to a Google Apps Script web app (`mail/mail-sender.gs`), which sends it from Gmail.
+- **Reminders:** Supabase Cron checks for due rows every minute and, only if there are some, calls `/api/internal/reminders/deliver`. FastAPI claims them, emails each one and records the result, with up to 3 attempts.
+- If the mail script is down, generation keeps working; only emails fail, and that is logged.
 
 ## Request flow: generate a script
 
@@ -93,6 +101,7 @@ upload → validate (extension, size, magic bytes, UTF-8, no NUL) → sha256 ded
 | Uploaded files | Treated as hostile: limited by size and type, checked by content, with page limits and safe parse errors. |
 | Retrieved text → LLM | Delimited as data. Tags that could close the data block are stripped. The model never chooses tools or actions. |
 | LLM output → user | Schema-validated, cleaned, and checked by rules. Citations are mapped back to real chunks. |
+| FastAPI → mail script, Supabase Cron → FastAPI | The same shared secret: in the JSON body for the script, which can't read headers, and in `X-ScriptAI-Secret` for the API. Supabase keeps it in Vault. The script can only send mail. |
 | FastAPI ↔ n8n | One shared secret (`X-ScriptAI-Secret`) in both directions. Events never contain uploaded document text. Delivery is fire-and-forget, so it can't block users. Internal reminder endpoints reject user tokens. |
 | Email recipients | Always the verified login email from the JWT. Clients can't choose a recipient, so the system can't be used as a spam relay. |
 | Logs | JSON with secret redaction (keys, bearer tokens, JWTs, DB URLs). No document text or prompts. |
@@ -117,6 +126,7 @@ upload → validate (extension, size, magic bytes, UTF-8, no NUL) → sha256 ded
 | Workflow (agent) | `backend/app/services/agent_workflow.py` |
 | Validation rules | `backend/app/services/validation.py` |
 | Output cleaning | `backend/app/services/text_cleaner.py` |
+| Emails without n8n | `backend/app/services/mailer.py`, `mail/mail-sender.gs`, `backend/migrations/002_reminder_schedule.sql` |
 | Events to n8n | `backend/app/services/events.py` |
 | Reminders | `backend/app/services/reminders.py`, `backend/app/api/reminders.py` |
 | n8n workflows | `n8n/*.workflow.json` |

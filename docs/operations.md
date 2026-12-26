@@ -95,7 +95,7 @@ To trace a failed request, take the `request_id` shown in the UI error box or th
 | Frontend | Netlify | `netlify.toml` (base `frontend/`, SPA redirect), on every push |
 | Backend | Render web service (Blueprint: `render.yaml`) | `backend/Dockerfile` (honors `PORT`) |
 | Database + Auth | Supabase | `backend/migrations/001_init.sql` |
-| n8n | Your machine in Docker, exposed with an ngrok static domain | `n8n/*.workflow.json` |
+| Emails and reminders | Google Apps Script + Supabase Cron | `mail/mail-sender.gs`, `backend/migrations/002_reminder_schedule.sql` ([setup](../mail/README.md)) |
 
 1. **Backend (Render).** Render → New → **Blueprint** → this repo. `render.yaml` sets the fixed values; the dashboard asks for the secrets (`sync: false`). Notes:
    - `APP_ENV=production` (refuses to start with unsafe settings; the reason is in the Render logs);
@@ -104,7 +104,7 @@ To trace a failed request, take the `request_id` shown in the UI error box or th
    - The free tier sleeps after 15 idle minutes; the first request then takes ~50 s.
 2. **Frontend (Netlify).** Site configuration → Environment variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_BACKEND_URL=https://<app>.onrender.com`. Leave `VITE_N8N_WEBHOOK_URL` empty unless n8n has a public URL; generation then calls FastAPI directly.
 3. **Supabase.** Authentication → URL Configuration: add the Netlify URL as Site URL and Redirect URL.
-4. **n8n.** Point the Reminders Config node at the Render URL ([n8n/README.md](../n8n/README.md)). For emails from the deployed backend, `N8N_EVENTS_URL` must be a public URL of n8n: run `ngrok http 5678 --url=https://<your-domain>.ngrok-free.dev --traffic-policy-file=n8n/ngrok-policy.yml`, which exposes only the events webhook ([setup](../n8n/README.md#4-expose-n8n-to-the-deployed-backend-ngrok)). Production refuses to start if it's set without an `N8N_SHARED_SECRET` of 16+ characters.
+4. **Email.** Follow [mail/README.md](../mail/README.md) and set `MAIL_WEBHOOK_URL` on Render. To use n8n instead, leave it empty and point the Reminders Config node at the Render URL ([n8n/README.md](../n8n/README.md)). For emails from the deployed backend, `N8N_EVENTS_URL` must be a public URL of n8n: run `ngrok http 5678 --url=https://<your-domain>.ngrok-free.dev --traffic-policy-file=n8n/ngrok-policy.yml`, which exposes only the events webhook ([setup](../n8n/README.md#4-expose-n8n-to-the-deployed-backend-ngrok)). Production refuses to start if it's set without an `N8N_SHARED_SECRET` of 16+ characters.
 5. **Smoke test:**
    - `curl https://<app>.onrender.com/api/ready` returns `{"status":"ready"}`;
    - sign in, upload `backend/eval/corpus/brewly_products.md`, and generate with the knowledge base enabled;

@@ -13,7 +13,7 @@ ScriptAI turns a one-line idea into a platform-ready script for YouTube, TikTok,
 
 ## Highlights
 
-- **Full-stack AI product, live in production.** React + TypeScript frontend (Netlify), FastAPI backend in Docker (Render), Supabase Postgres + pgvector + Auth, n8n automations.
+- **Full-stack AI product, live in production.** React + TypeScript frontend (Netlify), FastAPI backend in Docker (Render), Supabase Postgres + pgvector + Auth, emails and scheduled reminders without a server of my own.
 - **Retrieval-augmented generation (RAG).** Hybrid search (pgvector similarity + Postgres full-text, merged with reciprocal rank fusion). On 66 unseen briefs with an answer in the documents, the right document was in the top 5 for **65 of 66** (real Gemini embeddings and pgvector, scored once). When a topic was related but the documents didn't answer it, search alone returned nothing for only **2 of 9**, so a short LLM check now drops passages that don't answer the brief: on a second unseen set that went from **8 of 36** to **33 of 36**, with no right document lost.
 - **Self-checking AI workflow.** Assisted mode drafts, validates (length, keywords, CTA, citations) and revises within a fixed budget. In a live evaluation of 80 runs this raised the validation pass rate from **50% to 98%**.
 - **177 automated tests** (unit + integration, plus Postgres tests in CI), an offline and live evaluation harness, and a 3-job CI pipeline that runs on every pull request.
@@ -77,7 +77,7 @@ npx lighthouse@12 http://localhost:4801/ --form-factor=mobile --only-categories=
 | Backend | Python, FastAPI, Pydantic, httpx, Docker |
 | AI | Any OpenAI-compatible LLM or Anthropic, chosen in `.env` (production: `openai/gpt-4o-mini` via OpenRouter); Gemini `gemini-embedding-001` embeddings (768 dims) |
 | Data and auth | Supabase Postgres + pgvector, full-text search, row-level security, Supabase Auth (JWT) |
-| Automation | n8n (Docker) for emails and reminders, exposed with an ngrok static domain |
+| Automation | Google Apps Script sends the emails; Supabase Cron (`pg_cron`, `pg_net`) triggers due reminders. n8n workflows remain as an alternative |
 | Hosting | Netlify (frontend), Render (backend, Blueprint), Supabase (database) |
 | Quality | pytest, ruff, ESLint, `tsc`, GitHub Actions, Lighthouse |
 
@@ -92,13 +92,13 @@ Browser (React) ─────────────────────�
   │                                               ├─ LLM (OpenRouter, env-configured)
   │◀── script + sources ──────────────────────────├─ RAG: hybrid search on Supabase pgvector
   │                                               ├─ validate → revise workflow, output cleaner
-  │  voice: Web Speech API (in the browser)       └─ events (shared secret) ──▶ n8n
-  │                                                                              │ via ngrok static domain
-  └────────────────────────── emails (script, reminders) ◀── n8n in Docker ──────┘
-                                                             (claims due reminders every minute)
+  │  voice: Web Speech API (in the browser)       └─ email (shared secret) ──▶ Google Apps Script
+  │                                                    ▲                          │ sends from Gmail
+  └──── emails (script, reminders) ◀───────────────────┼──────────────────────────┘
+                              Supabase Cron: every minute, calls the API only if a reminder is due
 ```
 
-FastAPI owns all AI logic and data access; the browser never sees provider keys. n8n is the email and automation hub. Details: [docs/architecture.md](docs/architecture.md) · decisions (ADRs): [docs/decisions.md](docs/decisions.md) · API: [docs/api.md](docs/api.md)
+FastAPI owns all AI logic and data access; the browser never sees provider keys. Emails need no server of my own ([ADR-013](docs/decisions.md)). Details: [docs/architecture.md](docs/architecture.md) · decisions (ADRs): [docs/decisions.md](docs/decisions.md) · API: [docs/api.md](docs/api.md)
 
 ---
 
@@ -133,7 +133,7 @@ Gathered and fixed before building 2.0:
 | Type | What | Where |
 |---|---|---|
 | Unit | JWT auth and tiers, log redaction, LLM client (retries, timeouts, usage, cost), embeddings, production-config safety, agent workflow, validator and prompts, ingestion and chunking, output cleaner | `backend/tests/unit` |
-| Integration | Generation, knowledge base (incl. cross-user isolation), email and reminders, n8n events, quotas, evaluation regression, all through the real API with fake providers | `backend/tests/integration` |
+| Integration | Generation, knowledge base (incl. cross-user isolation), email and reminders, mail script client, n8n events, quotas, evaluation regression, all through the real API with fake providers | `backend/tests/integration` |
 | Database | Postgres + pgvector repository tests against a real database | CI service container |
 | AI evaluation | 20 labeled briefs (supported, conflicting, prompt-injection, no-context): retrieval Hit@5 / MRR, validation pass rate, citation correctness | `backend/eval`: offline in CI, live on demand |
 | Search test | 114 briefs over 3 libraries, 84 of them held back, on real pgvector | `backend/eval/run_search.py`: on demand |
@@ -142,7 +142,7 @@ Gathered and fixed before building 2.0:
 | Performance and accessibility | Lighthouse (3 runs, median) | Manual, before release |
 | Production smoke test | `/api/ready` all `ok`; log in, generate, upload a document and generate with sources, email, 2-minute reminder | Live site |
 
-Result: **177 passed** locally (6 Postgres tests skip without a database and run in CI); CI green on every merged PR.
+Result: **194 passed** in CI (the Postgres tests skip without a database); CI green on every merged PR.
 
 ### 5. Deployment
 
@@ -151,7 +151,7 @@ Result: **177 passed** locally (6 Postgres tests skip without a database and run
 | Frontend | Netlify | Builds from `main` with `netlify.toml`; every PR gets a deploy preview |
 | Backend | Render (free, Docker) | Blueprint in `render.yaml`; secrets entered in the dashboard; health check `/api/health` |
 | Database + Auth | Supabase | `001_init.sql`; Site URL and redirect URLs set to the Netlify domain |
-| Automations | n8n in Docker on my machine | Public HTTPS via ngrok static domain; requests authenticated with a shared secret |
+| Email and reminders | Google Apps Script + Supabase Cron | Setup in [mail/README.md](mail/README.md); requests authenticated with a shared secret |
 | CI | GitHub Actions | Backend, frontend and Docker jobs run on every PR and on `main` |
 
 Release flow: feature branch → PR → CI + Netlify deploy preview → merge → automatic production deploy.
@@ -169,6 +169,7 @@ Release flow: feature branch → PR → CI + Netlify deploy preview → merge �
 | **Database writable through Supabase's REST API** (security review, medium) | Supabase grants `anon`/`authenticated` full table privileges by default, and two RLS policies allowed own-row writes, so any signed-in user could insert unlimited rows directly, bypassing upload limits and filling the shared database | Revoked those privileges (`001_init.sql`); verified 0 remaining grants and that the backend (table owner) is unaffected |
 | **n8n editor exposed to the internet** (security review, medium) | The ngrok tunnel forwarded every path, publishing the n8n login page and REST API | ngrok traffic policy ([n8n/ngrok-policy.yml](n8n/ngrok-policy.yml)) allows only `POST /webhook/scriptai-events`; everything else returns 404 |
 | **Shared email quota could be exhausted** (security review, medium) | "Email me" had no per-user limit; all mail goes through one Gmail account with a daily cap | Per-user budget of 20 emails/reminders per hour, HTTP 429 beyond it, with regression tests |
+| **Emails stopped when my laptop was off** | n8n and its tunnel ran on my machine, and Render's free plan blocks the SMTP ports | Emails now leave over HTTPS through a Google Apps Script web app; Supabase Cron calls the API only when a reminder is due, so the free backend can still sleep |
 | **No clickjacking protection** (security review, low) | The site sent no framing or content-security headers | CSP with `frame-ancestors 'none'`, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` in `netlify.toml` |
 | **Accessibility and speed findings** | Lighthouse: icon-only buttons without names, a render-blocking font import, the full Supabase SDK in the main bundle | Added accessible names, loaded the font with `preconnect`, used the auth-only Supabase client (see metrics) |
 
@@ -197,7 +198,7 @@ The offline evaluation uses a deterministic fake LLM and hashed embeddings, so i
 
 ## Getting started (local)
 
-Prerequisites: Node.js 18+, Python 3.10+, Docker (for n8n), a free [Supabase](https://supabase.com) project, an LLM key (e.g. [OpenRouter](https://openrouter.ai)), and a free [Gemini API key](https://aistudio.google.com/apikey) for embeddings.
+Prerequisites: Node.js 18+, Python 3.10+, a free [Supabase](https://supabase.com) project, an LLM key (e.g. [OpenRouter](https://openrouter.ai)), and a free [Gemini API key](https://aistudio.google.com/apikey) for embeddings.
 
 1. **Database.** Supabase → SQL Editor → run [`backend/migrations/001_init.sql`](backend/migrations/001_init.sql) (safe to re-run).
 2. **Backend.**
@@ -209,7 +210,7 @@ Prerequisites: Node.js 18+, Python 3.10+, Docker (for n8n), a free [Supabase](ht
    uvicorn app.main:app --reload --port 8000
    ```
    `http://localhost:8000/api/ready` must report every check as `ok`.
-3. **n8n** (emails and reminders). Run it in Docker, import the workflows and add a Gmail SMTP credential: [n8n/README.md](n8n/README.md).
+3. **Email and reminders** (optional). Set up the mail script and the Supabase schedule: [mail/README.md](mail/README.md). For a fully local setup, use n8n instead: [n8n/README.md](n8n/README.md).
 4. **Frontend.**
    ```bash
    cd frontend
@@ -265,7 +266,8 @@ npm run lint && npx tsc -p tsconfig.app.json --noEmit && npm run build
 │       ├── components/      navbar, footer, marketing blocks, glass pointer, dashboard panels (voice, knowledge, reminders, insights)
 │       ├── lib/             typed API client, feature list, utils
 │       └── index.css        design tokens and liquid-glass styles
-├── n8n/                     importable workflows + setup guide
+├── mail/                    Google Apps Script that sends the emails + setup guide
+├── n8n/                     importable workflows (alternative to mail/) + setup guide
 ├── docs/                    architecture, decisions (ADRs), API, evaluation, operations
 ├── .github/workflows/ci.yml backend, frontend and Docker jobs
 ├── docker-compose.yml       optional local Postgres (pgvector) + API
@@ -282,7 +284,7 @@ npm run lint && npx tsc -p tsconfig.app.json --noEmit && npm run build
 - `APP_ENV=production` refuses to start with unsafe settings (auth off, wildcard CORS, fake providers, weak n8n secret).
 - Logs redact keys, tokens and database URLs and never contain prompts or document text.
 - The browser can't touch database tables directly: Supabase's default table privileges for `anon`/`authenticated` are revoked; all data access goes through FastAPI.
-- Per-user email budget (20 per hour) protects the shared SMTP account; only the events webhook of n8n is public (ngrok traffic policy).
+- Per-user email budget (20 per hour) protects the shared Gmail account; the mail script needs a shared secret and can only send, not read, mail.
 - Security headers on the website (CSP, `frame-ancestors 'none'`, `nosniff`); API docs are disabled in production.
 
 **Security review (2026-10-19).** A source-first review following [Cloudflare's security-audit method](https://github.com/cloudflare/security-audit-skill) covered authentication, per-user isolation in every query, row-level security and grants, internal n8n endpoints, email recipients, uploads, prompt and output handling, CORS and deployment configuration. Verified as sound: JWT verification (algorithm allow-list, audience, expiry), owner-scoped SQL everywhere, recipients taken only from the verified token, email confirmation required, HTML-escaped emails, no raw-HTML rendering in the UI, CORS limited to the site. Four issues were confirmed and fixed (see [Production issues](#production-issues-and-how-i-resolved-them)).
@@ -292,7 +294,7 @@ npm run lint && npx tsc -p tsconfig.app.json --noEmit && npm run build
 - When your documents cover the subject but not the question, search still returns them (7 of 9 unseen cases), so a script can cite a source that doesn't answer the topic.
 - The unseen search briefs were written by the author after reading the documents. Writing quality is not measured yet.
 - Voice generation uses the browser's built-in voices, so available voices vary by device and audio can't be downloaded.
-- Emails and reminders depend on the n8n container and ngrok tunnel running on my machine.
+- All emails share one Gmail account's limit of 100 a day, and a reminder can be about a minute late when the free backend is asleep.
 - No server-side script history (by design, for privacy) and no OCR for scanned PDFs.
 
 This is an educational and portfolio project.
