@@ -33,7 +33,7 @@ Numbers were last checked on 2026-11-05; the search and test rows on 2026-12-26.
 | Prompt injection and conflicting sources | **0** forbidden phrases in 80 runs | [Live report](backend/eval/results/live_report.md), [`test_knowledge_api.py`](backend/tests/integration/test_knowledge_api.py) | A forbidden-phrase check on a small set, so a useful signal rather than a guarantee |
 | Automated tests | **219 passed** in CI | [`backend/tests`](backend/tests) | 6 of them need Postgres and are skipped without it |
 | CI | 3 jobs, **11 of 11 runs passed** | [GitHub Actions](https://github.com/Neerajreddy-2005/Script-AI/actions), [`ci.yml`](.github/workflows/ci.yml) | Runs on every PR and on `main`. Merges aren't blocked automatically |
-| Smaller JS bundle | **120.6 → 105.2 KB gzip (−13%)** | Commit `557eea4` swaps `supabase-js` for `auth-js` | Rebuilt `c301354` and `main` with `vite build` |
+| Smaller JS bundle | **120.6 → 105.2 KB gzip (−13%)** | Commit `c20add3` swaps `supabase-js` for `auth-js` | Rebuilt `67fad49` and `main` with `vite build` |
 | Accessibility | **Lighthouse 94 → 100** | Commands below | Lighthouse 12.8.2, mobile, median of 3 runs, local production build |
 | Page speed | LCP **2.75 → 2.61 s (−5%)**, mobile performance 88 → 89 | Commands below | Same method. These timings vary by machine |
 | Security review | **4 findings fixed** | [PR #3](https://github.com/Neerajreddy-2005/Script-AI/pull/3), [production issues](#production-issues-and-how-i-resolved-them) | Source-level review, not a professional penetration test |
@@ -49,7 +49,7 @@ python -m eval.run_eval --live           # live evaluation: needs LLM and embedd
 ```
 
 ```bash
-# Frontend: run at commit c301354 for "before" and on main for "after"
+# Frontend: run at commit 67fad49 for "before" and on main for "after"
 cd frontend && npm ci && npx vite build && npx vite preview --port 4801
 npx lighthouse@12 http://localhost:4801/ --form-factor=mobile --only-categories=performance,accessibility,best-practices,seo
 ```
