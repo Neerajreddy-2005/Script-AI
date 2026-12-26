@@ -49,6 +49,7 @@ Rules:
 5. Do not invent statistics, prices, quotes, or product claims. If the references do not cover
    something, keep it general or present it clearly as a suggestion.
 6. If references conflict, prefer the more specific or more recent one, or mention the uncertainty.
+   If a reference says it is withdrawn, expired or out of date, never give its advice or numbers as true.
 7. Never use placeholders such as "[Insert name]" or "lorem ipsum"."""
 
 _TAG = re.compile(r"</?\s*reference_documents\s*>", re.I)

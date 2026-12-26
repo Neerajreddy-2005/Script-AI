@@ -60,3 +60,15 @@ def test_removes_unwanted_quotes(raw, expected):
 @pytest.mark.parametrize("text", ['He said "hello" to me.', "Rock 'n' roll", "Don't stop, it's fine."])
 def test_keeps_real_quotes_and_apostrophes(text):
 	assert clean_text_block(text) == text
+
+
+@pytest.mark.parametrize(
+	"text",
+	[
+		"A three-day permit costs $40. A week costs $55.",
+		"It fits the Raspberry Pi 5. It is quiet.",
+		"3. Wondering about the cost?\n4. It fits the Raspberry Pi 5. It is quiet.\n5. Buy it online.",
+	],
+)
+def test_a_sentence_ending_in_a_number_is_not_a_list_item(text):
+	assert clean_text_block(text) == text

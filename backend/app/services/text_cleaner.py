@@ -76,14 +76,28 @@ def _strip_markdown_artifacts(text: str) -> str:
 	return cleaned
 
 
+def _split_inline_numbers(text: str) -> str:
+	"""Give each inline list item its own line, but leave sentences that end in a number ("It costs $40. Bring cash.")."""
+	last, inline = 0, True
+
+	def split(match: re.Match) -> str:
+		nonlocal last, inline
+		number, own_line = int(match.group(2)), "\n" in match.group(1)
+		if not own_line and match.start() and not (inline and number == last + 1):
+			return match.group(0)
+		last, inline = number, not own_line
+		return f"\n{number}. "
+
+	return re.sub(r"(^|\s+)(\d{1,2})\.\s", split, text)
+
+
 def _normalize_whitespace(text: str) -> str:
 	"""Collapse excessive spaces and normalize newlines."""
 	if text is None:
 		return ""
 
 	# Insert newlines before inline numbered items like " 2. " that appear mid-paragraph
-	text = re.sub(r"\s+(?=(?:\d+)\.)", " ", text)  # reduce multi-spaces first
-	text = re.sub(r"(?<!\n)(\s*)(\d{1,2})\.\s", lambda m: "\n" + m.group(2) + ". ", text)
+	text = _split_inline_numbers(text)
 
 	# Collapse 3+ newlines to at most 2
 	text = re.sub(r"\n{3,}", "\n\n", text)
@@ -102,12 +116,7 @@ def _fix_numbering(text: str) -> str:
 	if not text:
 		return ""
 
-	lines = text.split("\n")
-	fixed_lines = []
-	for line in lines:
-		# If a line has multiple numbered items inline, split them
-		parts = re.split(r"(?:(?<=\S))\s(?=(?:\d{1,2})\.)", line)
-		fixed_lines.extend(part.strip() for part in parts)
+	fixed_lines = [line.strip() for line in _split_inline_numbers(text).split("\n")]
 
 	# Remove empty duplicates while preserving order
 	result_lines = []

@@ -16,7 +16,7 @@ ScriptAI turns a one-line idea into a platform-ready script for YouTube, TikTok,
 - **Full-stack AI product, live in production.** React + TypeScript frontend (Netlify), FastAPI backend in Docker (Render), Supabase Postgres + pgvector + Auth, emails and scheduled reminders without a server of my own.
 - **Retrieval-augmented generation (RAG).** Hybrid search (pgvector similarity + Postgres full-text, merged with reciprocal rank fusion). On 66 unseen briefs with an answer in the documents, the right document was in the top 5 for **65 of 66** (real Gemini embeddings and pgvector, scored once). When a topic was related but the documents didn't answer it, search alone returned nothing for only **2 of 9**, so a short LLM check now drops passages that don't answer the brief: on a second unseen set that went from **8 of 36** to **33 of 36**, with no right document lost.
 - **Self-checking AI workflow.** Assisted mode drafts, validates (length, keywords, CTA, citations) and revises within a fixed budget. In a live evaluation of 80 runs this raised the validation pass rate from **50% to 98%**.
-- **177 automated tests** (unit + integration, plus Postgres tests in CI), an offline and live evaluation harness, and a 3-job CI pipeline that runs on every pull request.
+- **197 automated tests** (unit + integration, including 6 Postgres tests that run in CI), an offline and live evaluation harness, and a 3-job CI pipeline that runs on every pull request.
 - **Measured frontend performance work:** main JS bundle **−13%** (gzip), Lighthouse accessibility **94 → 100**, largest paint **−5%**.
 - **Security by default.** JWT verification, per-user isolation in every query **and** Postgres row-level security, secrets never in the browser, log redaction.
 
@@ -31,7 +31,7 @@ Numbers were last checked on 2026-11-05; the search and test rows on 2026-12-26.
 | Passage check, on related topics without an answer | Nothing returned: **8 of 36 → 33 of 36**; right document found: 34 of 36 before and after | [Results](backend/eval/search_test/passage_check_results_2026-12-26.json), [method](docs/evaluation.md#passage-check-on-a-second-unseen-set) | 81 new briefs over 28 new documents, frozen first, then scored once with `gpt-4o-mini`. The author wrote and labeled the briefs |
 | Validate-and-revise step | Validation pass rate **50% → 98%** (20/40 → 39/40) | [Live report](backend/eval/results/live_report.md), [`agent_workflow.py`](backend/app/services/agent_workflow.py) | 80 runs with `gpt-4o-mini`. The checks cover length, keywords, CTA and citations, not writing quality |
 | Prompt injection and conflicting sources | **0** forbidden phrases in 80 runs | [Live report](backend/eval/results/live_report.md), [`test_knowledge_api.py`](backend/tests/integration/test_knowledge_api.py) | A forbidden-phrase check on a small set, so a useful signal rather than a guarantee |
-| Automated tests | **177 passed**, 6 skipped locally | [`backend/tests`](backend/tests) | The 6 skipped tests need Postgres and run in CI |
+| Automated tests | **197 passed** in CI | [`backend/tests`](backend/tests) | 6 of them need Postgres and are skipped without it |
 | CI | 3 jobs, **11 of 11 runs passed** | [GitHub Actions](https://github.com/Neerajreddy-2005/Script-AI/actions), [`ci.yml`](.github/workflows/ci.yml) | Runs on every PR and on `main`. Merges aren't blocked automatically |
 | Smaller JS bundle | **120.6 → 105.2 KB gzip (−13%)** | Commit `557eea4` swaps `supabase-js` for `auth-js` | Rebuilt `c301354` and `main` with `vite build` |
 | Accessibility | **Lighthouse 94 → 100** | Commands below | Lighthouse 12.8.2, mobile, median of 3 runs, local production build |
@@ -75,7 +75,7 @@ npx lighthouse@12 http://localhost:4801/ --form-factor=mobile --only-categories=
 |---|---|
 | Frontend | React 18, TypeScript, Vite, Tailwind CSS, TanStack Query, React Router, Web Speech API |
 | Backend | Python, FastAPI, Pydantic, httpx, Docker |
-| AI | Any OpenAI-compatible LLM or Anthropic, chosen in `.env` (production: `openai/gpt-4o-mini` via OpenRouter); Gemini `gemini-embedding-001` embeddings (768 dims) |
+| AI | Any OpenAI-compatible LLM or Anthropic, chosen in `.env` (production: Gemini `gemini-3.5-flash-lite`); Gemini `gemini-embedding-001` embeddings (768 dims) |
 | Data and auth | Supabase Postgres + pgvector, full-text search, row-level security, Supabase Auth (JWT) |
 | Automation | Google Apps Script sends the emails; Supabase Cron (`pg_cron`, `pg_net`) triggers due reminders. n8n workflows remain as an alternative |
 | Hosting | Netlify (frontend), Render (backend, Blueprint), Supabase (database) |
@@ -89,7 +89,7 @@ Browser (React) ─────────────────────�
   │  login / sign-up ──────────▶ Supabase Auth ── JWT ─────────┤
   │                                                            ▼
   │  generate / knowledge / reminders (JWT) ──▶ FastAPI on Render (Docker)
-  │                                               ├─ LLM (OpenRouter, env-configured)
+  │                                               ├─ LLM (Gemini, env-configured)
   │◀── script + sources ──────────────────────────├─ RAG: hybrid search on Supabase pgvector
   │                                               ├─ validate → revise workflow, output cleaner
   │  voice: Web Speech API (in the browser)       └─ email (shared secret) ──▶ Google Apps Script
@@ -142,7 +142,7 @@ Gathered and fixed before building 2.0:
 | Performance and accessibility | Lighthouse (3 runs, median) | Manual, before release |
 | Production smoke test | `/api/ready` all `ok`; log in, generate, upload a document and generate with sources, email, 2-minute reminder | Live site |
 
-Result: **194 passed** in CI (the Postgres tests skip without a database); CI green on every merged PR.
+Result: **197 passed** in CI (the Postgres tests skip without a database); CI green on every merged PR.
 
 ### 5. Deployment
 
@@ -184,7 +184,7 @@ Release flow: feature branch → PR → CI + Netlify deploy preview → merge �
 | Validation pass rate (live) | **50% standard, 98% assisted** (20/40, 39/40) | 80 runs with `gpt-4o-mini` |
 | Forbidden phrases (live) | **0** in 80 runs | Includes prompt-injection and conflicting-source briefs |
 | Retrieval Hit@5 / MRR (offline) | 94% / 0.94 | Keyword-based test embeddings, runs in CI as a regression check |
-| Automated tests | **177 passing** (+6 Postgres tests in CI) | `pytest` |
+| Automated tests | **197 passing** in CI (6 of them need Postgres) | `pytest` |
 | Security review | **4 confirmed issues fixed** (3 medium, 1 low), 0 open | Source-first review with Cloudflare's security-audit method (below) |
 | Main JS bundle (gzip) | **120.6 KB → 105.2 KB (−13%)** | Vite build output, re-measured 2026-11-05 |
 | Largest Contentful Paint (mobile) | **2.75 s → 2.61 s (−5%)** | Lighthouse 12.8.2, mobile preset, median of 3, local production build, re-measured 2026-11-05 |
