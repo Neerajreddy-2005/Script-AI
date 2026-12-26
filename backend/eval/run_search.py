@@ -98,6 +98,22 @@ def summary(rows: list[dict]) -> dict:
 	}
 
 
+def reset_database() -> None:
+	with psycopg.connect(DB, autocommit=True) as conn:
+		conn.execute("drop table if exists document_chunks, documents, generations, reminders cascade")
+		conn.execute(MIGRATION.read_text(encoding="utf-8"))
+
+
+def upload_libraries(service: KnowledgeService, data: Path) -> tuple[dict[str, str], int]:
+	"""One owner per library, as in the app. Returns the owner ids and the number of chunks."""
+	owner = {b.name: str(uuid.uuid5(uuid.NAMESPACE_DNS, b.name)) for b in (data / "documents").iterdir()}
+	chunks = 0
+	for brand, owner_id in owner.items():
+		for path in sorted((data / "documents" / brand).glob("*.md")):
+			chunks += service.upload(owner_id, path.name, path.read_bytes())[0].chunk_count
+	return owner, chunks
+
+
 def main() -> None:
 	parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 	parser.add_argument("--data", type=Path, default=DATA, help="folder with dataset.json and documents/")
@@ -113,19 +129,13 @@ def main() -> None:
 	raw = (args.data / "dataset.json").read_bytes()
 	cases = [c for c in json.loads(raw)["cases"] if args.split == "all" or c["split"] == "dev"]
 
-	with psycopg.connect(DB, autocommit=True) as conn:
-		conn.execute("drop table if exists document_chunks, documents, generations, reminders cascade")
-		conn.execute(MIGRATION.read_text(encoding="utf-8"))
+	reset_database()
 	embedder = CachedEmbedder(build_embedder(settings), args.data / f"embeddings_{'live' if args.live else 'fake'}.json",
 		PAUSE_SECONDS if args.live else 0)
 	repo = PostgresRepository(DB)
 	try:
 		service = KnowledgeService(repo, embedder, settings)
-		owner = {b.name: str(uuid.uuid5(uuid.NAMESPACE_DNS, b.name)) for b in (args.data / "documents").iterdir()}
-		chunks = 0
-		for brand, owner_id in owner.items():
-			for path in sorted((args.data / "documents" / brand).glob("*.md")):
-				chunks += service.upload(owner_id, path.name, path.read_bytes())[0].chunk_count
+		owner, chunks = upload_libraries(service, args.data)
 		queries = {c["id"]: build_search_query(GenerateRequest(**c["brief"])) for c in cases}
 		embedder.embed(list(queries.values()))  # in batches, before they are used one by one
 		rows = [score(c, service.retrieve(owner[c["library"]], queries[c["id"]], args.k).chunks, args.k) for c in cases]

@@ -133,8 +133,39 @@ The 2 of 9 above led to a short LLM check that drops passages which don't answer
 - **Still wrong:** three topics kept passages that don't answer them, for example "How to charge a phone from an Arduino board".
 - **Limits:** the author of the check also wrote and labeled the briefs, and nobody else reviewed them. It was one run, and no scripts were written. On the practice briefs the check found 29 of 36, and one brief that needs two documents lost one of them. This set is now used.
 
+## Writing test
+
+Do the scripts read well, are their facts in the documents, and does revising help? `backend/eval/run_writing.py` writes each brief once in assisted mode and compares the first draft with the final version, so the revise step is the only difference.
+
+- **Briefs:** the 84 held-back briefs of the search test, all "Short".
+- **Writer:** `gemini-3.5-flash-lite`, as in production. **Judge:** `gemini-3.1-flash-lite`, a different model from the same company, with a prompt frozen on practice scripts.
+- **Run:** once, on 2026-12-26. Figures: [`writing_results_2026-12-26.json`](../backend/eval/search_test/writing_results_2026-12-26.json). The scripts aren't in the repository because they quote the source documents.
+
+| | First draft | After revising |
+|---|---|---|
+| Passed the app's checks | 70 of 84 | **84 of 84** |
+| Every fact is in the documents, for the 63 scripts that used documents | 41 of 63 | 40 of 63 |
+| Relevance / tone / clarity, 1 to 5, by the judge | 4.94 / 4.86 / 4.89 | 4.89 / 4.89 / 4.90 |
+| Typical time (median) | 4.0 s | 6.2 s |
+
+- **What revising does:** it fixes length and the other rule checks. It did not improve the writing or the facts.
+- **The weakness:** about a third of the scripts written from documents add at least one fact the documents don't state. Most are small additions; a few are invented stories told as real, and one repeated advice from a leaflet marked as withdrawn.
+- **How far to trust the judge:** it found 13 of 13 wrong numbers planted in practice scripts, but also flagged 8 of 13 unchanged ones. No person scored the scripts. Claude, the AI assistant used to build this, scored 30 of them without knowing which were drafts: it was stricter, and the judge matched its quality scores no better than always giving the commonest score. The quality scores above are therefore weak evidence.
+- **Changed since:** the writer is now told not to use withdrawn documents as fact, and a line-break fault found in this test is fixed. These figures are from before both changes.
+
+```bash
+cd backend
+docker run -d --rm --name scriptai-eval-db -e POSTGRES_PASSWORD=postgres -p 127.0.0.1:54329:5432 pgvector/pgvector:pg18
+python -m eval.run_writing generate --out out          # fake models, free
+python -m eval.run_writing generate --out out --live   # real models: uses several hundred of the 500 free requests a day that production shares
+python -m eval.run_writing sheet --out out             # a page to score 30 scripts by hand
+python -m eval.run_writing judge --out out --live
+python -m eval.run_writing report --out out
+docker stop scriptai-eval-db
+```
+
 ## Known limitations
 
 - The script evaluation uses 20 hand-made briefs, enough for regression testing but not for benchmarking.
-- Writing quality (clarity, hook strength, tone) still needs a human rubric. A suggested 1–5 scale: relevance, tone match, clarity, factual grounding.
+- No person has scored the writing quality yet. The scoring page of the writing test is made for that.
 - Length checks count words. Real speaking pace varies.

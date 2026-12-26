@@ -1,0 +1,76 @@
+{
+  "about": "Writing test of 2026-12-26: 84 held-back briefs, writer gemini-3.5-flash-lite, judge gemini-3.1-flash-lite. No person scored the scripts; the 30 comparison scores are by Claude, an AI model.",
+  "scripts": 84,
+  "judged_in_both_versions": 84,
+  "changed_by_revising": 55,
+  "versions": {
+    "draft": {
+      "relevance": 4.94,
+      "tone": 4.86,
+      "clarity": 4.89,
+      "every_claim_supported_with_documents": "41/63",
+      "app_checks_passed": "70/84",
+      "median_seconds": 4.0,
+      "tokens_per_script": 2169
+    },
+    "final": {
+      "relevance": 4.89,
+      "tone": 4.89,
+      "clarity": 4.9,
+      "every_claim_supported_with_documents": "40/63",
+      "app_checks_passed": "84/84",
+      "median_seconds": 6.2,
+      "tokens_per_script": 3636
+    }
+  },
+  "revising_changed_the_judge's_score": {
+    "relevance": {
+      "same": 47,
+      "better": 3,
+      "worse": 5
+    },
+    "tone": {
+      "same": 44,
+      "better": 7,
+      "worse": 4
+    },
+    "clarity": {
+      "same": 47,
+      "worse": 4,
+      "better": 4
+    }
+  },
+  "forbidden_phrases": [],
+  "judge_against_claude": {
+    "relevance": {
+      "same": "17/30",
+      "within_1": "27/30",
+      "always_commonest_same": "18/30",
+      "always_commonest_within_1": "27/30",
+      "claude_mean": 4.5,
+      "judge_mean": 4.9
+    },
+    "tone": {
+      "same": "12/30",
+      "within_1": "28/30",
+      "always_commonest_same": "15/30",
+      "always_commonest_within_1": "30/30",
+      "claude_mean": 4.37,
+      "judge_mean": 4.97
+    },
+    "clarity": {
+      "same": "4/30",
+      "within_1": "25/30",
+      "always_commonest_same": "23/30",
+      "always_commonest_within_1": "30/30",
+      "claude_mean": 3.83,
+      "judge_mean": 4.87
+    },
+    "every_claim_supported": {
+      "same": "21/30",
+      "claude_found_a_problem": 15,
+      "judge_found_it_too": 9,
+      "judge_alone_found_one": 3
+    }
+  }
+}
