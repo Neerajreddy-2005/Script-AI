@@ -107,9 +107,9 @@ Unknown fields, including the 1.0 `subscription` field, are ignored.
 | `GET /api/health` | `{"status": "ok"}` |
 | `GET /api/ready` | 200 `{"status": "ready", "checks": {...}}` or 503 `{"status": "not_ready", "checks": {...}, "problems": [...]}` |
 
-## Email (delivered by n8n)
+## Email (delivered by the mail script or n8n)
 
-Both endpoints return `202 {"success": true, "status": "queued", "request_id": "...", "email": "you@..."}`. They return 503 `automations_not_configured` when `N8N_EVENTS_URL` is empty. Emails always go to the **signed-in user's own address**; the recipient can't be chosen.
+Both endpoints return `202 {"success": true, "status": "queued", "request_id": "...", "email": "you@..."}`. They return 503 `automations_not_configured` when `MAIL_WEBHOOK_URL` and `N8N_EVENTS_URL` are both empty. Emails always go to the **signed-in user's own address**; the recipient can't be chosen.
 
 | Method | Path | What happens |
 |---|---|---|
@@ -124,12 +124,13 @@ Both endpoints return `202 {"success": true, "status": "queued", "request_id": "
 | GET | `/api/reminders` | The caller's reminders, soonest first (`status`: pending, processing, sent, failed) |
 | DELETE | `/api/reminders/{id}` | Cancels a pending reminder → 204 |
 
-## Internal (n8n only)
+## Internal (automation only)
 
 Header: `X-ScriptAI-Secret: <N8N_SHARED_SECRET>`.
 
 | Method | Path | Used by |
 |---|---|---|
+| POST | `/api/internal/reminders/deliver?limit=20` | The Supabase schedule, when reminders are due. Emails them and returns `{sent, failed}`. Needs `MAIL_WEBHOOK_URL`, otherwise 503. |
 | POST | `/api/internal/reminders/claim?limit=20` | "Script-AI Reminders" workflow, every minute. Returns due reminders `[{id, email, title, note, remind_at, attempts}]` and marks them `processing`, so they are never sent twice. |
 | POST | `/api/internal/reminders/{id}/complete` | `{success: true}` marks the reminder sent. `{success: false, error}` retries it, up to 3 attempts, then marks it failed. |
 

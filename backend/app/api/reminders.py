@@ -3,21 +3,23 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, Query, status
 
 from app.core.auth import CurrentUser, get_current_user, require_n8n
-from app.deps import get_email_limiter, get_reminder_service
+from app.deps import get_email_limiter, get_mailer, get_reminder_service
 from app.schemas.reminders import (
 	ClaimResponse,
 	CompleteReminderRequest,
 	CreateReminderRequest,
+	DeliverResponse,
 	DueReminder,
 	ReminderListResponse,
 	ReminderOut,
 	ReminderResponse,
 )
 from app.services.email_limit import EmailRateLimiter
+from app.services.mailer import Mailer
 from app.services.reminders import ReminderService
 
 router = APIRouter(prefix="/api/reminders", tags=["reminders"])
-internal = APIRouter(prefix="/api/internal/reminders", tags=["internal (n8n only)"], dependencies=[Depends(require_n8n)])
+internal = APIRouter(prefix="/api/internal/reminders", tags=["internal (automation only)"], dependencies=[Depends(require_n8n)])
 
 
 @router.post("", response_model=ReminderResponse, status_code=status.HTTP_201_CREATED)
@@ -47,6 +49,17 @@ def cancel_reminder(
 	service: ReminderService = Depends(get_reminder_service),
 ) -> None:
 	service.cancel(user, str(reminder_id))
+
+
+@internal.post("/deliver", response_model=DeliverResponse)
+def deliver_due_reminders(
+	limit: int = Query(default=20, ge=1, le=20),  # 20 slow sends still finish before a claim counts as stale
+	service: ReminderService = Depends(get_reminder_service),
+	mailer: Mailer = Depends(get_mailer),
+) -> DeliverResponse:
+	"""Called by the Supabase schedule when reminders are due: emails them and records each result."""
+	sent, failed = service.deliver_due(mailer, limit)
+	return DeliverResponse(sent=sent, failed=failed)
 
 
 @internal.post("/claim", response_model=ClaimResponse)

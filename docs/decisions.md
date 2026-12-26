@@ -100,3 +100,14 @@ Each record gives the decision, why it was made, and what it costs.
 - **Why:** Similarity shows a shared subject, not an answer: on unseen briefs, only 2 of 9 related topics without an answer returned nothing. On 60 practice briefs, no similarity cutoff separated the two groups without losing many right documents.
 - **Trade-off:** One more model call (about 1.1 s) for every script that finds passages. It can also drop a useful passage. On 81 unseen briefs, related topics without an answer returned nothing for 33 of 36 instead of 8 of 36, and no right document was lost ([results](evaluation.md#passage-check-on-a-second-unseen-set)).
 - **Safety:** The passages are untrusted data, and the reply can only select from passages that were already retrieved.
+
+## ADR-013: Emails can be sent without n8n (Apps Script and a Supabase schedule)
+
+- **Context:** ADR-010 needs n8n running on a laptop, so emails and reminders stop when it is off. No paid hosting is available.
+- **Decision:** With `MAIL_WEBHOOK_URL` set, FastAPI sends emails through a small Google Apps Script web app that mails from the owner's Gmail. Supabase's `pg_cron` checks for due reminders every minute and calls `POST /api/internal/reminders/deliver` only when there are some. This replaces the n8n delivery of ADR-010 and the "all email is sent by n8n" part of ADR-001. The n8n workflows still work when the setting is empty.
+- **Options considered:**
+  - SMTP from FastAPI. **Rejected:** Render's free plan blocks the SMTP ports.
+  - An email service. **Rejected:** Resend needs an own domain to reach other people, and sending from a Gmail address was not confirmed for the others.
+  - Calling the API every minute. **Rejected:** Render would never sleep and use up its free hours.
+- **Guarantees:** The same as ADR-010: at-least-once delivery, an atomic claim, up to 3 attempts, and only the owner's verified login email as recipient.
+- **Trade-off:** 100 emails a day. A reminder can be about a minute later when Render is asleep. The shared secret is sent in the request body, because Apps Script can't read headers.

@@ -77,8 +77,8 @@ To trace a failed request, take the `request_id` shown in the UI error box or th
 | `malformed_output` often | Set `LLM_JSON_MODE=true` if the provider supports it, or try a stronger model |
 | 400 from the provider mentioning `response_format` | Set `LLM_JSON_MODE=false` |
 | `provider_rate_limited` on a free tier | Use standard mode (one call), or lower `MAX_AGENT_REVISIONS` |
-| "Email delivery is not set up" (503) | `N8N_EVENTS_URL` is empty: set it and `N8N_SHARED_SECRET`, then restart uvicorn |
-| Reminders stay "scheduled" | The n8n Reminders workflow is inactive, or its Config secret or URL is wrong. See [n8n/README.md](../n8n/README.md#troubleshooting) |
+| "Email delivery is not set up" (503) | `MAIL_WEBHOOK_URL` and `N8N_EVENTS_URL` are empty: set one of them and `N8N_SHARED_SECRET`, then restart uvicorn |
+| Reminders stay "scheduled" | Without n8n: see [mail/README.md](../mail/README.md#troubleshooting). With n8n: the Reminders workflow is inactive, or its Config secret or URL is wrong. See [n8n/README.md](../n8n/README.md#troubleshooting) |
 | "The Script-AI backend is not reachable from n8n" | uvicorn is stopped, or n8n runs in Docker and uses `localhost` (use `host.docker.internal:8000`) |
 | `/api/ready` shows `database: ok (in-memory)` | `DATABASE_URL` is empty or uvicorn wasn't restarted after editing `.env` |
 | Blank white page on the frontend | `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` missing or still placeholders (locally in `frontend/.env.local`, on Netlify in Environment variables). They're baked in at build time: fix them, then **Clear cache and deploy**. To confirm, search the live JS bundle for `supabase.co` |

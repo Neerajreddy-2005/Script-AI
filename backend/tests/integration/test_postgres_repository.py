@@ -32,6 +32,7 @@ def pg():
 		conn.execute("drop table if exists document_chunks, documents, generations, reminders cascade")
 		conn.execute(MIGRATION.read_text(encoding="utf-8"))
 		conn.execute(MIGRATION.read_text(encoding="utf-8"))  # must be re-runnable
+		conn.execute((MIGRATION.parent / "002_reminder_schedule.sql").read_text(encoding="utf-8"))  # skips itself here
 	repo = PostgresRepository(DATABASE_URL)
 	yield repo
 	repo.close()

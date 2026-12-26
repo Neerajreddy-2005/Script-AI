@@ -84,6 +84,12 @@ class ClaimResponse(BaseModel):
 	reminders: list[DueReminder]
 
 
+class DeliverResponse(BaseModel):
+	success: Literal[True] = True
+	sent: int
+	failed: int
+
+
 class CompleteReminderRequest(BaseModel):
 	success: bool
 	error: str | None = Field(default=None, max_length=500)

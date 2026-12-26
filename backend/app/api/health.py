@@ -35,7 +35,7 @@ def ready(settings: Settings = Depends(get_settings), repo: Repository = Depends
 	)
 	problems = settings.production_problems() if settings.app_env == "production" else []
 	is_ready = all(v.startswith("ok") or v == "disabled" for v in checks.values()) and not problems
-	# Informational only: the app works without n8n, but email features need it.
-	checks["n8n_automations"] = "ok" if settings.n8n_events_url and settings.n8n_shared_secret else "disabled"
+	# Informational only: the app works without them, but email features need it.
+	checks["n8n_automations"] = "ok" if (settings.mail_webhook_url or settings.n8n_events_url) and settings.n8n_shared_secret else "disabled"
 	body = {"status": "ready" if is_ready else "not_ready", "checks": checks, "problems": problems}
 	return JSONResponse(body, status_code=200 if is_ready else 503)

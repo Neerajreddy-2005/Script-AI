@@ -46,7 +46,10 @@ services:
         sync: false
       - key: AUTH_DISABLED
         value: "false"
-      # n8n (local, exposed through a tunnel). Leave both empty to deploy without emails.
+      # Emails through a Google Apps Script web app (mail/README.md). When set, N8N_EVENTS_URL is ignored.
+      - key: MAIL_WEBHOOK_URL
+        sync: false
+      # n8n (local, exposed through a tunnel). N8N_SHARED_SECRET is also needed for MAIL_WEBHOOK_URL.
       - key: N8N_EVENTS_URL
         sync: false
       - key: N8N_SHARED_SECRET

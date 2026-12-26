@@ -63,11 +63,14 @@ class Settings(BaseSettings):
 	rag_top_k: int = 5
 	rag_min_similarity: float = 0.25
 
-	# --- n8n automation ----------------------------------------------------
+	# --- Email and automation ----------------------------------------------
+	# Google Apps Script web app that sends the emails (mail/README.md). When set, n8n isn't used.
+	mail_webhook_url: str = ""
 	# n8n webhook that receives events (emails, generation results...). Empty = automations off.
 	n8n_events_url: str = ""
 	# One shared secret for both directions, sent as X-ScriptAI-Secret:
 	# FastAPI -> n8n events, and n8n -> FastAPI internal endpoints (reminder delivery).
+	# With MAIL_WEBHOOK_URL it guards the mail script and Supabase's reminder schedule instead.
 	n8n_shared_secret: str = ""
 
 	# --- Reminders ---------------------------------------------------------
@@ -114,7 +117,7 @@ class Settings(BaseSettings):
 			problems.append("EMBEDDING_PROVIDER cannot be 'fake'")
 		if "*" in self.cors_origins:
 			problems.append("FRONTEND_ORIGINS cannot contain '*'")
-		if self.n8n_events_url and len(self.n8n_shared_secret) < 16:
+		if (self.n8n_events_url or self.mail_webhook_url) and len(self.n8n_shared_secret) < 16:
 			problems.append("N8N_SHARED_SECRET must be a random string of at least 16 characters")
 		return problems
 

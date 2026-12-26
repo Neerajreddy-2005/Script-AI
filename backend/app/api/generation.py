@@ -30,7 +30,7 @@ def _email_payload(script: ScriptData, platform: str | None, sources: list[dict]
 
 def _require_email_automation(user: CurrentUser, events: EventPublisher) -> str:
 	if not events.enabled:
-		raise ServiceUnavailableError("Email delivery is not set up (N8N_EVENTS_URL is empty).", "automations_not_configured")
+		raise ServiceUnavailableError("Email delivery is not set up (MAIL_WEBHOOK_URL and N8N_EVENTS_URL are empty).", "automations_not_configured")
 	if not user.email:
 		raise BadRequestError("Your account has no email address.", "no_email")
 	return user.email

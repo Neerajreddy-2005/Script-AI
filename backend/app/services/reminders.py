@@ -1,8 +1,8 @@
 """Email reminders.
 
-Users create reminders through the API. The n8n "Script-AI Reminders" workflow runs on a
-schedule, claims due reminders through the internal endpoints, sends the emails with its
-SMTP/Gmail node, and reports each result back. Emails always go to the address on the
+Users create reminders through the API. A Supabase schedule (migrations/002) calls the deliver
+endpoint when some are due, and the API emails them. The n8n "Script-AI Reminders" workflow can
+do the same through the claim and complete endpoints. Emails always go to the address on the
 user's verified login, so this can't be used to send mail to arbitrary people.
 """
 
@@ -16,6 +16,7 @@ from app.core.errors import BadRequestError, NotFoundError
 from app.core.logging import log_event
 from app.repositories.base import Repository
 from app.schemas.reminders import CreateReminderRequest, Reminder
+from app.services.mailer import Mailer, MailError, reminder_email
 
 logger = logging.getLogger("scriptai.reminders")
 
@@ -66,7 +67,21 @@ class ReminderService:
 		if not self.repo.cancel_reminder(user.id, reminder_id):
 			raise NotFoundError("No upcoming reminder with that ID.")
 
-	# --- called by n8n -----------------------------------------------------
+	# --- called by the Supabase schedule or n8n ----------------------------
+
+	def deliver_due(self, mailer: Mailer, limit: int = 20) -> tuple[int, int]:
+		"""Email the due reminders. Returns how many were sent and how many failed."""
+		sent = failed = 0
+		for reminder in self.claim_due(limit):
+			try:
+				mailer.send(reminder_email(reminder))
+			except MailError as exc:
+				self.complete(reminder.id, False, str(exc))
+				failed += 1
+			else:
+				self.complete(reminder.id, True, None)
+				sent += 1
+		return sent, failed
 
 	def claim_due(self, limit: int = 20) -> list[Reminder]:
 		now = datetime.now(timezone.utc)

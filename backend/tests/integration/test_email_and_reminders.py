@@ -1,9 +1,10 @@
 from datetime import datetime, timedelta, timezone
 
 from app.core.errors import ProviderTimeoutError
-from app.deps import get_event_publisher
+from app.deps import get_event_publisher, get_mailer
 from app.services.events import NullPublisher
 from app.services.llm import FakeLLM
+from app.services.mailer import MailError
 from tests.conftest import BRIEF, N8N_SECRET, USER_A, USER_B, auth, make_settings
 
 N8N = {"X-ScriptAI-Secret": N8N_SECRET}
@@ -182,6 +183,56 @@ def test_pending_reminder_limit(make_client):
 	create(client, title="a", minutes=10)
 	r = client.post("/api/reminders", json={"title": "b", "remind_at": in_minutes(10)}, headers=auth())
 	assert r.status_code == 400 and r.json()["error"]["code"] == "reminder_limit_reached"
+
+
+# --- reminders sent by the API itself (Supabase schedule, no n8n) --------------------
+
+
+class StubMailer:
+	def __init__(self, fail_for: str = ""):
+		self.fail_for, self.sent = fail_for, []
+
+	def send(self, email):
+		if self.fail_for and self.fail_for in email["subject"]:
+			raise MailError("rejected by the mail script")
+		self.sent.append(email)
+
+
+DELIVER = "/api/internal/reminders/deliver"
+
+
+def test_deliver_emails_each_due_reminder_once(client, repo):
+	mailer = StubMailer()
+	client.app.dependency_overrides[get_mailer] = lambda: mailer
+	due, later = create(client, title="Film <it>"), create(client, title="Later")
+	make_due(repo, due)
+	assert client.post(DELIVER, headers=N8N).json() == {"success": True, "sent": 1, "failed": 0}
+	assert client.post(DELIVER, headers=N8N).json() == {"success": True, "sent": 0, "failed": 0}
+	assert [(e["to"], e["subject"]) for e in mailer.sent] == [("1111@example.com", "Reminder: Film <it>")]
+	assert "Film &lt;it&gt;" in mailer.sent[0]["html"]
+	assert repo.reminders[due].status == "sent" and repo.reminders[later].status == "pending"
+
+
+def test_deliver_failure_is_retried_and_does_not_block_the_others(client, repo):
+	client.app.dependency_overrides[get_mailer] = lambda: StubMailer(fail_for="Broken")
+	bad, good = create(client, title="Broken"), create(client, title="Fine")
+	make_due(repo, bad)
+	make_due(repo, good)
+	assert client.post(DELIVER, headers=N8N).json() == {"success": True, "sent": 1, "failed": 1}
+	assert repo.reminders[good].status == "sent" and repo.reminders[bad].status == "pending"
+	for _ in range(2):
+		client.post(DELIVER, headers=N8N)
+	assert repo.reminders[bad].status == "failed"
+	assert repo.reminders[bad].last_error == "rejected by the mail script"
+
+
+def test_deliver_needs_the_secret_and_a_configured_mailer(client, repo):
+	rid = create(client)
+	make_due(repo, rid)
+	assert client.post(DELIVER).status_code == 401
+	assert client.post(DELIVER, headers=auth()).status_code == 401
+	assert client.post(DELIVER, headers=N8N).status_code == 503
+	assert repo.reminders[rid].status == "pending"  # nothing was claimed
 
 
 # --- per-user email budget (protects the shared SMTP account) ------------------------
