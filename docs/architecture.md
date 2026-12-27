@@ -19,7 +19,7 @@ flowchart LR
   subgraph FastAPI["FastAPI :8000 (backend/app)"]
     API[API routes<br/>request IDs, JSON logs, safe errors]
     GEN[GenerationService<br/>quota, record]
-    WF[ScriptWorkflow<br/>draft → validate → revise]
+    WF[ScriptWorkflow<br/>draft → validate → revise → check facts]
     KB[KnowledgeService<br/>ingest + hybrid retrieval]
     PUB[Event publisher]
     CL[text_cleaner<br/>emojis, quotes, markdown]
@@ -73,11 +73,12 @@ Production leaves `VITE_N8N_WEBHOOK_URL` empty, so the frontend calls FastAPI di
    - reciprocal rank fusion (k=60) merges the two ranked lists;
    - **relevance gate**: a hit is kept only if similarity ≥ `RAG_MIN_SIMILARITY`, or if it contains at least 50% of the query terms. An unrelated brief therefore gets no "sources".
    - If retrieval fails, generation continues without context and reports `knowledge_base.status = "unavailable"`.
-   - **`check_sources`**: if passages were found, one short LLM call (`app/services/passage_check.py`, temperature 0) keeps only those that help answer the brief. If none do, the status becomes `no_relevant_context`. If the call fails or the reply can't be read, every passage is kept.
+   - **`check_sources`**: if passages were found, one short LLM call (`app/services/passage_check.py`, temperature 0) keeps only those that help answer the brief. If they have too little text for the script, other passages found in the same documents are added. If none help, the status becomes `no_relevant_context`. If the call fails or the reply can't be read, every passage is kept.
 5. `ScriptWorkflow` runs:
    - `draft`: one LLM call. The system prompt holds the rules, the user prompt holds the brief, and retrieved text sits inside `<reference_documents>` as **data**. Malformed JSON gets one repair retry.
    - `validate`: deterministic checks, with no model call (word target, required keywords, call to action, placeholders, citations that don't match any reference, tweet length). When documents were used, it also warns about each sentence with a number that is in neither the passages nor the brief; assisted mode sends that sentence back to be revised.
    - `revise_n`: **assisted mode only**, at most `MAX_AGENT_REVISIONS` times, and only while the step budget `MAX_AGENT_STEPS` allows. A revision that is worse is thrown away. If a revision fails at the provider, the best draft so far is returned.
+   - `check_facts`: **assisted mode with documents only**. One LLM call finds sentences that add a fact the passages and the brief don't state, and a second one corrects only those sentences (`app/services/claim_check.py`). If a call fails, the script stays as it is.
 6. Each section passes through `app/services/text_cleaner.py` (emojis, unwanted quotes, markdown, list spacing). Only sources the model **cited** and that were **actually retrieved** come back as `metadata.sources`.
 7. A metadata-only record goes into `generations`: no topic text and no script, but status, validation, sources, tokens, cost, and duration.
 

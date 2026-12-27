@@ -171,11 +171,11 @@ def generate_with_check(make_client, check_reply, **brief):
 	return r.json()["metadata"], llm.calls[-1][1]
 
 
-def test_passages_that_do_not_help_are_dropped_before_the_draft(make_client):
+def test_a_short_document_is_used_whole_once_a_passage_helps(make_client):
 	meta, prompt = generate_with_check(make_client, '{"helpful": ["P1"]}')
-	assert meta["knowledge_base"] == {"status": "used", "retrieved": 1}
-	assert meta["workflow"][1]["name"] == "check_sources" and meta["workflow"][1]["detail"] == "kept 1 of 2"
-	assert "[S1]" in prompt and "[S2]" not in prompt
+	assert meta["knowledge_base"] == {"status": "used", "retrieved": 2}
+	assert meta["workflow"][1]["name"] == "check_sources" and meta["workflow"][1]["detail"] == "kept 2 of 2"
+	assert "[S1]" in prompt and "[S2]" in prompt
 	assert meta["usage"]["llm_calls"] == 2
 
 

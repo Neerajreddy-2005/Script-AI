@@ -63,7 +63,7 @@ Each record gives the decision, why it was made, and what it costs.
 
 ## ADR-007: A bounded workflow instead of an autonomous agent (no LangGraph)
 
-- **Decision:** A fixed state machine: `retrieve → check_sources → draft → validate → (revise → validate)*`. The step budget (`MAX_AGENT_STEPS`), revision cap (`MAX_AGENT_REVISIONS`), and one JSON repair retry give a hard upper bound on calls per request.
+- **Decision:** A fixed state machine: `retrieve → check_sources → draft → validate → (revise → validate)* → check_facts`. The step budget (`MAX_AGENT_STEPS`), revision cap (`MAX_AGENT_REVISIONS`), and one JSON repair retry give a hard upper bound on calls per request.
 - **Why:** The task has no branching, approvals, or resumable state that would justify a framework. The model never chooses tools, URLs, or actions, so there is nothing to exploit through prompt injection.
 - **Revisit when:** human approval steps, publishing to external platforms, or long-running and resumable jobs are added.
 
@@ -117,4 +117,15 @@ Each record gives the decision, why it was made, and what it costs.
 - **Context:** In the writing test, about a third of the scripts written from documents added a fact the documents don't state, and revising didn't help because no check looked for it.
 - **Decision:** `validate_script` flags each sentence with a number that is in neither the passages nor the brief. Assisted mode sends the sentence back to the writer; standard mode shows a warning. It never fails a script.
 - **Rejected:** a second LLM call that quotes the source of every fact. On 13 planted wrong numbers it found 6 and the rule 12, and it found nothing the rule had missed. It flagged nothing in 24 new scripts, took up to 72 s, and used one more free request per check ([results](evaluation.md#number-check)).
-- **Trade-off:** Invented facts without a number are still not found. A correct number that the writer worked out or converted is flagged too, which can cost a revision.
+- **Trade-off:** Invented facts without a number are not found by this rule; ADR-015 covers those. A correct number that the writer worked out or converted is flagged too, which can cost a revision.
+
+## ADR-015: Give the writer enough text, then check every sentence
+
+- **Context:** Scripts written from documents still added facts without numbers, such as "people line up early". The writer often got one short passage but had to reach 280 words, so it filled the gap with guesses. The LinkedIn guidance even asked for a story.
+- **Decision:**
+  - If the helpful passages have fewer words than the script needs, other passages found in the same documents are added until there are enough.
+  - The writer's rules ban invented habits, crowds, causes and personal stories, not only numbers, prices and quotes.
+  - Assisted mode ends with `check_facts`: one call names what each sentence adds and of which kind; a second call, only if something was found, corrects those sentences. Style, jokes and questions are left alone. A failed check keeps the script.
+- **Why this differs from the check rejected in ADR-014:** that one asked for a free list of facts and their sources. This one must answer for every sentence.
+- **Rejected:** adding all passages of a helpful document every time (scripts drifted off topic when there was already enough text), a single call that finds and corrects (it found fewer), and an editor that rewrites whatever isn't in the passages (it removed the jokes too).
+- **Trade-off:** one or two more model calls per assisted script with documents. On 14 scripts with known additions the check alone found 11 of 18, so some still get through ([results](evaluation.md#invented-facts-before-and-after)).

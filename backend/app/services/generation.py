@@ -25,8 +25,8 @@ from app.schemas.knowledge import ScoredChunk
 from app.services.agent_workflow import ScriptWorkflow, UsageTotals
 from app.services.knowledge import KnowledgeService
 from app.services.llm import LLMClient, estimate_cost
-from app.services.passage_check import check_passages
-from app.services.prompts import build_search_query, source_label
+from app.services.passage_check import add_material, check_passages
+from app.services.prompts import build_search_query, source_label, target_words
 from app.services.text_cleaner import clean_text_block
 
 logger = logging.getLogger("scriptai.generation")
@@ -112,7 +112,8 @@ class GenerationService:
 			t0 = time.perf_counter()
 			found = len(context)
 			try:
-				context = check_passages(self.llm, build_search_query(req), context, totals)
+				helpful = check_passages(self.llm, build_search_query(req), context, totals)
+				context = add_material(helpful, context, target_words(req.length)[0])
 				kb = KnowledgeBaseInfo(status="used" if context else "no_relevant_context", retrieved=len(context))
 				steps.append(WorkflowStep(name="check_sources", status="ok", duration_ms=_ms(t0), detail=f"kept {len(context)} of {found}"))
 			except ProviderError as exc:

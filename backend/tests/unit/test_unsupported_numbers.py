@@ -42,7 +42,7 @@ def run(max_revisions, context=CONTEXT, fixed_by_revising=True):
 
 def test_an_invented_number_is_sent_back_to_the_writer():
 	outcome, llm = run(max_revisions=2)
-	assert [s.name for s in outcome.steps] == ["draft", "validate", "revise_1", "validate_1"]
+	assert [s.name for s in outcome.steps] == ["draft", "validate", "revise_1", "validate_1", "check_facts"]
 	assert "It costs $47." in llm.calls[1][1]
 	assert "$47" not in outcome.script.full_text() and not outcome.validation.issues
 
@@ -51,7 +51,7 @@ def test_an_invented_number_is_sent_back_to_the_writer():
 def test_a_number_that_stays_is_only_a_warning(max_revisions):
 	outcome, llm = run(max_revisions, fixed_by_revising=False)
 	assert [i.code for i in outcome.validation.issues] == ["unsupported_number"]
-	assert outcome.validation.passed and len(llm.calls) == 1 + max_revisions
+	assert outcome.validation.passed and len(llm.calls) == 1 + max_revisions + bool(max_revisions)  # assisted mode ends with a fact check
 
 
 def test_numbers_are_not_checked_without_documents():

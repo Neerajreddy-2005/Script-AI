@@ -189,8 +189,28 @@ The writing test showed invented facts that revising didn't remove. A rule now f
 - **LLM fact check, tried with `gemini-3.1-flash-lite` and left out:** on 24 new scripts, written with one extra rule against invented stories that is not in the app, it flagged nothing, and it took a median of 3.9 s and up to 72 s per check. On those first drafts the rule flagged one: "less than 120 seconds" where the document says "just over 2 minutes". The final version had it right.
 - **Limits:** the rule finds only numbers. It misses a real number used for the wrong thing, and invented names, causes or stories. The writing test wasn't repeated with it, so its effect on "every fact is in the documents" is unknown.
 
+## Invented facts before and after
+
+Does [ADR-015](decisions.md) reduce facts that the documents don't state? The version before it and the new one wrote the same briefs in assisted mode, on 2026-12-27, with `gemini-3.5-flash-lite`.
+
+- **Briefs:** 13, not used while building the change: 9 from the practice libraries and 4 on short documents written for this test. 17 were planned; 4 are missing because the free request limit was reached.
+- **Scoring:** Claude, the AI assistant used to build this, counted the added facts without being told which version wrote which script.
+
+| | Before | After |
+|---|---|---|
+| Added facts in all 13 scripts | 18 | **3** |
+| Scripts without any | 4 of 13 | **10 of 13** |
+| Passed the app's checks | 12 of 13 | 13 of 13 |
+| Cited exactly the expected documents | 13 of 13 | 13 of 13 |
+| Model calls per script | 2.8 | 4.0 |
+
+The new version was better in 9 pairs, worse in 1 and equal in 3.
+
+**Limits:** a small test, one run, no person scored it, and the scorer also built the change. In 3 of the 13 new scripts the final fact check didn't run because of the request limit. Faults in the corrections were fixed afterwards: moved source labels, copied sentence numbers, half sentences, and sentences sent back unchanged. The table is from before those fixes; they were tried on up to 8 of the older scripts and covered by unit tests. The larger writing test above was not repeated.
+
 ## Known limitations
 
 - The script evaluation uses 20 hand-made briefs, enough for regression testing but not for benchmarking.
+- The passage check can drop every passage of a document that is about the right subject but doesn't answer the brief's exact question. The script is then written without the document, in general terms, and the fact check doesn't run. Seen with "Why people want a plot at Willow Street Garden", where the document lists only prices and rules.
 - No person has scored the writing quality yet. The scoring page of the writing test is made for that.
 - Length checks count words. Real speaking pace varies.

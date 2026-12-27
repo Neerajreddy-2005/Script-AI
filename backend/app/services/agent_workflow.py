@@ -1,4 +1,4 @@
-"""Bounded script workflow: draft -> validate -> (revise -> validate)*.
+"""Bounded script workflow: draft -> validate -> (revise -> validate)* -> check_facts.
 
 This is a fixed, inspectable state machine rather than an open-ended agent: the model never
 chooses tools, URLs, or actions. Each tool has validated inputs and outputs, every step is
@@ -19,12 +19,14 @@ from app.core.errors import ProviderError
 from app.core.logging import log_event
 from app.schemas.generation import GenerateRequest, ScriptData, Section, ValidationResult, WorkflowStep
 from app.schemas.knowledge import ScoredChunk
+from app.services.claim_check import fix_added_facts
 from app.services.llm import LLMClient, LLMResult
 from app.services.prompts import (
 	REPAIR_PROMPT,
 	SYSTEM_PROMPT,
 	build_generation_prompt,
 	build_revision_prompt,
+	format_brief,
 	max_tokens_for,
 	source_label,
 )
@@ -134,6 +136,10 @@ class ScriptWorkflow:
 			if revision_score(validation) <= revision_score(best[2]):
 				best = (script, cited, validation)
 
+		# Last, because a revision can add facts too. Only the assisted mode pays for it.
+		if self.max_revisions and passages:
+			best = self._check_facts(steps, req, passages, available, best, usage)
+
 		log_event(
 			logger,
 			"workflow_finished",
@@ -143,6 +149,21 @@ class ScriptWorkflow:
 			llm_calls=usage.llm_calls,
 		)
 		return WorkflowOutcome(script=best[0], cited=best[1], validation=best[2], steps=steps, usage=usage)
+
+	def _check_facts(self, steps, req: GenerateRequest, passages: str, available: set[str], best: tuple, usage: UsageTotals) -> tuple:
+		if len(steps) >= self.max_steps:
+			steps.append(WorkflowStep(name="check_facts", status="skipped", duration_ms=0, detail="step budget reached"))
+			return best
+		try:
+			script, changed = self._step(steps, "check_facts", fix_added_facts, self.llm, best[0], passages, format_brief(req), usage)
+		except ProviderError:
+			return best  # the check is an enhancement: keep the script as it is
+		validation = validate_script(script, req, available, best[1], passages)
+		if changed and revision_score(validation)[:2] > revision_score(best[2])[:2]:
+			steps[-1].detail = "no change: the corrected script broke another check"
+			return best
+		steps[-1].detail = f"corrected {changed} sentence(s)"
+		return script, best[1], validation
 
 	def _step(self, steps: list[WorkflowStep], name: str, fn, *args):
 		if len(steps) >= self.max_steps:

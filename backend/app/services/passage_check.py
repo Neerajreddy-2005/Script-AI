@@ -25,6 +25,21 @@ Rules:
 _TAG = re.compile(r"<\s*/?\s*passages\s*>", re.I)
 
 
+def add_material(kept: list[ScoredChunk], hits: list[ScoredChunk], words_needed: int) -> list[ScoredChunk]:
+	"""With less text than the script needs, the writer fills the gap with guesses. So add the other
+	passages found in the same documents, best first, until there is enough."""
+	documents = {hit.chunk.document_id for hit in kept}
+	chosen = {hit.chunk.id for hit in kept}
+	words = sum(len(hit.chunk.text.split()) for hit in kept)
+	for hit in hits:
+		if words >= words_needed:
+			break
+		if hit.chunk.document_id in documents and hit.chunk.id not in chosen:
+			chosen.add(hit.chunk.id)
+			words += len(hit.chunk.text.split())
+	return [hit for hit in hits if hit.chunk.id in chosen]
+
+
 def check_passages(llm: LLMClient, topic: str, hits: list[ScoredChunk], usage: UsageTotals) -> list[ScoredChunk]:
 	"""Raises ProviderError if the call fails or the reply can't be read; the caller then keeps every passage."""
 	by_label = {f"P{i}": hit for i, hit in enumerate(hits, 1)}

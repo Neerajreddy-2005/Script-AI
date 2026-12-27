@@ -79,7 +79,7 @@ class Settings(BaseSettings):
 	max_emails_per_user_per_hour: int = 20
 
 	# --- Agent & quotas ----------------------------------------------------
-	max_agent_steps: int = 8
+	max_agent_steps: int = 9
 	max_agent_revisions: int = 2
 	quota_basic: int = 10
 	quota_pro: int = 50
