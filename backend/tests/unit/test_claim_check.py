@@ -6,7 +6,7 @@ from app.core.errors import ProviderError
 from app.schemas.generation import GenerateRequest, ScriptData, Section
 from app.schemas.knowledge import Chunk, ScoredChunk
 from app.services.agent_workflow import ScriptWorkflow, UsageTotals
-from app.services.claim_check import FIND_PROMPT, FIX_PROMPT, fix_added_facts
+from app.services.claim_check import FIND_PROMPT, FIX_PROMPT, WHOLE_PROMPT, fix_added_facts
 from app.services.llm import FakeLLM, fake_script_responder
 from tests.conftest import BRIEF
 
@@ -15,18 +15,20 @@ def script(main, intro="Hello there.", end="Bye now."):
 	return ScriptData(title="T", introduction=Section(script=intro), mainContent=Section(script=main), conclusion=Section(script=end))
 
 
-def answer(reply):
-	"""`reply` maps sentence numbers to (kind, corrected sentence); the fake splits it over the two calls."""
+def answer(reply, broken=()):
+	"""`reply` maps sentence numbers to (kind, corrected sentence); the fake splits it over the calls."""
 	def respond(system, _user):
 		if isinstance(reply, str):
 			return reply
+		if system == WHOLE_PROMPT:
+			return json.dumps({"broken": broken})
 		return json.dumps({k: v[system == FIX_PROMPT] if isinstance(v, tuple) else v for k, v in reply.items()})
 
 	return respond
 
 
-def fix(main, reply, **sections):
-	llm = FakeLLM(answer(reply))
+def fix(main, reply, broken=(), **sections):
+	llm = FakeLLM(answer(reply, broken))
 	result, changed = fix_added_facts(llm, script(main, **sections), "It opened in 2011.", "Topic: Bakery", UsageTotals())
 	return result.mainContent.script, changed, llm
 
@@ -44,6 +46,11 @@ def test_only_the_named_sentence_changes():
 
 def test_an_empty_fix_removes_the_sentence():
 	assert fix("One fact. Made up. Two facts.", {"3": added("", "story")})[0] == "One fact. Two facts."
+	for broken in ([3], ["3"]):  # a correction that was cut badly goes too
+		assert fix("One fact. That means it is loved here. Two facts.", {"3": added("That means.")}, broken)[:2] == ("One fact. Two facts.", 1)
+	assert fix("1. Locals queue at dawn.", {"2": added("Locals.")}, [2])[1] == 0  # but a numbered list keeps its numbers
+	with pytest.raises(ProviderError):
+		fix("One fact. Made up.", {"3": added("It is open.")}, None)
 
 
 @pytest.mark.parametrize("verdict", ["style", "", None, 7, ["people"], ("style", "x"), ("stronger: all", "x"), ("people", None), ("people", 3)])
@@ -102,13 +109,14 @@ def test_a_numbered_post_gets_its_own_number_back():
 def test_source_labels_stay_with_their_sentence():
 	main = "It opened in 2011. [S1, S2] Locals queue at dawn. [S1] It is open."
 	assert fix(main, {"3": added("")})[0] == "It opened in 2011. [S1, S2] It is open."
-	assert fix(main, {"3": added("[S1] It is busy.")})[0] == "It opened in 2011. [S1, S2] It is busy. It is open."
+	assert fix(main, {"3": added("[S1] It is busy.")})[0] == "It opened in 2011. [S1, S2] It is busy. [S1] It is open."
+	assert fix("Locals queue at dawn [S2].", {"2": added("It is open.")})[0] == "It is open. [S2]"
 
 
 def test_sentences_in_every_section_can_change():
-	llm = FakeLLM(answer({"1": added("Hi."), "2": added("Middle."), "3": added("End.")}))
+	llm = FakeLLM(answer({"1": added("Hi there."), "2": added("New middle."), "3": added("The end.")}))
 	result, changed = fix_added_facts(llm, script("Old middle."), "p", "b", UsageTotals())
-	assert (result.introduction.script, result.mainContent.script, result.conclusion.script, changed) == ("Hi.", "Middle.", "End.", 3)
+	assert (result.introduction.script, result.mainContent.script, result.conclusion.script, changed) == ("Hi there.", "New middle.", "The end.", 3)
 
 
 @pytest.mark.parametrize("reply", ["", "no json", '{"1": ', "[1]"])
@@ -130,7 +138,7 @@ def test_script_cannot_close_the_data_block():
 
 def workflow(check, mode_revisions=2, max_steps=9, context=True):
 	def respond(system, user):
-		if system not in (FIND_PROMPT, FIX_PROMPT):
+		if system not in (FIND_PROMPT, FIX_PROMPT, WHOLE_PROMPT):
 			return fake_script_responder(system, user)
 		if isinstance(check, Exception):
 			raise check
@@ -144,7 +152,7 @@ def test_assisted_mode_checks_the_facts_last():
 	outcome = workflow({"1": added("Hello and welcome to the show.")})
 	assert outcome.script.introduction.script.startswith("Hello and welcome to the show.")
 	assert [s.name for s in outcome.steps] == ["draft", "validate", "check_facts"]
-	assert outcome.steps[-1].detail == "corrected 1 sentence(s)" and outcome.usage.llm_calls == 3
+	assert outcome.steps[-1].detail == "corrected 1 sentence(s)" and outcome.usage.llm_calls == 4
 
 
 def test_no_check_without_passages_or_in_standard_mode():

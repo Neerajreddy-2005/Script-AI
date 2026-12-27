@@ -126,7 +126,7 @@ Each record gives the decision, why it was made, and what it costs.
 - **Decision:**
   - If the helpful passages have fewer words than the script needs, other passages found in the same documents are added until there are enough.
   - The writer's rules ban invented habits, crowds, causes and personal stories, not only numbers, prices and quotes.
-  - Assisted mode ends with `check_facts`: one call names what each sentence adds and of which kind; a second call, only if something was found, corrects those sentences. Style, jokes and questions are left alone. A failed check keeps the script.
+  - Assisted mode ends with `check_facts`: one call names what each sentence adds and of which kind; a second call, only if something was found, corrects those sentences; a third removes corrections that came out broken. Style, jokes and questions are left alone. A failed check keeps the script.
 - **Why this differs from the check rejected in ADR-014:** that one asked for a free list of facts and their sources. This one must answer for every sentence.
 - **Rejected:** adding all passages of a helpful document every time (scripts drifted off topic when there was already enough text), a single call that finds and corrects (it found fewer), and an editor that rewrites whatever isn't in the passages (it removed the jokes too).
-- **Trade-off:** one or two more model calls per assisted script with documents. On 14 scripts with known additions the check alone found 11 of 18, so some still get through ([results](evaluation.md#invented-facts-before-and-after)).
+- **Trade-off:** one to three more model calls per assisted script with documents. Removing a broken correction also removes what was true in it. On 14 scripts with known additions the check alone found 11 of 18, so some still get through ([results](evaluation.md#invented-facts-before-and-after)).

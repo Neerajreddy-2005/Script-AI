@@ -208,6 +208,14 @@ The new version was better in 9 pairs, worse in 1 and equal in 3.
 
 **Limits:** a small test, one run, no person scored it, and the scorer also built the change. In 3 of the 13 new scripts the final fact check didn't run because of the request limit. Faults in the corrections were fixed afterwards: moved source labels, copied sentence numbers, half sentences, and sentences sent back unchanged. The table is from before those fixes; they were tried on up to 8 of the older scripts and covered by unit tests. The larger writing test above was not repeated.
 
+## Corrections that break a sentence
+
+The fact check sometimes left half a sentence ("That means.") or turned a belief into a fact: "People think crouching makes you a smaller target" lost its first two words. The correction prompt was rewritten, forgotten source labels are put back, and a third call removes corrections that came out broken ([ADR-015](decisions.md)). Tried on 2026-12-27 with `gemini-3.5-flash-lite`:
+
+- **Broken corrections found:** 7 of 8, with 2 false alarms among 99 good ones. Most of these sentences were also used to build the check.
+- **On 14 other scripts, run once:** 20 corrections. Three broken ones were removed, one got through ("keep both and the bison safe"), and no meaning was reversed. Two example sentences were added to the check's prompt after this run.
+- **Limits:** Claude, which built the change, read the corrections; no person did. The comparison of added facts above was not repeated.
+
 ## Passage check on general topics
 
 The passage check dropped the whole document for topics such as "Why people want a plot at Willow Street Garden", because no passage says why. Its prompt now separates general topics from specific questions ([ADR-012](decisions.md)). Both prompts ran on the same passages on 2026-12-27, with `gemini-3.5-flash-lite` at temperature 0.
