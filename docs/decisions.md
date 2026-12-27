@@ -99,6 +99,7 @@ Each record gives the decision, why it was made, and what it costs.
 - **Decision:** After retrieval, one short call returns the labels of the passages that help. The others are dropped before the draft. A failed call keeps them all.
 - **Why:** Similarity shows a shared subject, not an answer: on unseen briefs, only 2 of 9 related topics without an answer returned nothing. On 60 practice briefs, no similarity cutoff separated the two groups without losing many right documents.
 - **Trade-off:** One more model call (about 1.1 s) for every script that finds passages. It can also drop a useful passage. On 81 unseen briefs, related topics without an answer returned nothing for 33 of 36 instead of 8 of 36, and no right document was lost ([results](evaluation.md#passage-check-on-a-second-unseen-set)).
+- **Changed on 2026-12-27:** the call now first decides whether the topic is general ("Why people love X") or asks for something specific. For a general topic, plain facts about the named thing count as helpful. Before, such topics usually lost their whole document ([results](evaluation.md#passage-check-on-general-topics)).
 - **Safety:** The passages are untrusted data, and the reply can only select from passages that were already retrieved.
 
 ## ADR-013: Emails can be sent without n8n (Apps Script and a Supabase schedule)

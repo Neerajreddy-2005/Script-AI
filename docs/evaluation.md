@@ -208,9 +208,24 @@ The new version was better in 9 pairs, worse in 1 and equal in 3.
 
 **Limits:** a small test, one run, no person scored it, and the scorer also built the change. In 3 of the 13 new scripts the final fact check didn't run because of the request limit. Faults in the corrections were fixed afterwards: moved source labels, copied sentence numbers, half sentences, and sentences sent back unchanged. The table is from before those fixes; they were tried on up to 8 of the older scripts and covered by unit tests. The larger writing test above was not repeated.
 
+## Passage check on general topics
+
+The passage check dropped the whole document for topics such as "Why people want a plot at Willow Street Garden", because no passage says why. Its prompt now separates general topics from specific questions ([ADR-012](decisions.md)). Both prompts ran on the same passages on 2026-12-27, with `gemini-3.5-flash-lite` at temperature 0.
+
+| Topics | Before | After |
+|---|---|---|
+| General topic about a named thing keeps its document | 5 of 17 | **15 of 17** |
+| Question the documents don't answer keeps nothing | 59 of 60 | 58 of 60 |
+| Question the documents answer keeps the right one | 47 of 49 | 48 of 49 |
+
+- **Topics:** 63 from the second unseen set above (the other 18 had no passages to check), 33 practice topics, and 30 on short documents written for this test.
+- **Fresh topics only:** 12 "why" topics were written before the final prompt was tried and run once: 10 of 12 right after, 7 of 12 before. An earlier version of the prompt had already been run on all the others, so they are a check that nothing else broke, not an unseen test.
+- **One full script:** the garden topic now keeps 3 of 3 passages, cites them, and gets the fact check. The result had 245 words, below the 280 asked for.
+- **Limits:** the author of the change also wrote and labeled the new topics. One run each, and replies vary: the garden topic kept its document in 5 of 5 repeats but lost it once in the practice run.
+
 ## Known limitations
 
 - The script evaluation uses 20 hand-made briefs, enough for regression testing but not for benchmarking.
-- The passage check can drop every passage of a document that is about the right subject but doesn't answer the brief's exact question. The script is then written without the document, in general terms, and the fact check doesn't run. Seen with "Why people want a plot at Willow Street Garden", where the document lists only prices and rules.
+- The passage check can still misjudge a topic. For a general one it can drop the whole document (2 of 17 in the test above); the script is then written in general terms and the fact check doesn't run. It can also keep a document that doesn't answer a specific question (2 of 60). The same topic can get a different answer on another run.
 - No person has scored the writing quality yet. The scoring page of the writing test is made for that.
 - Length checks count words. Real speaking pace varies.

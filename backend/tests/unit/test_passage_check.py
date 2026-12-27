@@ -23,7 +23,7 @@ def run(reply, *texts):
 
 @pytest.mark.parametrize(("reply", "kept"), [
 	('{"helpful": ["P2"]}', ["two"]),
-	('{"helpful": ["P2", "P1"]}', ["one", "two"]),  # search order is kept
+	('{"topic": "general", "helpful": ["P2", "P1"]}', ["one", "two"]),  # search order is kept
 	('{"helpful": []}', []),
 	('{"helpful": ["P1", "P9"]}', ["one"]),
 	('```json\n{"helpful": ["P1"]}\n```', ["one"]),
