@@ -4,7 +4,7 @@ Each record gives the decision, why it was made, and what it costs.
 
 ## ADR-001: n8n stays the gateway and automation hub; AI logic lives in FastAPI
 
-- **Context:** In 1.0, an n8n workflow did everything: built the prompt, called OpenRouter, parsed JSON in JavaScript, and called the Python cleaner. The owner wants to keep n8n for automation (reminders and future features).
+- **Context:** In 1.0, an n8n workflow did everything: built the prompt, called the LLM API, parsed JSON in JavaScript, and called the Python cleaner. The owner wants to keep n8n for automation (reminders and future features).
 - **Decision:**
   - n8n keeps the public `/api/generate-script` webhook (`n8n/script-ai-generate.workflow.json`) and orchestrates **FastAPI → response**, with error branches and an "after response" automation hook.
   - FastAPI owns the AI logic: prompts, provider calls, RAG, validation, revision, auth, and quotas. That logic is code-reviewed and covered by tests in git.
@@ -41,7 +41,7 @@ Each record gives the decision, why it was made, and what it costs.
 
 ## ADR-003: Provider-agnostic LLM client chosen by environment variables
 
-- **Decision:** `LLM_PROVIDER` can be `openai_compatible` (any `/chat/completions` API: Groq, OpenRouter, Gemini, DeepSeek, Ollama, OpenAI...), `anthropic`, or `fake`. The model, base URL, key, and cost per million tokens are all env vars.
+- **Decision:** `LLM_PROVIDER` can be `openai_compatible` (any `/chat/completions` API: Groq, Gemini, DeepSeek, Ollama, OpenAI...), `anthropic`, or `fake`. The model, base URL, key, and cost per million tokens are all env vars.
 - **Why:** The owner picks a model based on cost. A single raw `httpx` client avoids pulling in several SDKs.
 - **Trade-off:** No provider-specific extras, such as Anthropic's native structured outputs. The JSON contract is enforced by the prompt, a parser, and one repair retry instead.
 

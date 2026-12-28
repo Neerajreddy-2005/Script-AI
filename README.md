@@ -199,7 +199,7 @@ The offline evaluation uses a deterministic fake LLM and hashed embeddings, so i
 
 ## Getting started (local)
 
-Prerequisites: Node.js 18+, Python 3.10+, a free [Supabase](https://supabase.com) project, an LLM key (e.g. [OpenRouter](https://openrouter.ai)), and a free [Gemini API key](https://aistudio.google.com/apikey) for embeddings.
+Prerequisites: Node.js 18+, Python 3.10+, a free [Supabase](https://supabase.com) project, and a free [Gemini API key](https://aistudio.google.com/apikey) for writing and embeddings.
 
 1. **Database.** Supabase → SQL Editor → run [`backend/migrations/001_init.sql`](backend/migrations/001_init.sql) (safe to re-run).
 2. **Backend.**

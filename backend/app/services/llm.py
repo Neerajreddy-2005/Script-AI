@@ -32,7 +32,7 @@ class LLMClient(Protocol):
 
 
 class OpenAICompatibleLLM:
-	"""Any `/chat/completions` API: OpenAI, Groq, OpenRouter, Gemini, DeepSeek, Together, Ollama..."""
+	"""Any `/chat/completions` API: OpenAI, Groq, Gemini, DeepSeek, Together, Ollama..."""
 
 	provider = "openai_compatible"
 

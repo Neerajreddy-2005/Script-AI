@@ -15,7 +15,7 @@ class Settings(BaseSettings):
 	frontend_origins: str = "http://localhost:8081"
 
 	# --- LLM ---------------------------------------------------------------
-	# "openai_compatible" covers OpenAI, Groq, OpenRouter, Gemini (OpenAI endpoint),
+	# "openai_compatible" covers OpenAI, Groq, Gemini (OpenAI endpoint),
 	# DeepSeek, Together, Ollama, LM Studio... "anthropic" uses the Messages API.
 	llm_provider: Literal["openai_compatible", "anthropic", "fake"] = "fake"
 	llm_base_url: str = "https://api.openai.com/v1"

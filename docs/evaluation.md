@@ -56,7 +56,7 @@ One labeled brief is still missed offline: `supported-voice`, "brand story, tagl
 
 ## Live results
 
-Recorded 2026-11-05 with `gemini-embedding-001` and `openai/gpt-4o-mini` through OpenRouter. The run cost about $0.06. Full reports: `backend/eval/results/live_report.md` (cutoff 0.25, with generation) and `backend/eval/results/live_retrieval_cutoff_0.6.md` (cutoff 0.6, retrieval only).
+Recorded 2026-11-05 with `gemini-embedding-001` and `openai/gpt-4o-mini`. The run cost about $0.06. Full reports: `backend/eval/results/live_report.md` (cutoff 0.25, with generation) and `backend/eval/results/live_retrieval_cutoff_0.6.md` (cutoff 0.6, retrieval only).
 
 **Retrieval**
 

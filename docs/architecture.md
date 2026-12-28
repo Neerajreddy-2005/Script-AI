@@ -26,7 +26,7 @@ flowchart LR
     REM[ReminderService]
   end
   SMTP[(Email: Gmail / SMTP)]
-  LLM[(LLM provider<br/>OpenRouter / any OpenAI-compatible / Anthropic)]
+  LLM[(LLM provider<br/>Gemini / any OpenAI-compatible / Anthropic)]
   EMB[(Embedding provider<br/>free: Ollama / Gemini / local)]
 
   UI -- sign in --> AUTH
